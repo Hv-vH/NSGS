@@ -1,0 +1,35 @@
+# macOS / Xcode / Swift
+.DS_Store
+.build/
+DerivedData/
+build/
+xcuserdata/
+*.xcuserstate
+
+# Local runtime, user data and raw evidence
+/local-private/
+/runtime/
+/runtimes/
+/bottles/
+/prefixes/
+/downloads/
+/artifacts/
+/evidence/raw/
+/logs/
+*.log
+*.pcap
+*.pcapng
+*.dmp
+*.exe
+*.dll
+
+# Credentials and signing material
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.p8
+*.mobileprovision
+*.provisionprofile
