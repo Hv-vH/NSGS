@@ -26,11 +26,18 @@
     },
     {
       "id": "winesikarugir-10.0_6",
-      "stage": "Steam update and user interface verification",
+      "stage": "waiting for user-visible login confirmation and game installation",
       "reason": "targeted follow-up after first comparison; internal transport rejection in CX24",
       "version": "wine-10.0 (Sikarugir)",
       "smoke_x86_x64": "passed",
-      "steam_update": "first win32 stage completed; updater stayed alive without launching next stage; private logs retained and scoped restart performed"
+      "steam_update": "completed; scoped manual restart after first win32 stage, win64 stage restarted automatically",
+      "steam_architecture": "x86_64",
+      "steam_manifest": 1792618285,
+      "internal_transport": "loopback connections established; no Connection rejected in current logs",
+      "login": "login UI initialization log exists; user-visible and authenticated results pending",
+      "game": "not installed or executed in this prefix",
+      "match": "not attempted"
     }
-  ]
+  ],
+  "updated_at": "2026-10-28T10:01:02.441870+08:00"
 }

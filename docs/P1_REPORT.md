@@ -44,7 +44,26 @@ GStreamer 1.28.5 官方 runtime pkg 的 SHA-256 与官方 `.sha256sum` 一致。
 
 维护者发布 SHA-256 核对通过，实际 `wine --version` 为 `wine-10.0 (Sikarugir)`，包内 revision 6。仍复用已校验的 Template 1.0.11 dylib 来源，在 `runtime/engines/winesikarugir-10.0_6/Frameworks` 放置独立副本。prefix 为 `prefixes/p1-steam-sikarugir10`。
 
-第一次 wineboot 因 `libinotify.0.dylib` 查找路径与 CX24 布局不同退出；仅在该候选环境的 `DYLD_FALLBACK_LIBRARY_PATH` 中加入其 Frameworks 目录后，初始化通过。没有写入系统库、全局环境或旧瓶子。后续 Steam 验证进行中。
+第一次 wineboot 因 `libinotify.0.dylib` 查找路径与 CX24 布局不同退出；仅在该候选环境的 `DYLD_FALLBACK_LIBRARY_PATH` 中加入其 Frameworks 目录后，初始化通过。没有写入系统库、全局环境或旧瓶子。
+
+实际双架构执行通过，见 `docs/evidence/p1-smoke-sikarugir10.json`。新环境 Windows 版本为 10.0 / build 19043。10 月 28 日 09:51:46 完成第一段 win32 更新后未自动继续；bootstrap 已记录 Shutdown，进程仍存活且无下载活动。保存原始日志后只停止该瓶子并等待其退出，09:54:30 启动已更新客户端，09:55:58 完成 win64 更新，09:56:00 自动启动当前 x64 Steam。
+
+当前 Steam manifest 同为 **1792618285**，不存在这次比较中客户端版本不同的混淆。09:56:12 本机 client / steamUI 两个回环连接建立，后续日志没有再出现 `Connection rejected`；`steamui_login.txt` 出现登录界面初始化记录，CEF 没有记录第一候选的 GPU 退出错误。**这证明当前客户端已越过内部连接拒绝阶段；可见登录表单、用户登录和游戏运行仍待验证。** 第一次更新重启停留的调用栈采样超时，不能宣称已拿到栈或已确定根因。
+
+保留 `-cef-disable-gpu` 作为当前候选固定参数，Wine10 的日志另显示其自身使用 in-process GPU / SwiftShader 路径。未手工添加关闭 CEF 沙箱、TLS 检查或 Steam 自动更新的参数，没有替换 Steam 可执行文件。当前结论仅覆盖此候选、依赖与 Steam 版本组合。
+
+### 下一步用户操作
+
+1. 在这次新打开的 Steam 窗口自行登录并完成 Steam Guard；不要把密码、验证码或登录二维码发到聊天。
+2. 在库中安装三国杀（AppID 1180320），保持默认安装目录；不选择应用宝现有目录。
+3. 安装完成后反馈，Codex 再从此 Steam 启动游戏并诊断。若界面仍不正常，反馈具体表现即可。
+4. 游戏进入大厅后，用户完成至少一场完整对局；这一步完成前 P1 仍未通过验收。
+
+项目根目录提供 `NSGS Steam.command` 与 `NSGS 三国杀.command` 双击入口，固定选择 Wine10 专用环境。两个入口通过 zsh 语法检查，调用同一已测试的 Python 运行器。
+
+### 32 位游戏静态预检
+
+只读解析应用宝已有 `Sgsc10th.exe`、`libcef.dll`、`libEGL.dll`、`libGLESv2.dll`、`steam_api.dll` 的 PE 导入表，五个文件全部为 x86。主程序依赖 VC Runtime 14 / UCRT，CEF 导入 D3D9/D3D11/DXGI 等库，详见 `docs/evidence/p1-game-imports.json`。该预检不代表运行库缺失，也不代表已执行游戏；没有据此预装一组未经证实需要的运行库。
 
 ## 保留与工具检查
 
@@ -58,6 +77,7 @@ GStreamer 1.28.5 官方 runtime pkg 的 SHA-256 与官方 `.sha256sum` 一致。
 cd /Users/pengqiangxu/AWork/Codex/NSGS
 python3 scripts/p1.py --candidate staging info
 python3 scripts/p1.py --candidate cx24 info
+python3 scripts/p1.py --candidate sikarugir10 info
 ```
 
 `steam` 启动相应候选；`game` 从同一 Steam 启动 1180320；`shutdown` 请求 Steam 正常退出。只有无响应且需要结束该候选时使用 `stop`，该命令固定 WINEPREFIX 调用该引擎的 wineserver，不按进程名全局终止。
