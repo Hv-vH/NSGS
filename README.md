@@ -1,6 +1,6 @@
 # NSGS：在 Mac 上稳定玩 Steam 三国杀
 
-方案日期：2026-10-27。当前交付为项目方案与开发交接文档，尚无可运行的 NSGS 应用。
+方案日期：2026-10-27；执行进展更新于 2026-10-28。当前已有隔离运行脚本和 P1 实测记录，尚无 SwiftUI 版 NSGS 应用，游戏可玩性尚未通过验收。
 
 目标：在用户当前的 Apple Silicon Mac 上，通过 Windows 兼容层运行 Steam 版《三国杀》，解决 Steam 登录不稳定的问题，逐步摆脱对付费 CrossOver 运行环境的依赖。
 
@@ -36,6 +36,15 @@ flowchart TD
 
 ## 当前文件与未来文件
 
-此目录目前只有方案文件。方案中出现的 `NSGS.app`、Swift 源码、诊断工具、运行引擎清单、测试报告和 Release 都是未来交付物。
+`config/` 固定候选来源与 SHA-256；`scripts/prepare_p1.py` 准备项目内运行库；`scripts/p1.py` 管理专用瓶子；`tests/` 验证工具保护边界；[P1 执行记录](docs/P1_REPORT.md) 区分基础执行、Steam 更新、登录和游戏实测。`NSGS.app`、Swift UI 和 Release 仍是未来交付物。
 
-下一步执行 [P1 最小实验](docs/P1_MINIMAL_EXPERIMENT.md)：保持现有 Surge 配置，先验证独立免费引擎中的 64 位 Steam 与 32 位游戏；仅在出现对应网络故障时启用小范围对照。
+继续 [P1 最小实验](docs/P1_MINIMAL_EXPERIMENT.md)：首轮 Wine Staging 11.18 黑屏，WineCX 24.0.7 内部回环连接被拒绝；后续定向 Wine 10.0 验证中。Surge 和应用宝环境保持不变。
+
+已准备候选的查询与启动入口（新克隆需要先运行准备脚本，再 init 和 install-steam）：
+
+```sh
+python3 scripts/p1.py --candidate sikarugir10 info
+python3 scripts/p1.py --candidate sikarugir10 steam
+```
+
+登录由用户在 Steam 窗口自行完成。运行数据、账号登录态与原始日志留在被 Git 忽略的 `prefixes/`、`runtime/`、`evidence/raw/` 中；不要将整个实验目录作为普通文件分享。

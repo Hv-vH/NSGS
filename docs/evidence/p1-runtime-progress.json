@@ -1,0 +1,36 @@
+{
+  "date": "2026-10-28",
+  "surge_modified": false,
+  "existing_tencent_modified": false,
+  "candidates": [
+    {
+      "id": "wine-staging-11.18",
+      "smoke_x86_x64": "passed",
+      "steam_architecture": "x86_64",
+      "steam_manifest": 1792618285,
+      "steam_update": "completed; manual relaunch required",
+      "login": "failed: user-confirmed all-black window with default and software CEF GPU settings",
+      "game": "not attempted",
+      "match": "not attempted"
+    },
+    {
+      "id": "winecx-24.0.7_7",
+      "smoke_x86_x64": "passed",
+      "steam_architecture": "x86_64",
+      "steam_manifest": 1792618285,
+      "steam_update": "completed with automatic relaunch",
+      "login": "failed internal transport: loopback TCP accepted then application connection rejected",
+      "visible_ui": "user confirmation pending",
+      "game": "not attempted",
+      "match": "not attempted"
+    },
+    {
+      "id": "winesikarugir-10.0_6",
+      "stage": "Steam update and user interface verification",
+      "reason": "targeted follow-up after first comparison; internal transport rejection in CX24",
+      "version": "wine-10.0 (Sikarugir)",
+      "smoke_x86_x64": "passed",
+      "steam_update": "first win32 stage completed; updater stayed alive without launching next stage; private logs retained and scoped restart performed"
+    }
+  ]
+}

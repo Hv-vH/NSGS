@@ -1,0 +1,19 @@
+{
+  "engine": "winesikarugir-10.0_6",
+  "results": [
+    {
+      "expected": "x86_64",
+      "pe_arch": "x86_64",
+      "returncode": 0,
+      "marker_verified": true,
+      "passed": true
+    },
+    {
+      "expected": "x86",
+      "pe_arch": "x86",
+      "returncode": 0,
+      "marker_verified": true,
+      "passed": true
+    }
+  ]
+}

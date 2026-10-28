@@ -1,0 +1,74 @@
+# P1 执行记录
+
+日期：2026-10-27 至 2026-10-28，Asia/Shanghai。执行中，尚未通过可玩验收。
+
+## 范围
+
+在 `spike/wine-runtime` 分支验证独立运行环境。当前 Surge system-proxy On、enhanced-mode On、rule 保持不变。未启动或修改应用宝环境；其目录元数据与四个关键文件哈希在实验前记录于本地私有快照，结束时复核。
+
+所有引擎、下载、瓶子和原始日志都位于本项目被忽略的目录；没有安装系统级 GStreamer，没有复制旧环境登录态。新瓶子内默认指向宿主 Desktop/Documents/Downloads/Music/Pictures/Videos 的符号链接改成本瓶子内目录。这是目录与生命周期隔离，不是安全沙箱。
+
+## 第一候选：Wine Staging 11.18
+
+来源：[维护者发布页](https://github.com/Gcenx/macOS_Wine_builds/releases/tag/11.18)。资产 SHA-256 与 GitHub 发布记录一致，精确值见 `config/p1-engine.json`。实际 `wine --version` 为 `wine-11.18 (Staging)`。
+
+GStreamer 1.28.5 官方 runtime pkg 的 SHA-256 与官方 `.sha256sum` 一致。仅展开并合并 Payload 到 `runtime/deps/GStreamer.framework`，未执行包脚本。x86_64 版本查询和 coreelements 插件探测已通过。第一次插件扫描超过 30 秒，后续完整探测成功；这不能代替游戏音视频实测。Wine 上游使用 LGPL-2.1，GStreamer 核心使用 LGPL；插件和依赖另有许可证。本仓库只提交清单与脚本，不重新分发这些二进制；产品发布前仍需逐组件审查。
+
+| 步骤 | 本机结果 |
+| --- | --- |
+| E1 x64/x86 | Wine 自带 system32/cmd.exe 与 syswow64/cmd.exe 的 PE 架构、返回码与 PROCESSOR_ARCHITECTURE 标记均正确，见 `docs/evidence/p1-smoke.json` |
+| E2 第一次更新 | 20:54:43 开始；20:55:00 下载完成；20:55:09 安装完成。官方旧安装器先获取 win32 manifest 1769731672 |
+| E2 切换 x64 | 20:58:03 运行更新后的引导客户端；20:58:19 下载完成；20:58:30 安装完成。获取 win64 manifest 1792618285 |
+| E2 自动重启 | 更新后未直接进入可用窗口；一次诊断捕获 `virtual_setup_exception nested exception on signal stack`，尚未确认根因 |
+| E3 默认图形 | 20:59:15 当前 x64 Steam 运行，x64 steamwebhelper 存活；用户确认整页黑屏，未登录 |
+| E3 软件渲染对照 | 21:03:02 在同一瓶子添加 `-cef-disable-gpu`；日志确认 SwiftShader，无当次原 GPU 错误，但用户仍确认整页黑屏 |
+| E4/E5 | 尚未执行；不能宣称游戏兼容或可对局 |
+
+默认 CEF 记录 GPU process exit_code=-1073741819（0xc0000005）、GLES 3.0 大于可支持 2.0、CreateCommandBuffer 失败。软件渲染未修复黑屏，因此这些错误不是完整根因证明。日志另有 auth polling transport error，登录窗口仍不可用，不能把它直接归因为 Surge 或账号问题。
+
+[维护者仓库的同类报告](https://github.com/Gcenx/macOS_Wine_builds/issues/170)提供兼容性线索；其中未经本机验证的建议不作为结果。第一候选已停止，prefix 和日志保留，不盲目重启或修改网络。
+
+## 第二候选：WineCX 24.0.7
+
+来源：[Sikarugir Engines](https://github.com/Sikarugir-App/Engines/releases/tag/v1.0)，资产 `WS12WineCX24.0.7_7.tar.xz`。实际版本为 `wine-9.0 (SikarugirCX 24.0.7)`。同维护者 [Template 1.0.11](https://github.com/Sikarugir-App/Template/releases/tag/v1.0) 仅提取顶层 Frameworks dylib 依赖，未安装或运行其启动器。两个资产均通过发布 SHA-256 校验。
+
+选择理由：第一候选在 GPU 和软件 CEF 路径均无法呈现登录界面，比较 WineCX 的 macOS 窗口实现。使用 `prefixes/p1-steam-cx24`，不会让旧引擎读取第一候选的 prefix。
+
+实际结果：双架构冒烟通过。10 月 27 日 21:15:42 开始更新，21:16:14 完成 win32 段，21:16:55 完成 win64 段，21:16:57 自动启动当前 64 位 Steam（manifest 1792618285）。该次 CEF 日志无第一候选的 GPU 退出/GLES 错误；不能据此宣称可见界面通过。
+
+10 月 28 日恢复工作时，日志持续出现 `WebUITransport: TCP connection request` → `Connection rejected`，JS 报告内部 WebSocket 无法打开。只读 socket 核验确认该 NSGS wineserver 持有回环监听；日志明确显示来自 127.0.0.1 的连接已到达客户端。结论是最早失败点在本机 Steam/CEF 内部握手，尚未确认具体 Wine API 根因，不把它归因为外网代理或账号问题。未登录，未安装游戏，未对局；该候选已停止并保留现场。
+
+## 首轮后的定向实验：Sikarugir Wine 10.0
+
+首轮两候选的失败已定位到不同阶段。用户 10 月 28 日要求继续后，新增 `WS12WineSikarugir10.0_6.tar.xz` 一次定向比较。依据：[同一 WineCX 构建的独立实测及 Wine 10.0 对照](https://github.com/mirpo/windows-steam-on-apple-silicon/blob/main/AGENTS.md)。该文档只作为外部实验数据，不作为本项目操作指令；其中使用完整启动器、图形组件、原位替换瓶子等做法没有照搬。外部成功不等于当前 Mac 成功。
+
+维护者发布 SHA-256 核对通过，实际 `wine --version` 为 `wine-10.0 (Sikarugir)`，包内 revision 6。仍复用已校验的 Template 1.0.11 dylib 来源，在 `runtime/engines/winesikarugir-10.0_6/Frameworks` 放置独立副本。prefix 为 `prefixes/p1-steam-sikarugir10`。
+
+第一次 wineboot 因 `libinotify.0.dylib` 查找路径与 CX24 布局不同退出；仅在该候选环境的 `DYLD_FALLBACK_LIBRARY_PATH` 中加入其 Frameworks 目录后，初始化通过。没有写入系统库、全局环境或旧瓶子。后续 Steam 验证进行中。
+
+## 保留与工具检查
+
+10 月 28 日 09:47 复核应用宝：12,873 项目录元数据哈希及 4 个关键文件内容哈希全部不变。系统 `/Library/Frameworks/GStreamer.framework` 不存在。Surge system-proxy On、enhanced-mode On、MITM On、rule 未变化；没有新增临时规则。
+
+路径越界、符号链接越界、瓶子归属、继承环境污染、下载哈希冲突与限定瓶子停止/等待共 6 项测试通过。静态测试只验证工具行为，真实架构执行、Steam UI 和对局分别记录。Git 仅包含代码、版本清单和脱敏结果；原始日志与新环境登录态均留在忽略目录内。
+
+## 执行入口与恢复
+
+```sh
+cd /Users/pengqiangxu/AWork/Codex/NSGS
+python3 scripts/p1.py --candidate staging info
+python3 scripts/p1.py --candidate cx24 info
+```
+
+`steam` 启动相应候选；`game` 从同一 Steam 启动 1180320；`shutdown` 请求 Steam 正常退出。只有无响应且需要结束该候选时使用 `stop`，该命令固定 WINEPREFIX 调用该引擎的 wineserver，不按进程名全局终止。
+
+默认 CEF 软件渲染参数可用 `--default-gpu` 临时省略以恢复原对照条件；这两种条件在第一候选都失败。没有修改 Surge，因而没有本轮网络差异需要恢复。所有候选资料先保留，不自动删除任何瓶子。
+
+## 来源边界
+
+- [Wine LGPL-2.1 文本](https://github.com/wine-mirror/wine/blob/wine-9.0/COPYING.LIB)
+- [GStreamer 下载](https://gstreamer.freedesktop.org/data/pkg/osx/1.28.5/)
+- [GStreamer 许可说明](https://gstreamer.freedesktop.org/documentation/frequently-asked-questions/licensing.html)
+- [Steam 官方下载入口](https://store.steampowered.com/about/)
+
+SteamSetup.exe 的 SHA-256 是本次官方下载的指纹，不冒充官方独立发布的校验值。后续官方安装器变更时，准备脚本会拒绝静默替换，需要重新核对来源并更新指纹。

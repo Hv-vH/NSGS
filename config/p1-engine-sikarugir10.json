@@ -1,0 +1,30 @@
+{
+  "id": "winesikarugir-10.0_6",
+  "version": "wine-10.0 (Sikarugir)",
+  "source": "https://github.com/Sikarugir-App/Engines/releases/tag/v1.0",
+  "archive_url": "https://github.com/Sikarugir-App/Engines/releases/download/v1.0/WS12WineSikarugir10.0_6.tar.xz",
+  "archive_sha256": "9da7ee0cbf386522f3a9906943726d9c3c125dbbd9ab120e3cde80e88d6091b2",
+  "wine_root": "runtime/engines/winesikarugir-10.0_6/Frameworks/wswine.bundle",
+  "prefix": "prefixes/p1-steam-sikarugir10",
+  "steam_installer_url": "https://cdn.fastly.steamstatic.com/client/installer/SteamSetup.exe",
+  "steam_installer_observed_sha256": "7d3654531c32d941b8cae81c4137fc542172bfa9635f169cb392f245a0a12bcb",
+  "steam_installer_hash_note": "Observed download fingerprint, not an independently published checksum",
+  "gstreamer_version": "1.28.5",
+  "gstreamer_root": "runtime/deps/GStreamer.framework/Versions/1.0",
+  "appid": "1180320",
+  "steam_arguments": [
+    "-cef-disable-gpu"
+  ],
+  "steam_arguments_reason": "Single-variable software CEF comparison after the staging candidate black screen; this candidate has a separate loopback transport rejection and is not verified playable",
+  "selection_reason": "Targeted follow-up after both initial candidates failed: WineCX24 rejects its own helper loopback connection; compare the exact Wine10 revision from an independent reproduction while keeping network and template dependencies fixed. External success is not local proof.",
+  "gstreamer_archive_url": "https://gstreamer.freedesktop.org/data/pkg/osx/1.28.5/gstreamer-1.0-1.28.5-universal.pkg",
+  "gstreamer_archive_sha256": "0a8fc7a1cf8d7bac833ca0ebe2fd196a199c2465e810cd5b1e4b4f720c258f43",
+  "log_directory": "evidence/raw/p1/sikarugir10",
+  "template_archive_url": "https://github.com/Sikarugir-App/Template/releases/download/v1.0/Template-1.0.11.tar.xz",
+  "template_archive_sha256": "9fa15479e7ff6abd99c1d07be285fb95f41fc6991586502427152b1f7d6ccb8a",
+  "template_scope": "Only top-level Contents/Frameworks/*.dylib dependencies extracted; launcher not installed or run",
+  "library_directories": [
+    "runtime/engines/winesikarugir-10.0_6/Frameworks"
+  ],
+  "library_directories_reason": "This engine wineserver rpath searches ../lib instead of the CX24 ../../ layout; include the verified Template dylibs in process-local fallback search"
+}
