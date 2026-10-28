@@ -1,0 +1,31 @@
+{
+  "checked_at": "2026-10-28T10:18:16.468843+08:00",
+  "candidate": "winesikarugir-10.0_6",
+  "steam_login": "user confirmed successful login to main client",
+  "appid": 1180320,
+  "buildid": 16156974,
+  "state_flags": 4,
+  "size_on_disk_bytes": 175182164,
+  "steam_architecture": "x86_64",
+  "game_architecture": "x86",
+  "cef_architecture": "x86",
+  "game_process_observed": true,
+  "game_process_pid": 79558,
+  "game_process_working_directory_verified": true,
+  "launch_time_from_steam_log": "2026-10-28 10:13:27 +08:00",
+  "visible_hall": "waiting for user confirmation",
+  "completed_match": "not confirmed",
+  "note": "Game was already running when this turn began; Codex did not launch a duplicate. No browser cache or account files were read.",
+  "observed_open_or_mapped_modules": [
+    "Sgsc10th.exe",
+    "libcef.dll",
+    "libEGL.dll",
+    "libGLESv2.dll",
+    "steam_api.dll",
+    "vcruntime140.dll",
+    "d3d11.dll",
+    "d3d9.dll",
+    "dxgi.dll"
+  ],
+  "module_observation_limit": "Loaded module names do not prove successful rendering or gameplay"
+}

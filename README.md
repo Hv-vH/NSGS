@@ -38,7 +38,7 @@ flowchart TD
 
 `config/` 固定候选来源与 SHA-256；`scripts/prepare_p1.py` 准备项目内运行库；`scripts/p1.py` 管理专用瓶子；`tests/` 验证工具保护边界；[P1 执行记录](docs/P1_REPORT.md) 区分基础执行、Steam 更新、登录和游戏实测。`NSGS.app`、Swift UI 和 Release 仍是未来交付物。
 
-继续 [P1 最小实验](docs/P1_MINIMAL_EXPERIMENT.md)：首轮 Wine Staging 11.18 黑屏，WineCX 24.0.7 内部回环连接被拒绝；后续定向 Wine 10.0 已通过双架构测试并运行当前 x64 Steam，内部连接拒绝消失，等待用户确认可见登录、安装游戏。Surge 和应用宝环境保持不变。
+继续 [P1 最小实验](docs/P1_MINIMAL_EXPERIMENT.md)：首轮 Wine Staging 11.18 黑屏，WineCX 24.0.7 内部回环连接被拒绝；后续定向 Wine 10.0 已通过双架构测试，用户确认 x64 Steam 正常登录并安装三国杀。本轮已检测到新瓶子中的 x86 游戏进程，正在等待大厅与完整对局验证。Surge 和应用宝环境保持不变。
 
 已准备候选的查询与启动入口（新克隆需要先运行准备脚本，再 init 和 install-steam）：
 

@@ -65,6 +65,14 @@ GStreamer 1.28.5 官方 runtime pkg 的 SHA-256 与官方 `.sha256sum` 一致。
 
 只读解析应用宝已有 `Sgsc10th.exe`、`libcef.dll`、`libEGL.dll`、`libGLESv2.dll`、`steam_api.dll` 的 PE 导入表，五个文件全部为 x86。主程序依赖 VC Runtime 14 / UCRT，CEF 导入 D3D9/D3D11/DXGI 等库，详见 `docs/evidence/p1-game-imports.json`。该预检不代表运行库缺失，也不代表已执行游戏；没有据此预装一组未经证实需要的运行库。
 
+### 用户登录与真实游戏进程
+
+用户随后明确确认 Steam 正常登录、三国杀安装完成。本轮活动 wineserver 的路径属于 Sikarugir Wine10；该瓶子出现 AppID 1180320 / BuildID 16156974 / StateFlags 4 的游戏 manifest，安装大小 175182164 字节。Steam 主程序为 x64，新安装的 Sgsc10th.exe 与 libcef.dll 为 x86。CX24 瓶子没有该游戏 manifest，且未被重新启动；同时到达的旧问答反馈不用于回改早先的 CX24 故障现场结论。
+
+Steam 日志记录游戏于 10 月 28 日 10:13:27 启动。本轮调查时游戏已经在运行，进程工作目录确认为新瓶子的 `steamapps/common/Sgsc10th`，因此没有重复执行启动或重启。详见 `docs/evidence/p1-game-launch.json`。未读取游戏 browserCache / Local Storage / IndexedDB 内容或 Steam 登录文件。
+
+目前 E3 以用户确认通过；E4 已验证真实 x86 游戏进程，仍需可见大厅确认；E5 完整对局尚未确认。单次较高 CPU 占用不直接归类为卡死，也不作为游戏可玩的证明。
+
 ## 保留与工具检查
 
 10 月 28 日 09:47 复核应用宝：12,873 项目录元数据哈希及 4 个关键文件内容哈希全部不变。系统 `/Library/Frameworks/GStreamer.framework` 不存在。Surge system-proxy On、enhanced-mode On、MITM On、rule 未变化；没有新增临时规则。

@@ -26,7 +26,7 @@
     },
     {
       "id": "winesikarugir-10.0_6",
-      "stage": "waiting for user-visible login confirmation and game installation",
+      "stage": "game started; waiting for visible hall and match verification",
       "reason": "targeted follow-up after first comparison; internal transport rejection in CX24",
       "version": "wine-10.0 (Sikarugir)",
       "smoke_x86_x64": "passed",
@@ -34,10 +34,10 @@
       "steam_architecture": "x86_64",
       "steam_manifest": 1792618285,
       "internal_transport": "loopback connections established; no Connection rejected in current logs",
-      "login": "login UI initialization log exists; user-visible and authenticated results pending",
-      "game": "not installed or executed in this prefix",
-      "match": "not attempted"
+      "login": "passed: user confirmed main client login",
+      "game": "AppID1180320 build16156974 installed in correct prefix; x86 process running with verified cwd",
+      "match": "not confirmed"
     }
   ],
-  "updated_at": "2026-10-28T10:01:02.441870+08:00"
+  "updated_at": "2026-10-28T10:18:16.468843+08:00"
 }
