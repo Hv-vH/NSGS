@@ -37,6 +37,8 @@
     "duplicate_game_launch_avoided": true,
     "visible_hall": "user screenshot confirmed visible hall on relaunch, accompanied by Program Error",
     "debugger_interference": "execute page fault 0xfff4fa8c in new thread during debugger attach; not clean evidence of spontaneous game crash",
-    "next_step": "default-argument relaunch without debugger; awaiting usability and match"
-  }
+    "next_step": "clean default launch completed one user-confirmed match; next optimize page transitions while preserving playable baseline",
+    "completed_match": "user confirmed one complete match on clean relaunch"
+  },
+  "record_scope": "Initial 2026-10-28 process snapshot; latest playable result is in follow_up_2026_10_29 and p1-game-retest-2026-10-29.json"
 }

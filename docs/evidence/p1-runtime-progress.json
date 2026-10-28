@@ -26,7 +26,7 @@
     },
     {
       "id": "winesikarugir-10.0_6",
-      "stage": "visible hall confirmed; non-debugger usability and match retest pending",
+      "stage": "minimal playable loop passed; performance optimization pending",
       "reason": "targeted follow-up after first comparison; internal transport rejection in CX24",
       "version": "wine-10.0 (Sikarugir)",
       "smoke_x86_x64": "passed",
@@ -35,10 +35,13 @@
       "steam_manifest": 1792618285,
       "internal_transport": "loopback connections established; no Connection rejected in current logs",
       "login": "passed: user confirmed main client login",
-      "game": "user screenshot confirms visible hall; Program Error overlapped debugger attach; clean default launch now running",
-      "match": "not confirmed",
-      "software_rendering_game_experiment": "prepared and command-boundary tested, not run"
+      "game": "visible hall and normal play confirmed on default game arguments without debugger",
+      "match": "passed: user completed one match",
+      "software_rendering_game_experiment": "prepared and command-boundary tested, not run",
+      "performance": "page transitions and animation/effects stutter; unchanged page relatively acceptable",
+      "stability_limit": "one match only; long-term stability and repeated restarts unverified"
     }
   ],
-  "updated_at": "2026-10-29T00:24:17.501021+08:00"
+  "updated_at": "2026-10-29T00:40:01.190258+08:00",
+  "minimal_playable_loop": "passed"
 }

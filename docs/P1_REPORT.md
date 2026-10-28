@@ -1,6 +1,6 @@
 # P1 执行记录
 
-日期：2026-10-27 至 2026-10-29，Asia/Shanghai。执行中，尚未通过可玩验收。
+日期：2026-10-27 至 2026-10-29，Asia/Shanghai。最小可玩闭环已通过：用户确认完成一局；流畅度与长期稳定性仍待解决。
 
 ## 范围
 
@@ -83,9 +83,17 @@ Steam 日志记录游戏于 10 月 28 日 10:13:27 启动。本轮调查时游�
 
 用户截图确认游戏大厅已显示，同时有 `Sgsc10th.exe` Program Error 和 Wine Debugger 窗口。调试记录在附加期间出现新线程的 `page fault on execute access to 0xfff4fa8c in wow64 32-bit code`；后续附加返回 error 5，另有遗留调试器。存在诊断过程触发异常的可能，**此次严重错误不能作为游戏自行崩溃的干净证据**。同屏 `AudioRtpReceiver::OnSetVolume: No audio channel exists` 只是线索，没有证据说明它导致该异常。用户截图含个人界面信息，未复制到 Git。
 
-00:20:44，在核对两个进程工作目录后，仅结束该次遗留调试器及对应游戏，保留 Steam，使用普通 `-applaunch 1180320` 重新启动。后续核验游戏 PID 89628 位于正确目录，无诊断/图形实验参数，也无该目录内调试器。未再次附加 WineDbg。见 `docs/evidence/p1-game-retest-2026-10-29.json`。当前等待用户确认可操作性及完整对局；大厅可见已有证据，可玩验收仍未通过。
+00:20:44，在核对两个进程工作目录后，仅结束该次遗留调试器及对应游戏，保留 Steam，使用普通 `-applaunch 1180320` 重新启动。后续核验游戏 PID 89628 位于正确目录，无诊断/图形实验参数，也无该目录内调试器。未再次附加 WineDbg。**用户随后确认已经完成一局游戏，可以正常游玩。** 见 `docs/evidence/p1-game-retest-2026-10-29.json`。E1–E5 最小闭环通过；具体游戏模式、时长与音频专项表现未单独记录，不能把一局成功扩大为长期稳定性通过。
 
 脚本新增可选 `--game-software-rendering`，仅在 `game` 动作的 AppID 后传入 `--disable-gpu --disable-gpu-compositing`，不会修改 Steam 配置或影响 Steam 自身参数。**仅准备并测试了命令构造，尚未实际运行该渲染对照**；看到默认图形能显示大厅后，先排除调试干扰。不把参数传递成功当作 CEF 确实采用软件渲染的证明。
+
+### 可玩后的性能基线
+
+用户反馈动画、特效和整个界面的页面切换会卡顿，同一页面停留后相对正常。对已运行进程仅做 `ps`、已加载文件和系统换页计数读取，没有附加调试器或打断对局。游戏三次 CPU 采样为 192.9%、203.4%、158.1%（macOS 多核计数），RSS 约 380 MiB。实际已加载 Wine 的 x86 d3d11/d3d9/dxgi/wined3d、游戏 ANGLE 库、MoltenVK 和 AppleMetalOpenGLRenderer；库加载不等于精确 GPU 路径或帧时间证明。
+
+8 GiB 主机当时 memory_pressure 报告全机 free 34%，已用 swap 6266.88 MiB；6.01 秒内 Swapins 增加 216 页、Swapouts 0 页、Pageouts 4 页（每页 16 KiB）。这只是全机短样本，不能把累计 swap 使用量当作当前游戏卡顿的根因。没有修改系统设置、关闭用户其他应用或更换游戏渲染。详见 `docs/evidence/p1-performance-baseline-2026-10-29.json`。
+
+已核验现有 Template-1.0.11 的 SHA-256，包内确有 DXMT v0.74 的 x86 d3d11/dxgi/d3d10core/winemetal 和 x86_64-unix/winemetal.so。根据 [官方运行要求](https://github.com/3Shain/dxmt/wiki/Device-System-Runtime-Specifications)，该路线支持 32 位，但还要核对 Wine 的特定导出接口。**本轮仅检查源包内容，没有提取/安装/启用 DXMT，没有新建性能 prefix。** 下一项具体变量与恢复方案见 `docs/P1_PERFORMANCE_EXPERIMENT.md`。
 
 ## 保留与工具检查
 

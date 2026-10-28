@@ -1,0 +1,43 @@
+{
+  "measured_at": "2026-10-29T00:30:36.825311+08:00",
+  "sampling_seconds": 6.01,
+  "page_size_bytes": 16384,
+  "system_page_count_deltas": {
+    "Pageins": 1668,
+    "Pageouts": 4,
+    "Swapins": 216,
+    "Swapouts": 0
+  },
+  "limit": "Whole-system short sample, not a game frame-time capture. Existing swap allocation does not establish active paging as the cause of stutter.",
+  "candidate": "winesikarugir-10.0_6",
+  "game_pid_at_observation": 89628,
+  "user_report": "Completed one match normally; animations and effects stutter significantly",
+  "game_cpu_percent_samples": [
+    192.9,
+    203.4,
+    158.1
+  ],
+  "game_rss_kib_samples": [
+    389024,
+    392132,
+    391484
+  ],
+  "system_ram_bytes": 8589934592,
+  "system_memory_free_percent": 34,
+  "system_swap_used_mib": 6266.88,
+  "observed_graphics_modules": [
+    "game libEGL.dll",
+    "game libGLESv2.dll",
+    "Wine builtin d3d11.dll",
+    "Wine builtin d3d9.dll",
+    "Wine builtin dxgi.dll",
+    "Wine wined3d.dll",
+    "libMoltenVK.dylib",
+    "AppleMetalOpenGLRenderer"
+  ],
+  "graphics_observation_limit": "Loaded modules do not prove exact active rendering backend, GPU utilization, or FPS. No GPU-disabled game experiment has run.",
+  "debugger_attached": false,
+  "frame_times_measured": false,
+  "user_report_detail": "Whole interface stalls briefly on page changes; staying on the same page is relatively acceptable",
+  "frame_time_root_cause": "not established"
+}

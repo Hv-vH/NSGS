@@ -1,6 +1,6 @@
 # NSGS：在 Mac 上稳定玩 Steam 三国杀
 
-方案日期：2026-10-27；执行进展更新于 2026-10-29。当前已有隔离运行脚本和 P1 实测记录，尚无 SwiftUI 版 NSGS 应用，游戏可玩性尚未通过验收。
+方案日期：2026-10-27；执行进展更新于 2026-10-29。P1 最小可玩闭环已通过：用户确认完成一局；页面切换与特效仍明显卡顿，流畅度和长期稳定性未通过验收。当前已有隔离运行脚本，尚无 SwiftUI 版 NSGS 应用。
 
 目标：在用户当前的 Apple Silicon Mac 上，通过 Windows 兼容层运行 Steam 版《三国杀》，解决 Steam 登录不稳定的问题，逐步摆脱对付费 CrossOver 运行环境的依赖。
 
@@ -38,7 +38,7 @@ flowchart TD
 
 `config/` 固定候选来源与 SHA-256；`scripts/prepare_p1.py` 准备项目内运行库；`scripts/p1.py` 管理专用瓶子；`tests/` 验证工具保护边界；[P1 执行记录](docs/P1_REPORT.md) 区分基础执行、Steam 更新、登录和游戏实测。`NSGS.app`、Swift UI 和 Release 仍是未来交付物。
 
-继续 [P1 最小实验](docs/P1_MINIMAL_EXPERIMENT.md)：首轮 Wine Staging 11.18 黑屏，WineCX 24.0.7 内部回环连接被拒绝；后续定向 Wine 10.0 已通过双架构测试，用户确认 x64 Steam 正常登录并安装三国杀。10 月 29 日用户截图确认 x86 游戏已显示大厅，同时出现严重错误；异常发生在调试器附加期间，正在按默认参数、不附加调试器复测。尚未完成真实对局。Surge 和应用宝环境保持不变。
+执行 [P1 最小实验](docs/P1_MINIMAL_EXPERIMENT.md) 后：首轮 Wine Staging 11.18 黑屏，WineCX 24.0.7 内部回环连接被拒绝；后续定向 Wine 10.0 已通过双架构测试及用户确认的 Steam 登录。10 月 29 日排除调试器附加干扰、按默认游戏参数重新启动后，用户确认完成一局、可以正常游玩。尚有页面切换与特效卡顿，下一步见 [P1 性能对照](docs/P1_PERFORMANCE_EXPERIMENT.md)。Surge 和应用宝环境保持不变。
 
 已准备候选的查询与启动入口（新克隆需要先运行准备脚本，再 init 和 install-steam）：
 
@@ -49,4 +49,4 @@ python3 scripts/p1.py --candidate sikarugir10 steam
 
 登录由用户在 Steam 窗口自行完成。运行数据、账号登录态与原始日志留在被 Git 忽略的 `prefixes/`、`runtime/`、`evidence/raw/` 中；不要将整个实验目录作为普通文件分享。
 
-本机已准备环境可双击根目录的 **NSGS Steam.command**。登录并安装 AppID 1180320 后，**NSGS 三国杀.command** 从同一瓶子启动游戏；该入口已准备，游戏可玩性仍需实测。
+本机已准备环境可双击根目录的 **NSGS Steam.command** 或 **NSGS 三国杀.command**。两者固定使用本次完成对局的 Wine10 瓶子；后者从同一 Steam 启动 AppID 1180320。当前验证范围为一局正常完成，不能代替长期稳定性和流畅度验证。

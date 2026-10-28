@@ -15,7 +15,13 @@
   "launch_route": "same Steam, -applaunch 1180320, no game arguments",
   "steam_preserved_during_game_relaunch": true,
   "debugger_attach_attempted_on_this_launch": false,
-  "user_observed_result": "pending",
-  "completed_match": "not confirmed",
-  "process_check_limit": "Snapshot is not proof of absence of every debugger; no attach was performed in this run."
+  "user_observed_result": "Completed one match; can play normally, with substantial animation/effect and page-transition stutter",
+  "completed_match": "passed: user confirmed one complete match",
+  "process_check_limit": "Snapshot is not proof of absence of every debugger; no attach was performed in this run.",
+  "match_count_confirmed": 1,
+  "mode_and_duration": "not separately recorded",
+  "long_term_stability": "not verified",
+  "audio_specific_validation": "not separately confirmed",
+  "minimal_playable_loop": "passed",
+  "updated_at": "2026-10-29T00:40:01.190258+08:00"
 }
