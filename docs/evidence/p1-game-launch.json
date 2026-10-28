@@ -13,7 +13,7 @@
   "game_process_pid": 79558,
   "game_process_working_directory_verified": true,
   "launch_time_from_steam_log": "2026-10-28 10:13:27 +08:00",
-  "visible_hall": "waiting for user confirmation",
+  "visible_hall": "failed: user confirmed no game window or game exited",
   "completed_match": "not confirmed",
   "note": "Game was already running when this turn began; Codex did not launch a duplicate. No browser cache or account files were read.",
   "observed_open_or_mapped_modules": [
@@ -27,5 +27,16 @@
     "d3d9.dll",
     "dxgi.dll"
   ],
-  "module_observation_limit": "Loaded module names do not prove successful rendering or gameplay"
+  "module_observation_limit": "Loaded module names do not prove successful rendering or gameplay",
+  "follow_up_2026_10_29": {
+    "previous_game_exited_at": "2026-10-28 12:40:20 +08:00",
+    "exit_code": 1,
+    "exit_cause": "unknown; no crash versus manual termination inference",
+    "native_sample": "CEF thread present; repeated Wine syscall frames prevented useful stack attribution",
+    "steam_session": "no window or unresponsive confirmed by user; normal shutdown failed; only owned prefix stopped and Steam restarted",
+    "duplicate_game_launch_avoided": true,
+    "visible_hall": "user screenshot confirmed visible hall on relaunch, accompanied by Program Error",
+    "debugger_interference": "execute page fault 0xfff4fa8c in new thread during debugger attach; not clean evidence of spontaneous game crash",
+    "next_step": "default-argument relaunch without debugger; awaiting usability and match"
+  }
 }

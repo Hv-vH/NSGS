@@ -1,6 +1,6 @@
 # NSGS：在 Mac 上稳定玩 Steam 三国杀
 
-方案日期：2026-10-27；执行进展更新于 2026-10-28。当前已有隔离运行脚本和 P1 实测记录，尚无 SwiftUI 版 NSGS 应用，游戏可玩性尚未通过验收。
+方案日期：2026-10-27；执行进展更新于 2026-10-29。当前已有隔离运行脚本和 P1 实测记录，尚无 SwiftUI 版 NSGS 应用，游戏可玩性尚未通过验收。
 
 目标：在用户当前的 Apple Silicon Mac 上，通过 Windows 兼容层运行 Steam 版《三国杀》，解决 Steam 登录不稳定的问题，逐步摆脱对付费 CrossOver 运行环境的依赖。
 
@@ -38,7 +38,7 @@ flowchart TD
 
 `config/` 固定候选来源与 SHA-256；`scripts/prepare_p1.py` 准备项目内运行库；`scripts/p1.py` 管理专用瓶子；`tests/` 验证工具保护边界；[P1 执行记录](docs/P1_REPORT.md) 区分基础执行、Steam 更新、登录和游戏实测。`NSGS.app`、Swift UI 和 Release 仍是未来交付物。
 
-继续 [P1 最小实验](docs/P1_MINIMAL_EXPERIMENT.md)：首轮 Wine Staging 11.18 黑屏，WineCX 24.0.7 内部回环连接被拒绝；后续定向 Wine 10.0 已通过双架构测试，用户确认 x64 Steam 正常登录并安装三国杀。本轮已检测到新瓶子中的 x86 游戏进程，正在等待大厅与完整对局验证。Surge 和应用宝环境保持不变。
+继续 [P1 最小实验](docs/P1_MINIMAL_EXPERIMENT.md)：首轮 Wine Staging 11.18 黑屏，WineCX 24.0.7 内部回环连接被拒绝；后续定向 Wine 10.0 已通过双架构测试，用户确认 x64 Steam 正常登录并安装三国杀。10 月 29 日用户截图确认 x86 游戏已显示大厅，同时出现严重错误；异常发生在调试器附加期间，正在按默认参数、不附加调试器复测。尚未完成真实对局。Surge 和应用宝环境保持不变。
 
 已准备候选的查询与启动入口（新克隆需要先运行准备脚本，再 init 和 install-steam）：
 

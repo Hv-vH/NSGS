@@ -1,0 +1,21 @@
+{
+  "checked_at": "2026-10-29T00:22:15.280920+08:00",
+  "game_processes": [
+    {
+      "pid": 89628,
+      "cwd_verified": true,
+      "status": "01:29 165.5 Rs",
+      "experimental_flags_present": false
+    }
+  ],
+  "debugger_processes": [],
+  "candidate": "winesikarugir-10.0_6",
+  "appid": 1180320,
+  "launched_at": "2026-10-29T00:20:44+08:00",
+  "launch_route": "same Steam, -applaunch 1180320, no game arguments",
+  "steam_preserved_during_game_relaunch": true,
+  "debugger_attach_attempted_on_this_launch": false,
+  "user_observed_result": "pending",
+  "completed_match": "not confirmed",
+  "process_check_limit": "Snapshot is not proof of absence of every debugger; no attach was performed in this run."
+}

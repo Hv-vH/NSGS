@@ -25,6 +25,29 @@ prepare = load("prepare_p1")
 
 
 class Guards(unittest.TestCase):
+    def test_game_rendering_switches_stay_after_appid_and_are_not_persistent(self):
+        with tempfile.TemporaryDirectory() as directory:
+            steam = Path(directory) / "steam.exe"
+            steam.touch()
+            with patch.object(runner, "STEAM", steam), patch.object(runner, "select_candidate"), \
+                    patch.object(runner, "require_owned_prefix"), \
+                    patch.object(runner, "CONFIG", {"appid": "1180320", "steam_arguments": ["-cef-disable-gpu"]}), \
+                    patch.object(runner, "run_wine") as launch:
+                with patch.object(runner.sys, "argv", ["p1.py", "game", "--game-software-rendering"]):
+                    runner.main()
+                self.assertEqual(launch.call_args.args[1],
+                                 [str(steam), "-cef-disable-gpu", "-applaunch", "1180320",
+                                  "--disable-gpu", "--disable-gpu-compositing"])
+                with patch.object(runner.sys, "argv", ["p1.py", "game"]):
+                    runner.main()
+                self.assertEqual(launch.call_args.args[1],
+                                 [str(steam), "-cef-disable-gpu", "-applaunch", "1180320"])
+                with patch.object(runner.sys, "argv", ["p1.py", "steam", "--game-software-rendering"]), \
+                        patch.object(runner.sys, "stderr", io.StringIO()):
+                    with self.assertRaises(SystemExit) as result:
+                        runner.main()
+                    self.assertEqual(result.exception.code, 2)
+
     def test_stop_and_wait_target_only_selected_prefix(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory) / "engine"

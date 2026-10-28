@@ -15,7 +15,7 @@
   "steam_arguments": [
     "-cef-disable-gpu"
   ],
-  "steam_arguments_reason": "Single-variable software CEF comparison after the staging candidate black screen; this candidate has a separate loopback transport rejection and is not verified playable",
+  "steam_arguments_reason": "Steam-only software CEF workaround retained for this experiment; this candidate has user-confirmed Steam login and visible game hall. Game and match stability are still under investigation.",
   "selection_reason": "Targeted follow-up after both initial candidates failed: WineCX24 rejects its own helper loopback connection; compare the exact Wine10 revision from an independent reproduction while keeping network and template dependencies fixed. External success is not local proof.",
   "gstreamer_archive_url": "https://gstreamer.freedesktop.org/data/pkg/osx/1.28.5/gstreamer-1.0-1.28.5-universal.pkg",
   "gstreamer_archive_sha256": "0a8fc7a1cf8d7bac833ca0ebe2fd196a199c2465e810cd5b1e4b4f720c258f43",

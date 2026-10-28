@@ -1,6 +1,6 @@
 # P1 执行记录
 
-日期：2026-10-27 至 2026-10-28，Asia/Shanghai。执行中，尚未通过可玩验收。
+日期：2026-10-27 至 2026-10-29，Asia/Shanghai。执行中，尚未通过可玩验收。
 
 ## 范围
 
@@ -52,7 +52,7 @@ GStreamer 1.28.5 官方 runtime pkg 的 SHA-256 与官方 `.sha256sum` 一致。
 
 保留 `-cef-disable-gpu` 作为当前候选固定参数，Wine10 的日志另显示其自身使用 in-process GPU / SwiftShader 路径。未手工添加关闭 CEF 沙箱、TLS 检查或 Steam 自动更新的参数，没有替换 Steam 可执行文件。当前结论仅覆盖此候选、依赖与 Steam 版本组合。
 
-### 下一步用户操作
+### 当时的登录与安装交接（已完成）
 
 1. 在这次新打开的 Steam 窗口自行登录并完成 Steam Guard；不要把密码、验证码或登录二维码发到聊天。
 2. 在库中安装三国杀（AppID 1180320），保持默认安装目录；不选择应用宝现有目录。
@@ -71,13 +71,29 @@ GStreamer 1.28.5 官方 runtime pkg 的 SHA-256 与官方 `.sha256sum` 一致。
 
 Steam 日志记录游戏于 10 月 28 日 10:13:27 启动。本轮调查时游戏已经在运行，进程工作目录确认为新瓶子的 `steamapps/common/Sgsc10th`，因此没有重复执行启动或重启。详见 `docs/evidence/p1-game-launch.json`。未读取游戏 browserCache / Local Storage / IndexedDB 内容或 Steam 登录文件。
 
-目前 E3 以用户确认通过；E4 已验证真实 x86 游戏进程，仍需可见大厅确认；E5 完整对局尚未确认。单次较高 CPU 占用不直接归类为卡死，也不作为游戏可玩的证明。
+该时点 E3 以用户确认通过；E4 已验证真实 x86 游戏进程，但用户随后确认没有游戏窗口。单次较高 CPU 占用不直接归类为卡死，也不作为游戏可玩的证明。后续结果见下文。
+
+### 10 月 29 日：显示大厅、诊断干扰与无调试器复测
+
+恢复工作时原游戏 PID 已不存在。Steam 日志记录它在 10 月 28 日 12:40:20 退出、码 1；不能据此区分崩溃与手动终止。原生采样文件已完成，但 CEF 主线程出现大量重复 `__wine_syscall_dispatcher` 帧，不能可靠定位调用者。采样原文仅在 `evidence/raw/p1/sikarugir10/`。
+
+已登录的 Steam 仍有进程，但新的 `-applaunch 1180320` 请求没有产生游戏进程或新增游戏日志。用户明确确认 Steam 无窗口或卡住。尝试正常 shutdown 后仍未退出，00:10:48 仅停止并重开本项目 Wine10 瓶子；没有操作其他 Wine 环境。00:11:21 再次通过 Steam 启动游戏，新的 x86 进程工作目录正确。
+
+该次给游戏追加的 `--enable-logging` / `--log-file` 已在进程参数中核实，但未生成指定 CEF 日志；不能说详细日志已启用。静态版本标记为 CEF `87.1.14+ga29e9a3+chromium-87.0.4280.141`。线程诊断确认 CEF 主线程、GPU、渲染与 Wine D3D 工作线程均存在，并不单独证明功能通过。
+
+用户截图确认游戏大厅已显示，同时有 `Sgsc10th.exe` Program Error 和 Wine Debugger 窗口。调试记录在附加期间出现新线程的 `page fault on execute access to 0xfff4fa8c in wow64 32-bit code`；后续附加返回 error 5，另有遗留调试器。存在诊断过程触发异常的可能，**此次严重错误不能作为游戏自行崩溃的干净证据**。同屏 `AudioRtpReceiver::OnSetVolume: No audio channel exists` 只是线索，没有证据说明它导致该异常。用户截图含个人界面信息，未复制到 Git。
+
+00:20:44，在核对两个进程工作目录后，仅结束该次遗留调试器及对应游戏，保留 Steam，使用普通 `-applaunch 1180320` 重新启动。后续核验游戏 PID 89628 位于正确目录，无诊断/图形实验参数，也无该目录内调试器。未再次附加 WineDbg。见 `docs/evidence/p1-game-retest-2026-10-29.json`。当前等待用户确认可操作性及完整对局；大厅可见已有证据，可玩验收仍未通过。
+
+脚本新增可选 `--game-software-rendering`，仅在 `game` 动作的 AppID 后传入 `--disable-gpu --disable-gpu-compositing`，不会修改 Steam 配置或影响 Steam 自身参数。**仅准备并测试了命令构造，尚未实际运行该渲染对照**；看到默认图形能显示大厅后，先排除调试干扰。不把参数传递成功当作 CEF 确实采用软件渲染的证明。
 
 ## 保留与工具检查
 
 10 月 28 日 09:47 复核应用宝：12,873 项目录元数据哈希及 4 个关键文件内容哈希全部不变。系统 `/Library/Frameworks/GStreamer.framework` 不存在。Surge system-proxy On、enhanced-mode On、MITM On、rule 未变化；没有新增临时规则。
 
-路径越界、符号链接越界、瓶子归属、继承环境污染、下载哈希冲突与限定瓶子停止/等待共 6 项测试通过。静态测试只验证工具行为，真实架构执行、Steam UI 和对局分别记录。Git 仅包含代码、版本清单和脱敏结果；原始日志与新环境登录态均留在忽略目录内。
+10 月 29 日再次复核上述应用宝元数据与文件哈希一致，Surge 四个运行模式字段未变，见 `docs/evidence/p1-preservation-2026-10-29.json`。
+
+路径越界、符号链接越界、瓶子归属、继承环境污染、下载哈希冲突、限定瓶子停止/等待及游戏参数隔离共 7 项测试通过。游戏参数检查包含开关仅传给游戏、下次默认启动不残留、错误动作拒绝实验开关。静态测试只验证工具行为，真实架构执行、Steam UI 和对局分别记录。Git 仅包含代码、版本清单和脱敏结果；原始日志与新环境登录态均留在忽略目录内。
 
 ## 执行入口与恢复
 
@@ -91,6 +107,8 @@ python3 scripts/p1.py --candidate sikarugir10 info
 `steam` 启动相应候选；`game` 从同一 Steam 启动 1180320；`shutdown` 请求 Steam 正常退出。只有无响应且需要结束该候选时使用 `stop`，该命令固定 WINEPREFIX 调用该引擎的 wineserver，不按进程名全局终止。
 
 默认 CEF 软件渲染参数可用 `--default-gpu` 临时省略以恢复原对照条件；这两种条件在第一候选都失败。没有修改 Surge，因而没有本轮网络差异需要恢复。所有候选资料先保留，不自动删除任何瓶子。
+
+游戏软件渲染对照入口为 `python3 scripts/p1.py --candidate sikarugir10 game --game-software-rendering`，当前不需要执行。恢复时先正常退出游戏，再用普通 `game` 或双击 `NSGS 三国杀.command` 启动；没有持久化的启动参数需要删除。不要在用户可能正在对局时自动重启。
 
 ## 来源边界
 

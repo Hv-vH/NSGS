@@ -1,5 +1,5 @@
 {
-  "date": "2026-10-28",
+  "date": "2026-10-29",
   "surge_modified": false,
   "existing_tencent_modified": false,
   "candidates": [
@@ -26,7 +26,7 @@
     },
     {
       "id": "winesikarugir-10.0_6",
-      "stage": "game started; waiting for visible hall and match verification",
+      "stage": "visible hall confirmed; non-debugger usability and match retest pending",
       "reason": "targeted follow-up after first comparison; internal transport rejection in CX24",
       "version": "wine-10.0 (Sikarugir)",
       "smoke_x86_x64": "passed",
@@ -35,9 +35,10 @@
       "steam_manifest": 1792618285,
       "internal_transport": "loopback connections established; no Connection rejected in current logs",
       "login": "passed: user confirmed main client login",
-      "game": "AppID1180320 build16156974 installed in correct prefix; x86 process running with verified cwd",
-      "match": "not confirmed"
+      "game": "user screenshot confirms visible hall; Program Error overlapped debugger attach; clean default launch now running",
+      "match": "not confirmed",
+      "software_rendering_game_experiment": "prepared and command-boundary tested, not run"
     }
   ],
-  "updated_at": "2026-10-28T10:18:16.468843+08:00"
+  "updated_at": "2026-10-29T00:24:17.501021+08:00"
 }

@@ -151,8 +151,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=["info", "init", "smoke", "install-steam", "steam", "game", "shutdown", "stop"])
     parser.add_argument("--default-gpu", action="store_true", help="Omit the experimental Steam CEF GPU workaround")
+    parser.add_argument("--game-software-rendering", action="store_true",
+                        help="Game-only experiment: pass CEF software rendering switches after AppID")
     parser.add_argument("--candidate", choices=["staging", "cx24", "sikarugir10"], default="staging")
     options = parser.parse_args()
+    if options.game_software_rendering and options.action != "game":
+        parser.error("--game-software-rendering is only valid for the game action")
     select_candidate(options.candidate)
     action = options.action
     if action not in ("info", "init"):
@@ -208,6 +212,8 @@ def main():
             args += CONFIG.get("steam_arguments", [])
         if action == "game":
             args += ["-applaunch", CONFIG["appid"]]
+            if options.game_software_rendering:
+                args += ["--disable-gpu", "--disable-gpu-compositing"]
         elif action == "shutdown":
             args += ["-shutdown"]
         run_wine(action, args, wait=False)
