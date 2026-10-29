@@ -36,7 +36,8 @@ OWNER = PREFIX / ".nsgs-p1.json"
 def select_candidate(candidate):
     global CONFIG, ROOT, PREFIX, RAW, STEAM, OWNER
     filename = {"staging": "p1-engine.json", "cx24": "p1-engine-cx24.json",
-                "sikarugir10": "p1-engine-sikarugir10.json"}[candidate]
+                "sikarugir10": "p1-engine-sikarugir10.json",
+                "sikarugir10-dxmt": "p1-engine-sikarugir10-dxmt.json"}[candidate]
     CONFIG = json.loads((BASE / "config" / filename).read_text())
     ROOT = local_path(CONFIG["wine_root"])
     PREFIX = local_path(CONFIG["prefix"])
@@ -60,10 +61,21 @@ def require_owned_prefix():
         raise RuntimeError("Prefix belongs to a different engine; use a separate experiment")
 
 
+def require_renderer():
+    if not CONFIG.get("wine_dllpath_prepend"):
+        return
+    if not CONFIG.get("renderer_files_sha256"):
+        raise RuntimeError("Renderer has no verified file manifest")
+    for name, expected in CONFIG["renderer_files_sha256"].items():
+        path = local_path(name)
+        if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != expected:
+            raise RuntimeError("Experimental renderer is missing or changed; prepare it before launch")
+
+
 def environment():
     env = dict(os.environ)
     for key in list(env):
-        if key.startswith(("WINE", "DXVK_", "VK_", "GST_", "DYLD_")):
+        if key.startswith(("WINE", "DXVK_", "DXMT_", "VK_", "GST_", "DYLD_")):
             env.pop(key)
     env.update({
         "WINEPREFIX": str(PREFIX),
@@ -74,6 +86,8 @@ def environment():
     })
     if CONFIG.get("wine_dllpath"):
         env["WINEDLLPATH"] = str(local_path(CONFIG["wine_dllpath"]))
+    if CONFIG.get("wine_dllpath_prepend"):
+        env["WINEDLLPATH_PREPEND"] = str(local_path(CONFIG["wine_dllpath_prepend"]))
     libraries = [str(local_path(value)) for value in CONFIG.get("library_directories", [])]
     gst = local_path(CONFIG["gstreamer_root"])
     if gst.exists():
@@ -131,6 +145,43 @@ def pe_arch(path):
     return {0x14C: "x86", 0x8664: "x86_64"}.get(struct.unpack_from("<H", pe, 4)[0], "other")
 
 
+def wait_prefix(timeout):
+    try:
+        result = subprocess.run([str(ROOT / "bin/wineserver"), "-w"],
+                                env=environment(), capture_output=True, timeout=timeout)
+    except subprocess.TimeoutExpired:
+        return False
+    if result.returncode != 0:
+        raise RuntimeError("Cannot verify selected prefix has stopped")
+    return True
+
+
+def stop_prefix():
+    result = subprocess.run([str(ROOT / "bin/wineserver"), "-k"], env=environment(), capture_output=True)
+    if result.returncode != 0:
+        raise RuntimeError("Failed to stop selected prefix")
+    if not wait_prefix(15):
+        raise RuntimeError("Stop requested, but this prefix did not exit within 15 seconds")
+    print(json.dumps({"stopped_prefix": str(PREFIX), "returncode": 0}))
+
+
+def steam_is_running():
+    """Match the selected Steam executable without reading process arguments."""
+    rows = subprocess.run(["/bin/ps", "-axo", "pid=,comm="],
+                          capture_output=True, text=True, check=True).stdout.splitlines()
+    for row in rows:
+        fields = row.strip().split(None, 1)
+        if len(fields) != 2 or not fields[1].lower().endswith("steam.exe"):
+            continue
+        files = subprocess.run(["/usr/sbin/lsof", "-p", fields[0], "-Fn"],
+                               capture_output=True, text=True)
+        if files.returncode not in (0, 1):
+            raise RuntimeError("Cannot inspect the selected Steam process")
+        if "n" + str(STEAM) in files.stdout.splitlines():
+            return True
+    return False
+
+
 def isolate_shell_folders():
     """Replace only freshly created external folder links in this prefix."""
     users = PREFIX / "drive_c/users"
@@ -149,11 +200,11 @@ def isolate_shell_folders():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=["info", "init", "smoke", "install-steam", "steam", "game", "shutdown", "stop"])
+    parser.add_argument("action", choices=["info", "init", "smoke", "install-steam", "steam", "game", "shutdown", "quit", "stop"])
     parser.add_argument("--default-gpu", action="store_true", help="Omit the experimental Steam CEF GPU workaround")
     parser.add_argument("--game-software-rendering", action="store_true",
                         help="Game-only experiment: pass CEF software rendering switches after AppID")
-    parser.add_argument("--candidate", choices=["staging", "cx24", "sikarugir10"], default="staging")
+    parser.add_argument("--candidate", choices=["staging", "cx24", "sikarugir10", "sikarugir10-dxmt"], default="staging")
     options = parser.parse_args()
     if options.game_software_rendering and options.action != "game":
         parser.error("--game-software-rendering is only valid for the game action")
@@ -161,6 +212,8 @@ def main():
     action = options.action
     if action not in ("info", "init"):
         require_owned_prefix()
+    if action in ("smoke", "steam", "game", "install-steam", "init"):
+        require_renderer()
     if action == "info":
         print(json.dumps({"engine": CONFIG["id"], "wine": str(wine_binary()),
                           "prefix": str(PREFIX), "steam_exists": STEAM.exists()}))
@@ -217,16 +270,22 @@ def main():
         elif action == "shutdown":
             args += ["-shutdown"]
         run_wine(action, args, wait=False)
+    elif action == "quit":
+        if wait_prefix(2):
+            print(json.dumps({"prefix_already_stopped": str(PREFIX)}))
+        elif not steam_is_running():
+            # A webhelper or game may survive closing Steam. Starting steam.exe
+            # just to request shutdown can create a new session in this state.
+            stop_prefix()
+        else:
+            run_wine("shutdown", [str(STEAM), "-shutdown"], wait=True, timeout=15)
+            if not wait_prefix(12):
+                stop_prefix()
+            else:
+                print(json.dumps({"prefix_exited_normally": str(PREFIX)}))
     elif action == "stop":
-        result = subprocess.run([str(ROOT / "bin/wineserver"), "-k"], env=environment(), capture_output=True)
-        if result.returncode == 0:
-            try:
-                result = subprocess.run([str(ROOT / "bin/wineserver"), "-w"], env=environment(),
-                                        capture_output=True, timeout=15)
-            except subprocess.TimeoutExpired:
-                raise RuntimeError("Stop requested, but this prefix did not exit within 15 seconds")
-        print(json.dumps({"stopped_prefix": str(PREFIX), "returncode": result.returncode}))
-        raise SystemExit(result.returncode)
+        stop_prefix()
+        raise SystemExit(0)
 
 
 if __name__ == "__main__":

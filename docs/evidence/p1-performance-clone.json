@@ -1,0 +1,15 @@
+{
+  "copied_at": "2026-10-29T10:47:45.762138+08:00",
+  "source": "prefixes/p1-steam-sikarugir10",
+  "destination": "prefixes/p1-steam-sikarugir10-dxmt",
+  "entries_verified": 13348,
+  "source_unchanged_during_copy": true,
+  "copy_matched_before_experiment_changes": true,
+  "source_links_rewritten": 1,
+  "changes_in_copy": [
+    "ownership marker",
+    "x86 winemetal.dll bridge",
+    "local source-prefix symlinks"
+  ],
+  "source_prefix_and_engine_modified": false
+}

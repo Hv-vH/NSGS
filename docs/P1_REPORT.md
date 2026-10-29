@@ -1,12 +1,12 @@
 # P1 执行记录
 
-日期：2026-10-27 至 2026-10-29，Asia/Shanghai。最小可玩闭环已通过：用户确认完成一局；流畅度与长期稳定性仍待解决。
+日期：2026-10-27 至 2026-10-29，Asia/Shanghai。最小可玩闭环已通过；独立 DXMT 副本获用户确认完成一局、切页和特效明显更流畅，正常退出和重启回到大厅也通过。长期稳定性尚未验收。
 
 ## 范围
 
 在 `spike/wine-runtime` 分支验证独立运行环境。当前 Surge system-proxy On、enhanced-mode On、rule 保持不变。未启动或修改应用宝环境；其目录元数据与四个关键文件哈希在实验前记录于本地私有快照，结束时复核。
 
-所有引擎、下载、瓶子和原始日志都位于本项目被忽略的目录；没有安装系统级 GStreamer，没有复制旧环境登录态。新瓶子内默认指向宿主 Desktop/Documents/Downloads/Music/Pictures/Videos 的符号链接改成本瓶子内目录。这是目录与生命周期隔离，不是安全沙箱。
+所有引擎、下载、瓶子和原始日志都位于本项目被忽略的目录；没有安装系统级 GStreamer，没有复制应用宝环境登录态。后续性能实验仅在本机私有目录复制 NSGS 自己的已验证环境。新瓶子内默认指向宿主 Desktop/Documents/Downloads/Music/Pictures/Videos 的符号链接改成本瓶子内目录。这是目录与生命周期隔离，不是安全沙箱。
 
 ## 第一候选：Wine Staging 11.18
 
@@ -93,7 +93,27 @@ Steam 日志记录游戏于 10 月 28 日 10:13:27 启动。本轮调查时游�
 
 8 GiB 主机当时 memory_pressure 报告全机 free 34%，已用 swap 6266.88 MiB；6.01 秒内 Swapins 增加 216 页、Swapouts 0 页、Pageouts 4 页（每页 16 KiB）。这只是全机短样本，不能把累计 swap 使用量当作当前游戏卡顿的根因。没有修改系统设置、关闭用户其他应用或更换游戏渲染。详见 `docs/evidence/p1-performance-baseline-2026-10-29.json`。
 
-已核验现有 Template-1.0.11 的 SHA-256，包内确有 DXMT v0.74 的 x86 d3d11/dxgi/d3d10core/winemetal 和 x86_64-unix/winemetal.so。根据 [官方运行要求](https://github.com/3Shain/dxmt/wiki/Device-System-Runtime-Specifications)，该路线支持 32 位，但还要核对 Wine 的特定导出接口。**本轮仅检查源包内容，没有提取/安装/启用 DXMT，没有新建性能 prefix。** 下一项具体变量与恢复方案见 `docs/P1_PERFORMANCE_EXPERIMENT.md`。
+已核验现有 Template-1.0.11 的 SHA-256，包内确有 DXMT v0.74 的 x86 d3d11/dxgi/d3d10core/winemetal 和 x86_64-unix/winemetal.so。根据 [官方运行要求](https://github.com/3Shain/dxmt/wiki/Device-System-Runtime-Specifications)，该路线支持 32 位，但还要核对 Wine 的特定导出接口。**00:30 性能基线阶段仅检查源包内容，尚未启用 DXMT。** 随后执行结果如下，完整变量与恢复方案见 `docs/P1_PERFORMANCE_EXPERIMENT.md`。
+
+### 10 月 29 日：独立 DXMT 性能副本
+
+继续性能实验时用户确认此前已关闭游戏窗口，程序坞图标无响应；原游戏进程累计运行约 10 小时且仍留在后台，关闭窗口时间未知。F0 的同窗口五次切页没有完成，不能补写为已取得对照数据。正常关闭未清理全部进程后，只停止本项目 Wine10 瓶子，源文件保留。
+
+固定相同 Wine10、Steam、游戏版本与 Surge 配置，在源停止时复制独立 prefix `p1-steam-sikarugir10-dxmt`，全量比对 13,348 项内容/目录/链接一致，复制期间源不变。新目录仅改变归属标记、内部路径链接和 x86 winemetal 桥接文件。账号状态只在本机私有副本内，未读取或提交登录文件内容。
+
+从已验证 Template 1.0.11 提取 DXMT 0.74 的 x86 DLL 与 x86_64 Unix 桥接；Wine 的 `macdrv_functions` 导出表存在。桥接的构建机路径是 LC_ID_DYLIB 标识，不是实际加载依赖；正确重设标识并用本地 ntdll 链接后重新签名，校验通过。准备脚本保留来源与处理后文件哈希，复制和运行入口拒绝缺失或改变的组件。
+
+副本 x64/x86 cmd 执行通过。装载探针显示 d3d11/DXGI/winemetal 装入；该 DLL 无 DllRegisterServer，探针没有注册功能，不把其退出信息当作 GPU 功能验收。10:56:47 Steam 启动 AppID 1180320，核对游戏工作目录属于副本，文件映射确认真实 DXMT d3d11、dxgi、winemetal DLL 和 winemetal.so。x64 Steam 的 DXGI 仍来自原引擎。Wine wined3d 同样有映射，尚不能确认游戏所有渲染都经过 DXMT。
+
+用户按实验反馈：**切页和特效明显更流畅，已完成一局。** 记录为主观体验改善和副本单局通过；首次/重复切页没有分别量化，FPS 和帧时间未测，音频与长期稳定性未专项通过。本次无调试器附加、无软件游戏渲染参数和高频图形调用日志。
+
+针对关闭窗口后残留后台的问题，新增 `quit` 及两套独立退出入口。检查真实 Steam 主进程属于所选 prefix 后请求正常退出，等待启动请求结束再等待瓶子，超时按归属清理；只有助手残留时不通过启动 Steam 来关闭。开发验证曾发现一次 shutdown 请求后仍有原瓶子的助手，已仅清理该源会话并补测试。修复后的闲置原瓶子退出实测未重启 Steam。
+
+用户完成本次对局后实际调用新退出入口：Steam shutdown 返回 0，所选瓶子正常退出，旧 Steam 与游戏 PID 均消失，没有调用强制停止。随后重新打开相同副本，新游戏进程归属与 DXMT 映射再次核实；用户确认“正常回到大厅，页面仍流畅”。本次覆盖一次完整退出/重启，不能代替长期可靠性测试。
+
+据此将 `NSGS Steam.command`、`NSGS 三国杀.command`、`NSGS 退出.command` 改为 DXMT 组合；`NSGS 原版三国杀.command` 与 `NSGS 原版退出.command` 保留原图形组合。没有覆盖原 prefix 或更换原引擎；原瓶子在退出核验中产生过自身运行日志，不宣称整轮完全字节不变。
+
+证据：`p1-dxmt-preparation.json`、`p1-performance-clone.json`、`p1-smoke-sikarugir10-dxmt.json`、`p1-performance-dxmt-2026-10-29.json`；均在 `docs/evidence/`。
 
 ## 保留与工具检查
 
@@ -103,6 +123,8 @@ Steam 日志记录游戏于 10 月 28 日 10:13:27 启动。本轮调查时游�
 
 路径越界、符号链接越界、瓶子归属、继承环境污染、下载哈希冲突、限定瓶子停止/等待及游戏参数隔离共 7 项测试通过。游戏参数检查包含开关仅传给游戏、下次默认启动不残留、错误动作拒绝实验开关。静态测试只验证工具行为，真实架构执行、Steam UI 和对局分别记录。Git 仅包含代码、版本清单和脱敏结果；原始日志与新环境登录态均留在忽略目录内。
 
+11:01 性能阶段再次确认应用宝 12,873 项元数据和 4 个关键文件内容未变，Surge 仍为三项 On / rule，见 `docs/evidence/p1-preservation-performance-2026-10-29.json`。新增副本保护、图形组件哈希和会话退出测试后，共 15 项通过；命令入口 zsh 语法检查通过。
+
 ## 执行入口与恢复
 
 ```sh
@@ -110,9 +132,12 @@ cd /Users/pengqiangxu/AWork/Codex/NSGS
 python3 scripts/p1.py --candidate staging info
 python3 scripts/p1.py --candidate cx24 info
 python3 scripts/p1.py --candidate sikarugir10 info
+python3 scripts/p1.py --candidate sikarugir10-dxmt info
 ```
 
 `steam` 启动相应候选；`game` 从同一 Steam 启动 1180320；`shutdown` 请求 Steam 正常退出。只有无响应且需要结束该候选时使用 `stop`，该命令固定 WINEPREFIX 调用该引擎的 wineserver，不按进程名全局终止。
+
+新增 `quit` 把正常关闭、等待和超时清理串成一个入口；在结束对局后使用。恢复原图形组合时先 `--candidate sikarugir10-dxmt quit`，再 `--candidate sikarugir10 game`。保留副本以便诊断，不删除任何环境。
 
 默认 CEF 软件渲染参数可用 `--default-gpu` 临时省略以恢复原对照条件；这两种条件在第一候选都失败。没有修改 Surge，因而没有本轮网络差异需要恢复。所有候选资料先保留，不自动删除任何瓶子。
 

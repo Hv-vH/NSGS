@@ -1,6 +1,6 @@
 # P1 后续：页面切换与特效性能对照
 
-日期：2026-10-29。状态：基线记录完成，候选来源已核查，图形切换尚未实施。
+日期：2026-10-29。状态：DXMT 副本获用户确认切页和特效明显更流畅、完成一局；正常退出及重启回到大厅通过，已选为日常入口。帧时间和长期稳定性未验收。
 
 ## 已通过与待解决
 
@@ -33,7 +33,7 @@
 | F3：体验对照 | 在副本中重复 F0，再完成一局 | 确认切页停顿与特效是否改善，鼠标、中文、音频与游戏逻辑无回归。无可靠数值时明确仅为用户主观比较 |
 | F4：保留或恢复 | 有改善才记录候选为下一基线；未改善/黑屏/崩溃则停止副本 | 使用原来的启动入口恢复已可玩组合，不在原瓶子连续叠加改动 |
 
-先完成 F0；若重复切换明显改善，应优先调查首次资源/图形初始化，不直接宣布持续渲染性能不足。若主机资源状态变化过大，重新建立可比条件。未经确认不关闭用户其他应用，不更改系统内存或网络设置。
+原计划先完成 F0。实际用户已关闭原窗口且程序坞无响应，后台游戏进程仍在运行，因而该窗口的 F0 未取得。清理后先建立独立副本验证加载，不将此次结果写成严格的帧时间 A/B 对照。如果后续需要量化，必须在可操作的两个组合分别重建相同场景。若重复切换明显改善，应调查首次资源/图形初始化；未经确认不关闭用户其他应用，不更改系统内存或网络设置。
 
 ## 图形候选的具体来源和待核验条件
 
@@ -43,19 +43,41 @@
 - `wine/x86_64-unix/winemetal.so`
 - LICENSE 与版本文件
 
-官方说明 DXMT 支持 32/64 位、Wine 8+，但要求 `winemac.so` 暴露特定 API。下一轮先核对这些导出符号、Mach-O 依赖与 PE 架构；缺失时不把它当作直接可用组件。参考 [运行要求](https://github.com/3Shain/dxmt/wiki/Device-System-Runtime-Specifications)、[安装方式](https://github.com/3Shain/dxmt/wiki/DXMT-Installation-Guide-for-Geeks) 与 [v0.74 发布记录](https://github.com/3Shain/dxmt/releases/tag/v0.74)。
+官方说明 DXMT 支持 32/64 位、Wine 8+，但要求 `winemac.so` 暴露特定 API。本机已确认 `macdrv_functions` 导出表存在；[v0.74 源码](https://github.com/3Shain/dxmt/blob/v0.74/src/winemetal/unix/winemetal_unix.c) 优先读取该表，再回退到单项函数导出，故不能仅因单项符号隐藏就判定不兼容。桥接库为 x86_64 Mach-O，最低 macOS 15.0，本机满足。参考 [运行要求](https://github.com/3Shain/dxmt/wiki/Device-System-Runtime-Specifications)、[安装方式](https://github.com/3Shain/dxmt/wiki/DXMT-Installation-Guide-for-Geeks) 与 [v0.74 发布记录](https://github.com/3Shain/dxmt/releases/tag/v0.74)。
 
-计划仅提取上述候选文件到新的 `runtime/renderers/dxmt-v0.74/`，逐文件记录哈希与来源。当前引擎中可找到 `WINEDLLPATH_PREPEND` 支持标记，但仍需验证其加载行为；不能仅凭标记宣布生效。优先用副本会话的局部查找路径装载，保留现有引擎文件。builtin 构建按其文档处理，不机械配置 native override。只有 x86 游戏所需组件进入实验，不顺便切换 x64 Steam 图形路径。
+已仅提取上述候选文件到新的 `runtime/renderers/dxmt-v0.74/`，逐文件记录源与处理后哈希。`WINEDLLPATH_PREPEND` 仅设置在副本进程环境，未修改全局设置，也未添加 native DLL override。真实游戏映射已确认来自该目录；x64 Steam 的 DXGI 仍来自原引擎。原引擎文件保留，未提取 x64 Windows DXMT DLL。
 
-**本轮尚未提取/启用 DXMT、修改 DLL override、创建副本或运行 F0–F3。** 原运行组合继续可用。旧 DXVK-macOS、另一套 Vulkan 驱动及其他引擎不同时加入这一比较。
+桥接库中包含发布构建机路径，经 `otool -D/-l` 确认为 **LC_ID_DYLIB 标识而非依赖**。准备脚本用 `install_name_tool -id @rpath/winemetal.so` 修正该标识，把 ntdll 依赖改为 `@loader_path/ntdll.so`，通过仅指向本项目已校验引擎的链接解析，然后重新 ad-hoc 签名并校验。这属于本地装载准备，不是已证明的游戏卡顿根因。首次使用 `-change` 处理标识未通过检查，旧内容保留在私有日志目录；复制保护在校验失败时阻止了复制，修正后才继续。
+
+## 本轮实际结果
+
+| 项目 | 结果与证据 |
+| --- | --- |
+| 原瓶子状态 | 用户已关闭窗口，图标无响应；游戏进程累计运行约 10 小时且仍在后台。关闭窗口时间未知；仅停止对应 NSGS 瓶子；F0 未取得 |
+| 复制 | 13,348 项内容/目录/链接一致；源在复制期间未变化；新目录权限 0700。见 `evidence/p1-performance-clone.json` |
+| x86 / x64 执行 | 两个 cmd.exe 的 PE 架构、退出码、架构输出均通过。见 `evidence/p1-smoke-sikarugir10-dxmt.json` |
+| x86 装载探针 | regsvr32 装入 d3d11、DXGI、winemetal；源 DLL 无 DllRegisterServer，未执行注册。这只是装载探针，不是渲染功能验收 |
+| 真实游戏 | 10:56:47 Steam 启动 AppID 1180320，进程工作目录为性能副本；DXMT DLL 与 Unix Metal 桥接均实际映射。见 `evidence/p1-performance-dxmt-2026-10-29.json` |
+| 体验与一局验收 | 用户确认切页和特效明显更流畅、完成一局；首次/重复切页未分别量化，无 FPS 或帧时间实测 |
+| 退出与重启 | shutdown 返回 0、瓶子正常退出、旧游戏及 Steam PID 消失，无需强制停止；重启游戏的 DXMT 映射仍在，用户确认正常回到大厅且页面仍流畅 |
+| 外部环境 | 应用宝元数据及关键内容均不变；Surge 四项运行模式不变。见 `evidence/p1-preservation-performance-2026-10-29.json` |
+
+Wine wined3d 也仍有映射，不能以部分库映射断言整个游戏渲染路径，更不能将进程 CPU 降低等同于 FPS 提高。用户对局与重启反馈通过后，F4 选择 DXMT 组合作为日常入口，原可玩组合保留为回退。旧 DXVK、其他 Vulkan 驱动及新引擎未加入比较。
+
+本机准备入口为 `python3 scripts/prepare_p1_performance.py renderer`，随后在原 prefix 已退出时执行 `clone`；已有性能 prefix 时拒绝覆盖。此脚本依赖已完成的 Wine10 P1 基线，不是从空仓库安装所有组件的入口。
 
 ## 恢复与交接
 
-副本测试失败时只停止该副本，保留失败日志；再用原入口启动：
+结束当前对局后，副本测试失败或需要恢复原版时，先退出该副本，保留日志；再用原入口启动：
 
 ```sh
 cd /Users/pengqiangxu/AWork/Codex/NSGS
+python3 scripts/p1.py --candidate sikarugir10-dxmt quit
 python3 scripts/p1.py --candidate sikarugir10 game
 ```
 
 如果尚有当前对局，先由用户正常结束；不强制终止正在玩的游戏来做性能实验。图形、网络与账号数据不写入 Git；只提交配置清单、工具代码及脱敏结果。长期稳定性还需多场对局、重启恢复和后续更新验证。
+
+日常双击 `NSGS 三国杀.command` / `NSGS 退出.command`，现在指向 DXMT 组合；原版回退入口为 `NSGS 原版三国杀.command` / `NSGS 原版退出.command`。原来的 `NSGS 性能实验.command` / `NSGS 性能实验退出.command` 保留为同一 DXMT 组合的别名。
+
+`quit` 检查所选 prefix 归属和真实 Steam 主进程；存在时请求正常退出、等待并按需停止该 prefix；只有残留助手时不重新启动 Steam。已停止原瓶子的真实测试返回 `prefix_already_stopped`。15 项保护测试通过；本次结束对局后的实际正常退出也已验证，没有使用强制停止。这仍只是一个退出/重启样本。
