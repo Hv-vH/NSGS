@@ -38,7 +38,7 @@
 
 运行服务在启动时验证 Wine、wineserver、ntdll、winemac 四个核心文件，指纹已与固定引擎归档对应项核对；DXMT 文件继续使用 P1 清单检查。此校验不是所有引擎依赖的完整供应链审计，也不锁住 Steam/游戏外部更新。
 
-CI 使用 [GitHub 官方 macOS 15 镜像列出的 Xcode 16.4](https://github.com/actions/runner-images/blob/main/images/macos/macos-15-Readme.md)，checkout 固定到 [v6.0.2 的提交](https://github.com/actions/checkout/commit/de0fac2e4500dabe0009e67214ff5f5447ce83dd)。仅运行源码检查，不访问这台 Mac、Wine 环境或 Steam 登录态。远端运行结果在 STATUS 中记录。
+CI 使用 [GitHub 官方 macOS 15 镜像列出的 Xcode 16.4](https://github.com/actions/runner-images/blob/main/images/macos/macos-15-Readme.md)，checkout 固定到 [v6.0.2 的提交](https://github.com/actions/checkout/commit/de0fac2e4500dabe0009e67214ff5f5447ce83dd)。仅运行源码检查，不访问这台 Mac、Wine 环境或 Steam 登录态。[本次 CI](https://github.com/Hv-vH/NSGS/actions/runs/40876933647) 对源码 `661f37a` 的全部步骤已通过，见 [构建与校验记录](evidence/p2-build-2026-10-29.json)。
 
 ## 使用与限制
 

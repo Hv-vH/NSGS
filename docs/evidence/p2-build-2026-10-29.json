@@ -1,0 +1,42 @@
+{
+  "checked_at": "2026-10-29T20:53:26.062761+08:00",
+  "source_commit": "661f37a398f913646c4f95e5a231e4186d6cb9a0",
+  "app_path": "dist/NSGS.app",
+  "app_version": "0.2.0",
+  "bundle_identifier": "io.github.Hv-vH.NSGS",
+  "architecture": "arm64",
+  "local_toolchain": {
+    "xcode": "27.1",
+    "swift": "6.4",
+    "macos": "27.0.1"
+  },
+  "signature": "ad-hoc",
+  "strict_signature_after_app_run": "passed",
+  "executable_sha256": "ea432a7f9e2064d37f9dd4c30477171ac851cd354b677bd65c67388512784378",
+  "source_fingerprints_sha256": "b5189ccf71cba90efb4cf6eb5b811dd9dc42fbc8942d08371e838411d5409084",
+  "bundled_source_count": 17,
+  "bundled_sources_match_checkout": true,
+  "runtime_or_account_files_embedded": false,
+  "final_native_ui_observation": "ready; start enabled; exit disabled; game not automatically launched",
+  "python_tests_passed": 23,
+  "swift_tests_passed": 7,
+  "ci": {
+    "source_commit": "661f37a398f913646c4f95e5a231e4186d6cb9a0",
+    "workflow": "Native checks",
+    "event": "push",
+    "run_id": 40876933647,
+    "job_id": 123458037841,
+    "url": "https://github.com/Hv-vH/NSGS/actions/runs/40876933647",
+    "status": "completed",
+    "conclusion": "success",
+    "configured_runner": "macos-15",
+    "configured_xcode": "16.4",
+    "steps_passed": [
+      "Python protection tests",
+      "Swift core tests",
+      "Build and validate app bundle",
+      "Validate source configuration JSON"
+    ],
+    "gameplay_in_ci": false
+  }
+}

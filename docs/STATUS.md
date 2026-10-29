@@ -6,7 +6,7 @@
 
 **P0/P1 已通过；P2 本机原生 MVP 已通过真实单局、重新接管和应用内退出。P3/P4 未验收。** 当前可用产物为 `/Users/pengqiangxu/AWork/Codex/NSGS/dist/NSGS.app`（0.2.0 本机预览版），默认 Wine10 + DXMT，原图形组合保留回退。应用复用本机现成环境，不是从空目录安装的发行包。FPS/帧时间、更多模式、音频专项及长期稳定性未验收。
 
-P2 工作分支：`codex/p2-native-launcher`，基于 `p1-dxmt-playable-2026-10-29` / `20003b1`。详细实现与验收见 [P2 本机原生启动器](P2_NATIVE_LAUNCHER.md)。以下 P0/P1 记录保留为历史证据。
+P2 工作分支：`codex/p2-native-launcher`，基于 `p1-dxmt-playable-2026-10-29` / `20003b1`。详细实现与验收见 [P2 本机原生启动器](P2_NATIVE_LAUNCHER.md)。本地产物、源码指纹与 CI 记录见 [P2 构建证据](evidence/p2-build-2026-10-29.json)。P2 交付标签为 `p2-native-preview-2026-10-29`；标签也包含收尾证据，应用源码对应 `661f37a`。以下 P0/P1 记录保留为历史证据。
 
 ## 10 月 29 日 P2 交付
 
@@ -14,7 +14,7 @@ P2 工作分支：`codex/p2-native-launcher`，基于 `p1-dxmt-playable-2026-10-
 - **运行保护：** 配置及核心引擎指纹校验、重复启动互斥、120 秒启动等待、运行中禁止切换；进程检查失败时不误报空闲。状态区分启动、Steam、游戏和后台残留。窗口关闭或退出启动器保留游戏；明确“结束运行”才退出选中环境。
 - **真实 UI 和游戏：** 点击 NSGS.app 的“开始游戏”后，用户确认“正常进入大厅，已完成一局”。实际验证版本选择与恢复流畅版、运行中禁止切换，以及 JSON 保存面板成功导出。导出内容通过字段白名单和敏感字符串检查，权限 0600。见 [P2 实测记录](evidence/p2-native-ui-2026-10-29.json)。
 - **关闭与重新接管：** Cmd-Q 后启动器退出，原游戏 PID 保留；重开启动器正确识别既有游戏。随后在 UI 点击“结束运行”并确认，两组 prefix 的 Steam、游戏、Wine 服务和助手均已退出，界面返回“已就绪”。本轮未再次启动游戏，也未要求用户再次登录。
-- **自动验证：** 本机 23 项 Python 保护测试、7 项 Swift 核心测试通过；Xcode 27.1 / Swift 6.4 构建及 ad-hoc 签名校验通过。CI 配置已加入源码；远端结果待推送后核验。构建入口 `script/build_and_run.sh`，Codex Run 调用同一入口。
+- **自动验证：** 本机 23 项 Python 保护测试、7 项 Swift 核心测试通过；Xcode 27.1 / Swift 6.4 构建及 ad-hoc 签名校验通过。源码 commit `661f37a398f913646c4f95e5a231e4186d6cb9a0` 的 [GitHub CI](https://github.com/Hv-vH/NSGS/actions/runs/40876933647) 已全部通过，包括 Python/Swift 测试、应用包构建及配置校验；CI 未运行游戏。构建入口 `script/build_and_run.sh`，Codex Run 调用同一入口。
 - **保留检查：** 20:45 应用宝 12,873 项元数据及 4 个关键文件内容与原基线一致；Surge system-proxy、enhanced-mode、MITM 均 On，模式 rule，未安装系统级 GStreamer。见 [P2 保留复核](evidence/p2-preservation-2026-10-29.json)。
 - **明确边界：** 本次复用了 P1 已登录环境；新登录流程没有再次实测。原生应用不包含引擎、游戏或登录态，当前需保留项目运行目录和本机 Python；未迁移到 Application Support，未做 Developer ID、公证或新 Mac 一键安装。当前通过的是本机 MVP，不能扩大为长期稳定或跨机支持。
 
