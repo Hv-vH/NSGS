@@ -1,6 +1,16 @@
 import Foundation
 
 public struct DiagnosticReport: Encodable, Sendable {
+    public struct Usage: Encodable, Sendable {
+        let profile: ProfileID
+        let recordedColdStarts: Int
+        let userConfirmedColdStarts: Int
+        let userConfirmedMatches: Int
+        let userConfirmedMinutes: Int
+        let matchesWithoutDuration: Int
+        let reportedStartupProblems: Int
+        let reportedDisconnects: Int
+    }
     public struct Profile: Encodable, Sendable {
         let id: ProfileID
         let phase: SessionPhase
@@ -15,6 +25,8 @@ public struct DiagnosticReport: Encodable, Sendable {
     let selectedProfile: ProfileID
     let profiles: [Profile]
     let surgeModes: [String: String]
+    let recentUsage: [Usage]
+    let trackingAvailable: Bool
     let privacy = "No account data, filesystem paths, raw logs, proxy nodes or subscription URLs are included."
 
     public init(snapshot: RuntimeSnapshot, selected: ProfileID, appVersion: String, systemVersion: String) {
@@ -29,6 +41,17 @@ public struct DiagnosticReport: Encodable, Sendable {
         let allowedKeys: Set<String> = ["system_proxy", "enhanced_mode", "mode"]
         let allowedValues: Set<String> = ["On", "Off", "rule", "direct", "global", "unknown"]
         surgeModes = (snapshot.surge ?? [:]).filter { allowedKeys.contains($0.key) && allowedValues.contains($0.value) }
+        trackingAvailable = snapshot.trackingError != true
+        recentUsage = ProfileID.allCases.map { id in
+            let records = (snapshot.sessions ?? []).filter { $0.profile == id }
+            return Usage(profile: id, recordedColdStarts: records.filter(\.coldStart).count,
+                         userConfirmedColdStarts: records.filter { $0.coldStart && $0.confirmedStart }.count,
+                         userConfirmedMatches: records.reduce(0) { $0 + $1.matches },
+                         userConfirmedMinutes: records.reduce(0) { $0 + $1.confirmedMinutes },
+                         matchesWithoutDuration: records.reduce(0) { $0 + $1.unmeasuredMatches },
+                         reportedStartupProblems: records.filter(\.startupProblem).count,
+                         reportedDisconnects: records.filter(\.disconnect).count)
+        }
     }
     public func data() throws -> Data {
         let encoder = JSONEncoder()

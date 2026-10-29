@@ -1,6 +1,6 @@
 # NSGS：在 Mac 上稳定玩 Steam 三国杀
 
-方案日期：2026-10-27；执行进展更新于 2026-10-29。**P2 本机原生启动器已完成实测：从 NSGS.app 启动后，用户确认进入大厅并完成一局；重新接管会话与应用内退出均通过。** 默认使用 P1 已验证的 Wine10 + DXMT 组合。长期稳定性尚未验收。
+方案日期：2026-10-27；执行进展更新于 2026-10-30。**P2 已通过，P3 稳定性验证进行中。** 原生启动器现可记录启动、用户体验与退出方式；本轮确认 1 次冷启动、1 局约 30 分钟，声音和中文输入正常。默认保持 Wine10 + DXMT，跨时段启动与长期稳定性尚未验收。
 
 目标：在用户当前的 Apple Silicon Mac 上，通过 Windows 兼容层运行 Steam 版《三国杀》，解决 Steam 登录不稳定的问题，逐步摆脱对付费 CrossOver 运行环境的依赖。
 
@@ -16,7 +16,9 @@ P0 已完成。私有仓库：[Hv-vH/NSGS](https://github.com/Hv-vH/NSGS)；方�
 open "/Users/pengqiangxu/AWork/Codex/NSGS/dist/NSGS.app"
 ```
 
-这是 **0.2.0 本机预览版**，使用已准备的本地运行目录，不是新 Mac 的一键安装包。请保留项目中的 `runtime/`、`prefixes/` 和 `config/`；移动整个项目后，在应用设置中重新选择目录。`.app` 不包含引擎、游戏或登录态。当前依赖 Xcode 提供的 `/usr/bin/python3`，签名为本机 ad-hoc，未做 Developer ID 公证。其他机型与系统没有游戏实测。
+这是 **0.3.0 本机预览版**，使用已准备的本地运行目录，不是新 Mac 的一键安装包。请保留项目中的 `runtime/`、`prefixes/` 和 `config/`；移动整个项目后，在应用设置中重新选择目录。`.app` 不包含引擎、游戏或登录态。当前依赖 Xcode 提供的 `/usr/bin/python3`，签名为本机 ad-hoc，未做 Developer ID 公证。其他机型与系统没有游戏实测。
+
+在“诊断与恢复 → 使用记录”可确认大厅、记录一局的实际时长、声音和中文输入，或记录启动异常/掉线。未知时长请留空，程序不会把后台存活时间算作对局。P3 当前进度与剩余门槛见 [稳定性台账](docs/P3_STABILITY.md)。
 
 ## 开发与构建
 
@@ -43,6 +45,7 @@ python3 -m unittest discover -s tests -p 'test_*.py' -v
 7. [P0 调查报告](docs/P0_REPORT.md)：本机事实、安装路径、历史日志边界和未确认项。
 8. [P1 最小实验](docs/P1_MINIMAL_EXPERIMENT.md)：基于本机证据更新的执行顺序、具体改动和恢复办法。
 9. [P2 本机启动器](docs/P2_NATIVE_LAUNCHER.md)：原生应用、会话保护、构建与验收边界。
+10. [P3 稳定性验证](docs/P3_STABILITY.md)：会话记录、实测台账、网络采样与恢复。
 
 ## 推荐路线
 

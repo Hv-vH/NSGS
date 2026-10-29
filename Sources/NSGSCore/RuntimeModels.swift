@@ -56,9 +56,12 @@ public struct RuntimeSnapshot: Codable, Sendable {
     public let error: String?
     public let outcome: String?
     public let surge: [String: String]?
+    public let sessions: [SessionRecord]?
+    public let trackingError: Bool?
     enum CodingKeys: String, CodingKey {
         case schema, ok, profiles, error, outcome, surge
         case checkedAt = "checked_at"
+        case sessions, trackingError = "tracking_error"
     }
     public func profile(_ id: ProfileID) -> ProfileSnapshot? { profiles?.first { $0.id == id } }
     public var anyActive: Bool { profiles?.contains(where: \.isActive) ?? false }
@@ -88,6 +91,7 @@ public enum RuntimeFailure: Error, LocalizedError, Sendable {
         case "other_profile_active": "另一套环境仍在运行。请先结束对局并退出，再切换。"
         case "action_in_progress": "另一个启动或退出操作正在进行，请稍后刷新。"
         case "unsafe_path": "运行路径不在允许的目录内，已停止操作。"
+        case "observation_failed": "体验记录未保存。请检查所选会话和时长后重试，原记录会保留。"
         default: "无法完成环境检查。请检查目录是否可用，再重试。"
         }
     }

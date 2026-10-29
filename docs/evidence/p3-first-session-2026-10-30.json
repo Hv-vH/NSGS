@@ -1,0 +1,78 @@
+{
+  "checked_at": "2026-10-30T07:17:41.457035+08:00",
+  "stage": "P3 in progress",
+  "session": {
+    "action_error": null,
+    "audio": "ok",
+    "cold_start": true,
+    "command_ms": 47,
+    "config_sha256": "31211fa3a7f7842335594a97597342c8228170f6d5baf5afd4cc35fb52199725",
+    "confirmed_minutes": 30,
+    "disconnect": false,
+    "ended_at": "2026-10-29T23:16:09.628965+00:00",
+    "exit_method": "forced_prefix_stop",
+    "game_after_ms": 39380,
+    "game_seen_at": "2026-10-29T13:18:22.599418+00:00",
+    "id": "10f1f51e7acc42e9b1affd8c01e0c7c9",
+    "input": "ok",
+    "matches": 1,
+    "profile": "sikarugir10-dxmt",
+    "requested_at": "2026-10-29T13:17:43.218583+00:00",
+    "startup_problem": false,
+    "steam_after_ms": 5433,
+    "steam_seen_at": "2026-10-29T13:17:48.652472+00:00",
+    "unmeasured_matches": 0,
+    "user_hall": true,
+    "user_steam": false
+  },
+  "user_feedback": {
+    "normal_start_and_completed_match": true,
+    "duration_minutes_approximate": 30,
+    "audio_ok": true,
+    "chinese_input_ok": true,
+    "no_obvious_stutter_or_disconnect_reported": true,
+    "confirmation_source": "User replies: all normal; about half an hour. Entered through the native usage-record UI."
+  },
+  "native_ui": {
+    "hall_confirmation_saved": true,
+    "match_form_saved": true,
+    "exit_confirmed": true,
+    "exit_method_displayed": "forced_prefix_stop",
+    "record_preserved_after_rebuild_and_reopen": true,
+    "final_idle_window_observed": true
+  },
+  "after_exit": {
+    "both_profiles_idle": true,
+    "full_integrity_checks_passed": true
+  },
+  "python_tests_passed": 36,
+  "swift_tests_passed": 9,
+  "logging_verified": [
+    "action_started action=game",
+    "action_completed action=game"
+  ],
+  "gates": {
+    "recorded_cold_starts": 1,
+    "user_confirmed_cold_starts": 1,
+    "distinct_start_periods": 1,
+    "confirmed_matches": 1,
+    "confirmed_minutes_approximate": 30,
+    "P3_complete": false
+  },
+  "limits": [
+    "Game process first observed after 39.38 seconds; this is not measured hall-load time.",
+    "Time between launch and user reply is not gameplay duration.",
+    "Exit needed scoped cleanup; not a fully graceful shutdown.",
+    "Startup network sample ended before game process appeared.",
+    "Fresh login, network failure recovery and full multi-period thresholds remain unverified."
+  ],
+  "diagnostic_export": {
+    "ui_save_invoked": true,
+    "file_written_and_validated": true,
+    "completion_toast_unverified_due_to_ui_tool_timeout": true,
+    "fields_allowlisted": true,
+    "mode": "0600",
+    "sha256": "411c2cc37e90a354f8f9101ae608e0dca51733c27574195d27f02a6c6ec8d57f",
+    "private_path": "artifacts/p3-ui-diagnostic.json"
+  }
+}

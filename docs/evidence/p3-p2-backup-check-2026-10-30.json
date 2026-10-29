@@ -1,0 +1,11 @@
+{
+  "checked_at": "2026-10-30T07:24:06.564542+08:00",
+  "backup_sha256": "77aeb1c55e361634eb63ecd26cea614b6be3e0c8c1d915498d62a27597987959",
+  "backup_matches_expected": true,
+  "restored_to_separate_ignored_directory": true,
+  "restored_signature_passed": true,
+  "restored_executable_matches_p2": true,
+  "restored_app_launched": false,
+  "runtime_prefixes_modified": false,
+  "scope": "Offline app backup verification; not engine migration or gameplay recovery validation."
+}

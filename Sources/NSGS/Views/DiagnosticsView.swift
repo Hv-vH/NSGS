@@ -8,6 +8,7 @@ struct DiagnosticsView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 22) {
             PageHeading(title: "诊断与恢复", subtitle: "先确认发生在哪一步，再决定如何处理。")
+            SessionHistoryView(store: store)
             Surface {
                 VStack(alignment: .leading, spacing: 12) {
                     Label("没有窗口，或点击没有响应", systemImage: "window.badge.ellipsis").font(.headline)
@@ -19,7 +20,7 @@ struct DiagnosticsView: View {
             Surface {
                 VStack(alignment: .leading, spacing: 12) {
                     Label("导出诊断摘要", systemImage: "doc.text.magnifyingglass").font(.headline)
-                    Text("包含版本、检查结果、进程数量和网络运行模式。账号、登录态、原始日志及代理配置不会加入摘要。")
+                    Text("包含版本、检查结果、进程数量、网络运行模式与已确认的使用记录统计。账号、登录态、原始日志及代理配置不会加入摘要。")
                         .font(.callout).foregroundStyle(.secondary)
                     Button("检查并导出…") {
                         Task {

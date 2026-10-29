@@ -23,7 +23,7 @@ struct ContentView: View {
                 VStack(alignment: .leading, spacing: 5) {
                     Text("NSGS").font(.headline)
                     Text("在 Mac 上玩三国杀").font(.caption).foregroundStyle(.secondary)
-                    Text("本机预览版 · 0.2").font(.caption2).foregroundStyle(.tertiary)
+                    Text("本机预览版 · 0.3").font(.caption2).foregroundStyle(.tertiary)
                 }.frame(maxWidth: .infinity, alignment: .leading).padding(18)
             }
         } detail: {
