@@ -1,0 +1,41 @@
+{
+  "id": "winesikarugir-10.0_6-dxmt0.74-x86",
+  "version": "wine-10.0 (Sikarugir)",
+  "source": "https://github.com/Sikarugir-App/Engines/releases/tag/v1.0",
+  "archive_url": "https://github.com/Sikarugir-App/Engines/releases/download/v1.0/WS12WineSikarugir10.0_6.tar.xz",
+  "archive_sha256": "9da7ee0cbf386522f3a9906943726d9c3c125dbbd9ab120e3cde80e88d6091b2",
+  "wine_root": "runtime/engines/winesikarugir-10.0_6/Frameworks/wswine.bundle",
+  "prefix": "prefixes/p1-steam-sikarugir10-dxmt",
+  "steam_installer_url": "https://cdn.fastly.steamstatic.com/client/installer/SteamSetup.exe",
+  "steam_installer_observed_sha256": "7d3654531c32d941b8cae81c4137fc542172bfa9635f169cb392f245a0a12bcb",
+  "steam_installer_hash_note": "Observed download fingerprint, not an independently published checksum",
+  "gstreamer_version": "1.28.5",
+  "gstreamer_root": "runtime/deps/GStreamer.framework/Versions/1.0",
+  "appid": "1180320",
+  "steam_arguments": [
+    "-cef-disable-gpu"
+  ],
+  "steam_arguments_reason": "Steam-only CEF workaround retained from the user-confirmed playable baseline; performance-copy UI and match acceptance are recorded separately.",
+  "selection_reason": "Single x86 graphics comparison against the user-verified playable Wine10 baseline. Separate verified prefix copy; x64 Steam renderer unchanged.",
+  "gstreamer_archive_url": "https://gstreamer.freedesktop.org/data/pkg/osx/1.28.5/gstreamer-1.0-1.28.5-universal.pkg",
+  "gstreamer_archive_sha256": "0a8fc7a1cf8d7bac833ca0ebe2fd196a199c2465e810cd5b1e4b4f720c258f43",
+  "log_directory": "evidence/raw/p1/sikarugir10-dxmt",
+  "template_archive_url": "https://github.com/Sikarugir-App/Template/releases/download/v1.0/Template-1.0.11.tar.xz",
+  "template_archive_sha256": "9fa15479e7ff6abd99c1d07be285fb95f41fc6991586502427152b1f7d6ccb8a",
+  "template_scope": "Pinned Template top-level Frameworks dependencies plus the separately prepared x86 DXMT 0.74 files; its launcher is not installed or run",
+  "library_directories": [
+    "runtime/engines/winesikarugir-10.0_6/Frameworks"
+  ],
+  "library_directories_reason": "This engine wineserver rpath searches ../lib instead of the CX24 ../../ layout; include the verified Template dylibs in process-local fallback search",
+  "wine_dllpath_prepend": "runtime/renderers/dxmt-v0.74/wine",
+  "renderer": "DXMT v0.74, x86 only",
+  "renderer_files_sha256": {
+    "runtime/renderers/dxmt-v0.74/LICENSE": "6b928413c6308c106f3e0080bd94b6427b56d587d400fd40e6cbfbab7d9c4ae1",
+    "runtime/renderers/dxmt-v0.74/version": "347d5f8678d616f94297e9791ae2352e6b914c12d47c615e4be9ee2c3ebaadc8",
+    "runtime/renderers/dxmt-v0.74/wine/i386-windows/d3d11.dll": "41a2c1a9112a193e257a7ba91a9ef4cc55f3bd535a70d6f52261de92403922d3",
+    "runtime/renderers/dxmt-v0.74/wine/i386-windows/dxgi.dll": "68be459c1635bd5412ebce8ca58b537b0e10e46665a2d28bd36d0fc95490dc1e",
+    "runtime/renderers/dxmt-v0.74/wine/i386-windows/d3d10core.dll": "8c47e7427afb78754c88a613b1916646ccf02f844c1510d6ab721a293c9755de",
+    "runtime/renderers/dxmt-v0.74/wine/i386-windows/winemetal.dll": "adcf3822a0a9a688657fbe4d23e8a7ced21ba0a086d2b3cb94db298cb5d96dfa",
+    "runtime/renderers/dxmt-v0.74/wine/x86_64-unix/winemetal.so": "99b53d3f900664f9e74cdbc14c2a5c13798bfc034c0a0d3bbd758e3fa314f469"
+  }
+}

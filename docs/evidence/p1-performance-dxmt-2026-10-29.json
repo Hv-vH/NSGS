@@ -1,0 +1,74 @@
+{
+  "observed_at": "2026-10-29T11:03:51.565696+08:00",
+  "candidate": "winesikarugir-10.0_6-dxmt0.74-x86",
+  "source_baseline": "p1-playable-2026-10-29",
+  "prefix": "prefixes/p1-steam-sikarugir10-dxmt",
+  "f0_same_session_repeat_test": "not performed: user had already closed the unresponsive window",
+  "baseline_orphan_session": "User had closed the window; original game process had a total elapsed runtime of about 10 hours and was unresponsive through the Dock. The window-close time is unknown. Only the owned NSGS prefix was stopped.",
+  "x86_loader_probe": {
+    "d3d11_dxgi_winemetal_loaded": true,
+    "registration_not_performed": "d3d11 has no DllRegisterServer export; regsvr32 was a loader-only probe, not a rendering test"
+  },
+  "actual_game_observation": {
+    "pid_at_observation": 97484,
+    "prefix_confirmed_by_cwd": true,
+    "mapped_graphics_files": [
+      "runtime/engines/winesikarugir-10.0_6/Frameworks/wswine.bundle/lib/wine/i386-windows/d3d9.dll",
+      "runtime/engines/winesikarugir-10.0_6/Frameworks/wswine.bundle/lib/wine/i386-windows/wined3d.dll",
+      "runtime/renderers/dxmt-v0.74/wine/i386-windows/d3d11.dll",
+      "runtime/renderers/dxmt-v0.74/wine/i386-windows/dxgi.dll",
+      "runtime/renderers/dxmt-v0.74/wine/i386-windows/winemetal.dll",
+      "runtime/renderers/dxmt-v0.74/wine/x86_64-unix/winemetal.so"
+    ]
+  },
+  "steam_x64_graphics_observation": {
+    "pid_at_observation": 97301,
+    "mapped_graphics_files": [
+      "runtime/engines/winesikarugir-10.0_6/Frameworks/wswine.bundle/lib/wine/x86_64-windows/dxgi.dll"
+    ]
+  },
+  "user_performance_result": "Page transitions and effects are noticeably smoother; user completed one match",
+  "candidate_completed_match": true,
+  "debugger_attached": false,
+  "frame_times_measured": false,
+  "limitations": [
+    "Original same-session five-repeat comparison was unavailable",
+    "Mapped DXMT libraries do not by themselves prove the complete active rendering path or a performance improvement",
+    "Wine wined3d remains mapped; other graphics paths can coexist",
+    "No quantitative FPS or frame-time comparison is claimed"
+  ],
+  "preservation_evidence": "p1-preservation-performance-2026-10-29.json",
+  "user_feedback_recorded_at": "2026-10-29T11:10:08.001814+08:00",
+  "performance_evidence_type": "User-reported subjective improvement, not measured FPS or frame times",
+  "quit_restart_check": "passed: normal exit, old PIDs gone, new game process and DXMT mappings verified, user confirmed hall and smooth pages",
+  "exit_verification": {
+    "checked_at": "2026-10-29T11:10:28.493163+08:00",
+    "normal_shutdown_request_returncode": 0,
+    "normal_exit_observed": true,
+    "candidate_idle_after_shutdown": true,
+    "previous_game_and_steam_pids_gone": true,
+    "forced_stop_needed": false
+  },
+  "relaunch_process_check": {
+    "checked_at": "2026-10-29T11:11:21.857101+08:00",
+    "game_observations": [
+      {
+        "pid": 98669,
+        "prefix_confirmed": true,
+        "required_dxmt_files_mapped": true
+      }
+    ]
+  },
+  "relaunch_user_feedback_recorded_at": "2026-10-29T11:17:04.043190+08:00",
+  "relaunch_user_feedback": "Returned to the game hall normally; page interaction remains smooth",
+  "selected_as_daily_candidate": true,
+  "default_candidate": "sikarugir10-dxmt",
+  "fallback_candidate": "sikarugir10",
+  "remaining_acceptance": [
+    "Additional modes and multiple matches",
+    "Audio-specific validation",
+    "Long-duration play",
+    "Repeated launches and exits across different times",
+    "Steam and macOS update resilience"
+  ]
+}

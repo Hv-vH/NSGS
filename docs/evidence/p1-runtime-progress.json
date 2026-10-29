@@ -1,0 +1,47 @@
+{
+  "date": "2026-10-29",
+  "surge_modified": false,
+  "existing_tencent_modified": false,
+  "candidates": [
+    {
+      "id": "wine-staging-11.18",
+      "smoke_x86_x64": "passed",
+      "steam_architecture": "x86_64",
+      "steam_manifest": 1792618285,
+      "steam_update": "completed; manual relaunch required",
+      "login": "failed: user-confirmed all-black window with default and software CEF GPU settings",
+      "game": "not attempted",
+      "match": "not attempted"
+    },
+    {
+      "id": "winecx-24.0.7_7",
+      "smoke_x86_x64": "passed",
+      "steam_architecture": "x86_64",
+      "steam_manifest": 1792618285,
+      "steam_update": "completed with automatic relaunch",
+      "login": "failed internal transport: loopback TCP accepted then application connection rejected",
+      "visible_ui": "user confirmation pending",
+      "game": "not attempted",
+      "match": "not attempted"
+    },
+    {
+      "id": "winesikarugir-10.0_6",
+      "stage": "minimal playable loop passed; performance optimization pending",
+      "reason": "targeted follow-up after first comparison; internal transport rejection in CX24",
+      "version": "wine-10.0 (Sikarugir)",
+      "smoke_x86_x64": "passed",
+      "steam_update": "completed; scoped manual restart after first win32 stage, win64 stage restarted automatically",
+      "steam_architecture": "x86_64",
+      "steam_manifest": 1792618285,
+      "internal_transport": "loopback connections established; no Connection rejected in current logs",
+      "login": "passed: user confirmed main client login",
+      "game": "visible hall and normal play confirmed on default game arguments without debugger",
+      "match": "passed: user completed one match",
+      "software_rendering_game_experiment": "prepared and command-boundary tested, not run",
+      "performance": "page transitions and animation/effects stutter; unchanged page relatively acceptable",
+      "stability_limit": "one match only; long-term stability and repeated restarts unverified"
+    }
+  ],
+  "updated_at": "2026-10-29T00:40:01.190258+08:00",
+  "minimal_playable_loop": "passed"
+}

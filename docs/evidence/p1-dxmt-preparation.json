@@ -1,0 +1,39 @@
+{
+  "renderer": "DXMT v0.74",
+  "scope": "x86 PE DLLs and x86_64 Unix bridge only",
+  "source_archive_sha256": "9fa15479e7ff6abd99c1d07be285fb95f41fc6991586502427152b1f7d6ccb8a",
+  "source_files_sha256": {
+    "LICENSE": "6b928413c6308c106f3e0080bd94b6427b56d587d400fd40e6cbfbab7d9c4ae1",
+    "version": "347d5f8678d616f94297e9791ae2352e6b914c12d47c615e4be9ee2c3ebaadc8",
+    "wine/i386-windows/d3d11.dll": "41a2c1a9112a193e257a7ba91a9ef4cc55f3bd535a70d6f52261de92403922d3",
+    "wine/i386-windows/dxgi.dll": "68be459c1635bd5412ebce8ca58b537b0e10e46665a2d28bd36d0fc95490dc1e",
+    "wine/i386-windows/d3d10core.dll": "8c47e7427afb78754c88a613b1916646ccf02f844c1510d6ab721a293c9755de",
+    "wine/i386-windows/winemetal.dll": "adcf3822a0a9a688657fbe4d23e8a7ced21ba0a086d2b3cb94db298cb5d96dfa",
+    "wine/x86_64-unix/winemetal.so": "2ed81100ff609a42e48f77131306b0ce7aa1f8ba99074a5fcc97195c0e1e1495"
+  },
+  "files_sha256": {
+    "LICENSE": "6b928413c6308c106f3e0080bd94b6427b56d587d400fd40e6cbfbab7d9c4ae1",
+    "version": "347d5f8678d616f94297e9791ae2352e6b914c12d47c615e4be9ee2c3ebaadc8",
+    "wine/i386-windows/d3d11.dll": "41a2c1a9112a193e257a7ba91a9ef4cc55f3bd535a70d6f52261de92403922d3",
+    "wine/i386-windows/dxgi.dll": "68be459c1635bd5412ebce8ca58b537b0e10e46665a2d28bd36d0fc95490dc1e",
+    "wine/i386-windows/d3d10core.dll": "8c47e7427afb78754c88a613b1916646ccf02f844c1510d6ab721a293c9755de",
+    "wine/i386-windows/winemetal.dll": "adcf3822a0a9a688657fbe4d23e8a7ced21ba0a086d2b3cb94db298cb5d96dfa",
+    "wine/x86_64-unix/winemetal.so": "99b53d3f900664f9e74cdbc14c2a5c13798bfc034c0a0d3bbd758e3fa314f469"
+  },
+  "pe_architectures": {
+    "wine/i386-windows/d3d11.dll": "x86",
+    "wine/i386-windows/dxgi.dll": "x86",
+    "wine/i386-windows/d3d10core.dll": "x86",
+    "wine/i386-windows/winemetal.dll": "x86"
+  },
+  "macdrv_functions_exported": true,
+  "bridge_relocation": "Corrected build-host LC_ID_DYLIB to @rpath/winemetal.so; ntdll dependency resolves through a local read-only engine link; ad-hoc signature verified",
+  "engine_dependency_links": {
+    "ntdll.so": "runtime/engines/winesikarugir-10.0_6/Frameworks/wswine.bundle/lib/wine/x86_64-unix/ntdll.so"
+  },
+  "runtime_loading_verified": false,
+  "mach_o_architecture": "x86_64",
+  "minimum_macos": "15.0",
+  "signature_verification": "codesign --verify --strict passed",
+  "source_note": "The build-machine path was LC_ID_DYLIB, not an LC_LOAD_DYLIB dependency; corrected with install_name_tool -id."
+}

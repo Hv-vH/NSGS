@@ -5,6 +5,8 @@ DerivedData/
 build/
 xcuserdata/
 *.xcuserstate
+__pycache__/
+*.pyc
 
 # Local runtime, user data and raw evidence
 /local-private/

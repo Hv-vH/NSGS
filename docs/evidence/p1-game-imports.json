@@ -1,0 +1,113 @@
+{
+  "source": "Read-only static analysis of existing Tencent game binaries; no execution or compatibility pass implied",
+  "appid": 1180320,
+  "records": [
+    {
+      "file": "Sgsc10th.exe",
+      "architecture": "x86",
+      "imported_dlls": [
+        "ADVAPI32.dll",
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-environment-l1-1-0.dll",
+        "api-ms-win-crt-filesystem-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-locale-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-time-l1-1-0.dll",
+        "api-ms-win-crt-utility-l1-1-0.dll",
+        "CRYPT32.dll",
+        "IPHLPAPI.DLL",
+        "KERNEL32.dll",
+        "libcef.dll",
+        "Normaliz.dll",
+        "ole32.dll",
+        "SHELL32.dll",
+        "SHLWAPI.dll",
+        "steam_api.dll",
+        "USER32.dll",
+        "VCRUNTIME140.dll",
+        "VERSION.dll",
+        "WLDAP32.dll",
+        "WS2_32.dll"
+      ]
+    },
+    {
+      "file": "libcef.dll",
+      "architecture": "x86",
+      "imported_dlls": [
+        "chrome_elf.dll",
+        "COMCTL32.dll",
+        "COMDLG32.dll",
+        "credui.dll",
+        "CRYPT32.dll",
+        "CRYPTUI.dll",
+        "d3d11.dll",
+        "d3d9.dll",
+        "dbghelp.dll",
+        "dhcpcsvc.DLL",
+        "dwmapi.dll",
+        "DWrite.dll",
+        "dxgi.dll",
+        "dxva2.dll",
+        "ESENT.dll",
+        "GDI32.dll",
+        "HID.DLL",
+        "IMM32.dll",
+        "IPHLPAPI.DLL",
+        "KERNEL32.dll",
+        "ncrypt.dll",
+        "NETAPI32.dll",
+        "OLEACC.dll",
+        "OLEAUT32.dll",
+        "PROPSYS.dll",
+        "Secur32.dll",
+        "SHELL32.dll",
+        "SHLWAPI.dll",
+        "UIAutomationCore.DLL",
+        "urlmon.dll",
+        "USER32.dll",
+        "USERENV.dll",
+        "USP10.dll",
+        "UxTheme.dll",
+        "VERSION.dll",
+        "wevtapi.dll",
+        "WINHTTP.dll",
+        "WININET.dll",
+        "WINMM.dll",
+        "WINSPOOL.DRV",
+        "WINTRUST.dll",
+        "WS2_32.dll",
+        "WTSAPI32.dll"
+      ]
+    },
+    {
+      "file": "libEGL.dll",
+      "architecture": "x86",
+      "imported_dlls": [
+        "KERNEL32.dll"
+      ]
+    },
+    {
+      "file": "libGLESv2.dll",
+      "architecture": "x86",
+      "imported_dlls": [
+        "dxgi.dll",
+        "GDI32.dll",
+        "KERNEL32.dll",
+        "USER32.dll"
+      ]
+    },
+    {
+      "file": "steam_api.dll",
+      "architecture": "x86",
+      "imported_dlls": [
+        "ADVAPI32.dll",
+        "KERNEL32.dll",
+        "SHELL32.dll"
+      ]
+    }
+  ]
+}
