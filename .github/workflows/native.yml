@@ -1,0 +1,64 @@
+name: Native checks
+
+on:
+  push:
+    branches: [main, 'codex/**', 'spike/**']
+    paths:
+      - '.github/workflows/native.yml'
+      - 'Package.swift'
+      - 'Sources/**'
+      - 'tests/**'
+      - 'scripts/**'
+      - 'script/**'
+      - 'packaging/**'
+      - 'config/**'
+  pull_request:
+    paths:
+      - '.github/workflows/native.yml'
+      - 'Package.swift'
+      - 'Sources/**'
+      - 'tests/**'
+      - 'scripts/**'
+      - 'script/**'
+      - 'packaging/**'
+      - 'config/**'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: native-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  source-checks:
+    runs-on: macos-15
+    timeout-minutes: 15
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_16.4.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - name: Toolchain
+        run: |
+          xcodebuild -version
+          swift --version
+          python3 --version
+      - name: Python protection tests
+        run: python3 -m unittest discover -s tests -p 'test_*.py' -v
+      - name: Swift core tests
+        run: swift test --jobs 2
+      - name: Build and validate app bundle
+        run: ./script/build_and_run.sh --build-only
+      - name: Validate source configuration JSON
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          for path in sorted(Path('config').glob('*.json')):
+              json.loads(path.read_text())
+          resources = Path('dist/NSGS.app/Contents/Resources')
+          assert not any((resources / name).exists() for name in ('prefixes', 'runtime', 'local-private'))
+          print('Source configuration and account-free bundle layout validated.')
+          PY

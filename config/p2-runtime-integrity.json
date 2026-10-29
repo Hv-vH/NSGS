@@ -1,0 +1,10 @@
+{
+  "engine": "winesikarugir-10.0_6",
+  "source_archive_sha256": "9da7ee0cbf386522f3a9906943726d9c3c125dbbd9ab120e3cde80e88d6091b2",
+  "files_sha256": {
+    "runtime/engines/winesikarugir-10.0_6/Frameworks/wswine.bundle/bin/wine": "1b992a3e0bc5f2a058a24f923832aaa6e464d44766fb0ad13054797e02060d10",
+    "runtime/engines/winesikarugir-10.0_6/Frameworks/wswine.bundle/bin/wineserver": "6dfe1f9d2d8a67cc6a09a57966f5ef88fd461abe7321d6fb0d4a1672e8ff0350",
+    "runtime/engines/winesikarugir-10.0_6/Frameworks/wswine.bundle/lib/wine/x86_64-unix/ntdll.so": "8eae29d1f367cdb32932a03b62d8503c7035dc2e783c638fb7bc69be85ab04e2",
+    "runtime/engines/winesikarugir-10.0_6/Frameworks/wswine.bundle/lib/wine/x86_64-unix/winemac.so": "4cbf65e363d6d8b5a70dba719b50b811fb4b2705985e93f777c6cb7a12878eb0"
+  }
+}

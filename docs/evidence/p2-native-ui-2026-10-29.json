@@ -1,0 +1,40 @@
+{
+  "checked_at": "2026-10-29T16:27:55.665092+08:00",
+  "app_version": "0.2.0",
+  "native_window_observed": true,
+  "idle_state_and_disabled_exit_observed": true,
+  "fallback_selection_and_return_to_smooth_observed": true,
+  "diagnostic_export": {
+    "ui_saved": true,
+    "fields_allowlisted": true,
+    "mode": "0600",
+    "bytes": 1006,
+    "sha256": "05a89c191643f87c790035d07b376acfc6b689e7d759812a14ec2a182b4bba4e",
+    "private_local_path": "artifacts/p2-ui-diagnostic.json"
+  },
+  "ui_launch_game_clicked": true,
+  "launch_pending_state_and_duplicate_button_disabled_observed": true,
+  "game_ui_user_confirmation": "User confirmed game hall and completed one match launched from NSGS.app",
+  "python_tests_passed": 23,
+  "swift_tests_passed": 7,
+  "feedback_recorded_at": "2026-10-29T20:38:51.983906+08:00",
+  "running_profile_switch_disabled_observed": true,
+  "launcher_quit_preserves_game": {
+    "launcher_exited": true,
+    "same_game_pid_alive": true,
+    "game_pid": 7744
+  },
+  "verification_completed_at": "2026-10-29T20:51:10.069141+08:00",
+  "launcher_reopen_adopts_existing_game": true,
+  "ui_exit": {
+    "confirmation_displayed": true,
+    "clicked_after_user_completed_match": true,
+    "returned_to_ready": true,
+    "start_button_enabled": true,
+    "exit_button_disabled": true,
+    "both_nsgs_profiles_have_no_game_steam_server_or_helper_processes": true,
+    "inventory_verified_at": "2026-10-29T20:44:19.335735+08:00"
+  },
+  "fresh_login_retested": false,
+  "automated_tests_are_not_gameplay_proof": true
+}

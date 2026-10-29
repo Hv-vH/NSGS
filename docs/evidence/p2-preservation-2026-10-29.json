@@ -1,0 +1,19 @@
+{
+  "checked_at": "2026-10-29T20:45:55.571951+08:00",
+  "metadata_entries": 12873,
+  "metadata_matches_baseline": true,
+  "selected_content_matches": {
+    "system.reg": true,
+    "drive_c/Program Files (x86)/Steam/steam.exe": true,
+    "drive_c/Program Files (x86)/Steam/steamapps/appmanifest_1180320.acf": true,
+    "drive_c/Program Files (x86)/Steam/steamapps/common/Sgsc10th/Sgsc10th.exe": true
+  },
+  "system_gstreamer_installed": false,
+  "surge_read_only_mode_check": {
+    "system_proxy": "On",
+    "enhanced_mode": "On",
+    "mitm": "On",
+    "mode": "rule"
+  },
+  "surge_modified": false
+}
