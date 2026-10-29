@@ -1,12 +1,36 @@
 # NSGS：在 Mac 上稳定玩 Steam 三国杀
 
-方案日期：2026-10-27；执行进展更新于 2026-10-29。P1 最小可玩闭环已通过；独立 DXMT 副本也已由用户确认完成一局，切页和特效明显更流畅，退出与重启回到大厅均通过。长期稳定性尚未验收。当前已有隔离运行脚本，尚无 SwiftUI 版 NSGS 应用。
+方案日期：2026-10-27；执行进展更新于 2026-10-29。**P2 本机原生启动器已完成实测：从 NSGS.app 启动后，用户确认进入大厅并完成一局；重新接管会话与应用内退出均通过。** 默认使用 P1 已验证的 Wine10 + DXMT 组合。长期稳定性尚未验收。
 
 目标：在用户当前的 Apple Silicon Mac 上，通过 Windows 兼容层运行 Steam 版《三国杀》，解决 Steam 登录不稳定的问题，逐步摆脱对付费 CrossOver 运行环境的依赖。
 
 最新调查：**CrossOver 已卸载**，历史问题是 **Steam 启动时自更新卡住**。本机还保留腾讯应用宝的 Steam/三国杀环境；用户报告应用宝的 Steam 网络正常，但三国杀无法启动。两类故障分别验证。
 
 P0 已完成。私有仓库：[Hv-vH/NSGS](https://github.com/Hv-vH/NSGS)；方案基线标签：`baseline-2026-10-27`。
+
+## 本机使用
+
+直接打开 `/Users/pengqiangxu/AWork/Codex/NSGS/dist/NSGS.app`，点击“开始游戏”。需要登录时，在 Steam 窗口自行完成账号验证。结束对局后使用应用中的“结束运行”；只关闭启动器会保留游戏。运行环境页面可在退出当前会话后切换到原版回退，诊断页面可导出不含账号及原始日志的摘要。
+
+```sh
+open "/Users/pengqiangxu/AWork/Codex/NSGS/dist/NSGS.app"
+```
+
+这是 **0.2.0 本机预览版**，使用已准备的本地运行目录，不是新 Mac 的一键安装包。请保留项目中的 `runtime/`、`prefixes/` 和 `config/`；移动整个项目后，在应用设置中重新选择目录。`.app` 不包含引擎、游戏或登录态。当前依赖 Xcode 提供的 `/usr/bin/python3`，签名为本机 ad-hoc，未做 Developer ID 公证。其他机型与系统没有游戏实测。
+
+## 开发与构建
+
+可用 Xcode 打开 `Package.swift`。Codex 的 Run 按钮和终端共用同一入口：
+
+```sh
+./script/build_and_run.sh              # 构建并打开真正的 .app
+./script/build_and_run.sh --build-only # 只构建
+./script/build_and_run.sh --verify     # 构建、打开并检查启动器进程
+swift test --jobs 2
+python3 -m unittest discover -s tests -p 'test_*.py' -v
+```
+
+构建输出为 `dist/NSGS.app`，构建只重启本项目启动器，保留正在运行的游戏。`--verify` 的进程检查不能代替可见界面或真实对局；本轮两者均已另行实测。SwiftUI 调用包内固定服务，复用 P1 唯一的 Wine 启动/退出实现，详情见 [P2 设计与验收](docs/P2_NATIVE_LAUNCHER.md)。
 
 ## 阅读顺序
 
@@ -18,6 +42,7 @@ P0 已完成。私有仓库：[Hv-vH/NSGS](https://github.com/Hv-vH/NSGS)；方�
 6. [项目协作约定](AGENTS.md)：供后续 Codex 会话读取的持续约束。
 7. [P0 调查报告](docs/P0_REPORT.md)：本机事实、安装路径、历史日志边界和未确认项。
 8. [P1 最小实验](docs/P1_MINIMAL_EXPERIMENT.md)：基于本机证据更新的执行顺序、具体改动和恢复办法。
+9. [P2 本机启动器](docs/P2_NATIVE_LAUNCHER.md)：原生应用、会话保护、构建与验收边界。
 
 ## 推荐路线
 
@@ -34,9 +59,9 @@ flowchart TD
 
 阶段通过以真实运行结果为依据。网页能访问、脚本成功退出、应用能编译，都不能代替 Steam 登录与游戏对局验证。
 
-## 当前文件与未来文件
+## 当前实现与 P1 入口
 
-`config/` 固定候选来源与 SHA-256；`scripts/prepare_p1.py` 准备项目内运行库；`scripts/p1.py` 管理专用瓶子；`tests/` 验证工具保护边界；[P1 执行记录](docs/P1_REPORT.md) 区分基础执行、Steam 更新、登录和游戏实测。`NSGS.app`、Swift UI 和 Release 仍是未来交付物。
+`Sources/NSGS/` 是 SwiftUI 应用，`Sources/NSGSCore/` 负责类型、状态策略、受控服务调用和诊断白名单。`config/` 固定来源与 SHA-256；`scripts/prepare_p1.py` 准备项目内运行库；`scripts/p1.py` 管理专用瓶子；`scripts/launcher_service.py` 为应用提供固定 JSON 接口；`tests/` 验证保护边界。公开发行包和新机器安装流程仍是后续交付物。
 
 执行 [P1 最小实验](docs/P1_MINIMAL_EXPERIMENT.md) 后：首轮 Wine Staging 11.18 黑屏，WineCX 24.0.7 内部回环连接被拒绝；后续定向 Wine 10.0 已通过双架构测试及用户确认的 Steam 登录。10 月 29 日排除调试器附加干扰、按默认游戏参数重新启动后，用户确认完成一局，但切页和特效卡顿。随后独立 DXMT 副本通过单局及重启，用户确认明显更流畅，见 [P1 性能对照](docs/P1_PERFORMANCE_EXPERIMENT.md)。Surge 和应用宝环境保持不变。
 

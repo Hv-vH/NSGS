@@ -1,0 +1,46 @@
+import SwiftUI
+import NSGSCore
+
+struct DiagnosticsView: View {
+    @Bindable var store: LauncherStore
+    @State private var exporting = false
+    @State private var exported = false
+    var body: some View {
+        VStack(alignment: .leading, spacing: 22) {
+            PageHeading(title: "诊断与恢复", subtitle: "先确认发生在哪一步，再决定如何处理。")
+            Surface {
+                VStack(alignment: .leading, spacing: 12) {
+                    Label("没有窗口，或点击没有响应", systemImage: "window.badge.ellipsis").font(.headline)
+                    Text("先结束对局，使用“结束运行”退出当前环境，再启动一次。原版回退在“运行环境”中选择。")
+                        .font(.callout).foregroundStyle(.secondary)
+                    Button("结束当前运行…") { store.confirmExit = true }.disabled(!store.canExit)
+                }
+            }
+            Surface {
+                VStack(alignment: .leading, spacing: 12) {
+                    Label("导出诊断摘要", systemImage: "doc.text.magnifyingglass").font(.headline)
+                    Text("包含版本、检查结果、进程数量和网络运行模式。账号、登录态、原始日志及代理配置不会加入摘要。")
+                        .font(.callout).foregroundStyle(.secondary)
+                    Button("检查并导出…") {
+                        Task {
+                            exporting = true
+                            defer { exporting = false }
+                            do { exported = try await DiagnosticSavePanel.save(store.diagnosticData()) }
+                            catch { store.problem = error.localizedDescription }
+                        }
+                    }.disabled(store.isBusy || exporting).accessibilityIdentifier("export-diagnostic")
+                    if exported { Label("摘要已保存到你选择的位置。", systemImage: "checkmark.circle").font(.caption).foregroundStyle(.secondary) }
+                }
+            }
+            Surface {
+                VStack(alignment: .leading, spacing: 10) {
+                    Text("当前验证范围").font(.headline)
+                    Text("本机已验证 Steam 登录、完整一局、流畅度改善与重启。更多模式、音频专项和长时间运行还需继续观察。")
+                        .font(.callout).foregroundStyle(.secondary)
+                    Text("此应用不会修改 Surge 设置，也不会操作应用宝环境。")
+                        .font(.caption).foregroundStyle(.secondary)
+                }
+            }
+        }.padding(30)
+    }
+}
