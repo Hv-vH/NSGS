@@ -1,0 +1,36 @@
+{
+  "checked_at": "2026-10-30T07:27:42.462548+08:00",
+  "source_commit": "58ea5a55f4400629c31886b597b42a249970110c",
+  "app_path": "dist/NSGS.app",
+  "app_version": "0.3.0",
+  "architecture": "arm64",
+  "signature": "ad-hoc",
+  "signature_verified_after_running": true,
+  "executable_sha256": "dae822396bf1453100d50536c7b64026e930c605d4b8db6221c47fb9fdb35686",
+  "source_fingerprints_sha256": "92c52baaf139495617e3a80e272b029cc34c9e8b8815bf6e9ed27c9834d01558",
+  "bundled_sources_match_checkout": true,
+  "runtime_or_account_files_embedded": false,
+  "tests": {
+    "python": 36,
+    "swift": 9
+  },
+  "versions_whitelist": {
+    "appid": "1180320",
+    "buildid": "16156974",
+    "StateFlags": "4",
+    "steam_manifest_present": true,
+    "steam_manifest_version": null,
+    "steam_manifest_sha256": "863c315c5445fb7a4b1fc51e0c3ec70351f77c45adfb89bc914df1fae74e8dfb"
+  },
+  "ci": {
+    "run_id": 40972961599,
+    "job_id": 123793957036,
+    "url": "https://github.com/Hv-vH/NSGS/actions/runs/40972961599",
+    "status": "completed",
+    "conclusion": "success",
+    "configured_runner": "macos-15",
+    "configured_xcode": "16.4",
+    "gameplay_in_ci": false
+  },
+  "release_status": "P3 preview in progress; not a stable release"
+}

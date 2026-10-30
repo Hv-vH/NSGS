@@ -1,0 +1,59 @@
+{
+  "checked_at": "2026-10-30T12:15:33.309209+08:00",
+  "session": {
+    "action_error": null,
+    "audio": "unknown",
+    "cold_start": true,
+    "command_ms": 45,
+    "config_sha256": "31211fa3a7f7842335594a97597342c8228170f6d5baf5afd4cc35fb52199725",
+    "confirmed_minutes": 0,
+    "disconnect": false,
+    "ended_at": "2026-10-29T23:30:41.177057+00:00",
+    "exit_method": "normal_shutdown",
+    "game_after_ms": 53195,
+    "game_seen_at": "2026-10-29T23:26:45.132645+00:00",
+    "id": "ece3a77e1f7e411d8d508c025c452e47",
+    "input": "unknown",
+    "matches": 0,
+    "profile": "sikarugir10-dxmt",
+    "requested_at": "2026-10-29T23:25:51.937235+00:00",
+    "startup_problem": false,
+    "steam_after_ms": 4722,
+    "steam_seen_at": "2026-10-29T23:25:56.659971+00:00",
+    "unmeasured_matches": 0,
+    "user_hall": true,
+    "user_steam": false
+  },
+  "user_hall_confirmation": "已正常回到大厅，页面能操作",
+  "native_ui_launch_clicked": true,
+  "network_sample": "p3-network-morning-2026-10-30.json",
+  "P3_complete": false,
+  "native_ui": {
+    "hall_confirmation_saved": true,
+    "exit_confirmed": true,
+    "exit_method_displayed": "normal_shutdown",
+    "exit_button_disabled_after_shutdown": true
+  },
+  "after_exit": {
+    "both_profiles_idle": true,
+    "full_integrity_checks_passed": true
+  },
+  "gates_cumulative": {
+    "recorded_cold_starts": 2,
+    "user_confirmed_hall_after_cold_start": 2,
+    "distinct_start_periods": 2,
+    "start_periods_local": [
+      "2026-10-29 evening",
+      "2026-10-30 morning"
+    ],
+    "confirmed_matches": 1,
+    "confirmed_minutes_approximate": 30,
+    "P3_complete": false
+  },
+  "limits": [
+    "Second trial confirms the hall and page interaction only; no additional match or play time was recorded.",
+    "Steam and game process observation delays are not measured hall loading times.",
+    "Steam main-window usability was not separately confirmed for these sessions.",
+    "Game-associated requests were observed during client startup; in-match traffic and the authentication phase remain unverified."
+  ]
+}
