@@ -1,0 +1,15 @@
+{
+  "started_at": "2026-10-30T04:30:19.705512+00:00",
+  "completed_at": "2026-10-30T04:30:21.837257+00:00",
+  "candidate": "sikarugir10-dxmt",
+  "association": "Surge PID matched a live process independently attributed to the NSGS prefix",
+  "capture_scope": "existing_and_new_active_connections",
+  "process_kinds_observed": [],
+  "samples": 2,
+  "read_errors": 0,
+  "matched_records": 0,
+  "by_process": {},
+  "records": [],
+  "surge_modified": false,
+  "limits": "A bounded live sample, not full traffic coverage or proof of authentication/gameplay; no endpoints, policies, paths, headers or bodies retained. Active counter deltas require at least two valid samples without counter decrease; final bytes after a connection closes may be missed. Gameplay phase must be confirmed separately by the user."
+}
