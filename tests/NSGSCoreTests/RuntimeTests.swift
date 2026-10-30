@@ -3,7 +3,7 @@ import XCTest
 
 final class RuntimeTests: XCTestCase {
     func fixture(game: [Int] = [], server: [Int] = [], otherGame: [Int] = [], pending: Bool = false,
-                 issues: [String] = [], extra: [String: Any] = [:]) throws -> RuntimeSnapshot {
+                 issues: [String] = [], extra: [String: Any] = [:], sessions: [[String: Any]] = []) throws -> RuntimeSnapshot {
         var first: [String: Any] = ["id": ProfileID.smooth.rawValue, "issues": issues,
                                     "checks": ["integrity": true], "game_pids": game, "steam_pids": [],
                                     "server_pids": server, "helper_pids": [], "launch_pending": pending]
@@ -11,7 +11,7 @@ final class RuntimeTests: XCTestCase {
         let second: [String: Any] = ["id": ProfileID.original.rawValue, "issues": [], "checks": [:],
                                      "game_pids": otherGame, "steam_pids": [], "server_pids": [],
                                      "helper_pids": [], "launch_pending": false]
-        return try RuntimeClient.decode(JSONSerialization.data(withJSONObject: ["schema": 1, "ok": true, "profiles": [first, second],
+        return try RuntimeClient.decode(JSONSerialization.data(withJSONObject: ["schema": 1, "ok": true, "profiles": [first, second], "sessions": sessions,
             "surge": ["mode": "rule", "node": "private-node", "system_proxy": "https://secret.invalid"]]))
     }
 
@@ -63,5 +63,30 @@ final class RuntimeTests: XCTestCase {
             guard case RuntimeFailure.timeout = error else { return XCTFail("Expected timeout") }
         }
         XCTAssertLessThan(Date().timeIntervalSince(start), 2.5)
+    }
+
+    func session() -> [String: Any] {
+        ["id": String(repeating: "a", count: 32), "profile": ProfileID.smooth.rawValue,
+         "requested_at": "2026-10-29T13:00:00.123456+00:00", "cold_start": true,
+         "game_seen_at": "2026-10-29T13:00:05.123456+00:00", "user_steam": false, "user_hall": false,
+         "matches": 0, "confirmed_minutes": 0, "unmeasured_matches": 0, "audio": "unknown", "input": "unknown",
+         "startup_problem": false, "disconnect": false, "unexpected_secret": "private-session-data"]
+    }
+
+    func testProcessEvidenceDoesNotBecomeConfirmedUsageOrLeakExtraFields() throws {
+        let snapshot = try fixture(sessions: [session()])
+        XCTAssertFalse(try XCTUnwrap(snapshot.sessions?.first).confirmedStart)
+        let text = String(decoding: try DiagnosticReport(snapshot: snapshot, selected: .smooth,
+                          appVersion: "test", systemVersion: "test").data(), as: UTF8.self)
+        XCTAssertFalse(text.contains("private-session-data"))
+        XCTAssertTrue(text.contains("userConfirmedColdStarts"))
+    }
+
+    func testMalformedOrDuplicatedSessionCannotInflateSummary() throws {
+        var invalid = session(); invalid["matches"] = -1
+        XCTAssertThrowsError(try fixture(sessions: [invalid]))
+        invalid = session(); invalid["confirmed_minutes"] = 5
+        XCTAssertThrowsError(try fixture(sessions: [invalid]))
+        XCTAssertThrowsError(try fixture(sessions: [session(), session()]))
     }
 }

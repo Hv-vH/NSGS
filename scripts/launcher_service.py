@@ -17,6 +17,7 @@ import sys
 import time
 
 import p1
+from session_journal import Journal, OBSERVATIONS
 
 REFERENCE = Path(__file__).resolve().parent.parent / "config"
 PROFILES = ("sikarugir10-dxmt", "sikarugir10")
@@ -177,8 +178,13 @@ def snapshot(root, full=False):
         awaiting_process = pending and not item["game_pids" if pending.get("action") == "game" else "steam_pids"]
         item["launch_pending"] = bool(pending and pending["candidate"] == name and awaiting_process)
         profiles.append(item)
-    return {"schema": 1, "ok": True, "checked_at": datetime.datetime.now().astimezone().isoformat(),
-            "profiles": profiles}
+    result = {"schema": 1, "ok": True, "checked_at": datetime.datetime.now().astimezone().isoformat(),
+              "profiles": profiles}
+    try:
+        result["sessions"] = Journal(root).observe(profiles)
+    except (OSError, ValueError, TypeError, KeyError):
+        result["tracking_error"] = True
+    return result
 
 
 def is_active(item):
@@ -221,6 +227,14 @@ def action(root, candidate, name):
         bind(root, candidate)
         p1.require_owned_prefix()
         verify_engine()
+        tracking_failed = False
+        started = time.monotonic()
+        if name != "quit":
+            try:
+                selected = next(item for item in state["profiles"] if item["id"] == candidate)
+                Journal(root).begin(candidate, is_active(selected), digest(REFERENCE / ("p1-engine-" + candidate + ".json")))
+            except (OSError, ValueError, TypeError, KeyError):
+                tracking_failed = True
         # The same P1 implementation owns Wine arguments, logs and scoped exit.
         output = io.StringIO()
         old_argv = sys.argv
@@ -228,6 +242,12 @@ def action(root, candidate, name):
             sys.argv = ["p1.py", "--candidate", candidate, name]
             with contextlib.redirect_stdout(output):
                 p1.main()
+        except (OSError, ValueError, RuntimeError, subprocess.SubprocessError):
+            try:
+                Journal(root).finish_action(candidate, 0, error="exit_failed" if name == "quit" else "launch_failed")
+            except (OSError, ValueError, TypeError, KeyError):
+                pass
+            raise
         finally:
             sys.argv = old_argv
         pending = private_directory(root) / "launcher-launch.json"
@@ -240,7 +260,25 @@ def action(root, candidate, name):
             descriptor = os.open(pending, os.O_WRONLY | os.O_CREAT | os.O_TRUNC | os.O_NOFOLLOW, 0o600)
             with os.fdopen(descriptor, "w") as stream:
                 json.dump({"candidate": candidate, "time": time.time(), "action": name}, stream)
+        try:
+            method = None
+            if name == "quit":
+                # Only recognize fixed P1 result keys. Never retain paths or raw output.
+                keys = set()
+                for line in output.getvalue().splitlines():
+                    try:
+                        value = json.loads(line)
+                        if isinstance(value, dict): keys.update(value)
+                    except ValueError:
+                        continue
+                method = ("forced_prefix_stop" if "stopped_prefix" in keys else
+                          "normal_shutdown" if "prefix_exited_normally" in keys else
+                          "already_stopped" if "prefix_already_stopped" in keys else None)
+            Journal(root).finish_action(candidate, int((time.monotonic() - started) * 1000), exit_method=method)
+        except (OSError, ValueError, TypeError, KeyError):
+            tracking_failed = True
         response = snapshot(root)
+        if tracking_failed: response["tracking_error"] = True
         response["outcome"] = "stopped" if name == "quit" else "started"
         return response
 
@@ -264,12 +302,26 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", required=True)
     parser.add_argument("--candidate", choices=PROFILES, default=PROFILES[0])
-    parser.add_argument("action", choices=("status", "inspect", "game", "steam", "quit"))
+    parser.add_argument("--session-id")
+    parser.add_argument("--observation", choices=sorted(OBSERVATIONS))
+    parser.add_argument("--event-id")
+    parser.add_argument("--minutes", type=int)
+    parser.add_argument("--audio", choices=("unknown", "ok", "problem"))
+    parser.add_argument("--input-state", choices=("unknown", "ok", "problem"))
+    parser.add_argument("action", choices=("status", "inspect", "game", "steam", "quit", "report"))
     args = parser.parse_args()
     if args.action in ("status", "inspect"):
         result = snapshot(args.root, full=args.action == "inspect")
         if args.action == "inspect":
             result["surge"] = surge_modes()
+    elif args.action == "report":
+        bind(args.root, args.candidate)
+        p1.require_owned_prefix()
+        try:
+            Journal(args.root).report(args.session_id, args.candidate, args.observation, args.event_id, args.minutes, args.audio, args.input_state)
+        except (OSError, ValueError, TypeError, KeyError):
+            raise ServiceError("observation_failed")
+        result = snapshot(args.root)
     else:
         result = action(args.root, args.candidate, args.action)
     print(json.dumps(result), flush=True)

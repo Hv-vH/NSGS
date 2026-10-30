@@ -56,7 +56,7 @@ def bundle():
     (resources / "scripts").mkdir(parents=True)
     (resources / "config").mkdir()
     shutil.copy2(binary, contents / "MacOS/NSGS")
-    sources = ["scripts/p1.py", "scripts/launcher_service.py", "config/p1-engine.json",
+    sources = ["scripts/p1.py", "scripts/launcher_service.py", "scripts/session_journal.py", "config/p1-engine.json",
                "config/p1-engine-sikarugir10.json", "config/p1-engine-sikarugir10-dxmt.json",
                "config/p2-runtime-integrity.json"]
     for name in sources:
@@ -70,14 +70,14 @@ def bundle():
     subprocess.run(["/usr/bin/iconutil", "-c", "icns", str(iconset), "-o", str(resources / "NSGS.icns")], check=True)
     info = {"CFBundleExecutable": "NSGS", "CFBundleIdentifier": IDENTIFIER, "CFBundleName": "NSGS",
             "CFBundleDisplayName": "NSGS", "CFBundlePackageType": "APPL", "CFBundleVersion": "1",
-            "CFBundleShortVersionString": "0.2.0", "LSMinimumSystemVersion": "15.0",
+            "CFBundleShortVersionString": "0.3.0", "LSMinimumSystemVersion": "15.0",
             "NSPrincipalClass": "NSApplication", "NSHighResolutionCapable": True,
             "CFBundleIconFile": "NSGS", "CFBundleDevelopmentRegion": "zh_CN",
             "CFBundleLocalizations": ["zh_CN"], "NSHumanReadableCopyright": "NSGS · Personal preview"}
     (contents / "Info.plist").write_bytes(plistlib.dumps(info))
     subprocess.run(["/usr/bin/codesign", "--force", "--sign", "-", "--timestamp=none", str(APP)], check=True)
     subprocess.run(["/usr/bin/codesign", "--verify", "--deep", "--strict", str(APP)], check=True)
-    print(json.dumps({"app": str(APP), "version": "0.2.0", "signature": "ad-hoc", "embedded_runtime": False}))
+    print(json.dumps({"app": str(APP), "version": "0.3.0", "signature": "ad-hoc", "embedded_runtime": False}))
 
 
 def verify_launcher():

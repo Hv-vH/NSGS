@@ -61,6 +61,19 @@ public actor RuntimeClient {
         return try Self.decode(data)
     }
 
+    public func record(_ observation: UserObservation, sessionID: String, eventID: UUID, root: URL,
+                       profile: ProfileID, minutes: Int?, audio: UserCheck, input: UserCheck) async throws -> RuntimeSnapshot {
+        var arguments = ["-B", service.path, "--root", root.path, "--candidate", profile.rawValue,
+                         "--session-id", sessionID, "--event-id", eventID.uuidString.lowercased().replacingOccurrences(of: "-", with: ""),
+                         "--observation", observation.rawValue]
+        if let minutes { arguments += ["--minutes", String(minutes)] }
+        if observation == .match { arguments += ["--audio", audio.rawValue, "--input-state", input.rawValue] }
+        arguments.append("report")
+        let command = ProcessCommand(executable: URL(fileURLWithPath: "/usr/bin/python3"), arguments: arguments, timeout: 30)
+        let data = try await Task.detached(priority: .utility) { try ProcessExecutor.run(command) }.value
+        return try Self.decode(data)
+    }
+
     public nonisolated static func decode(_ data: Data) throws -> RuntimeSnapshot {
         guard let reply = try? JSONDecoder().decode(RuntimeSnapshot.self, from: data), reply.schema == 1 else {
             throw RuntimeFailure.invalidReply
@@ -68,6 +81,15 @@ public actor RuntimeClient {
         guard reply.ok else { throw RuntimeFailure.rejected(reply.error ?? "inspection_failed") }
         guard let profiles = reply.profiles, Set(profiles.map(\.id)) == Set(ProfileID.allCases), profiles.count == 2 else {
             throw RuntimeFailure.invalidReply
+        }
+        if let sessions = reply.sessions {
+            guard sessions.count <= 100, Set(sessions.map(\.id)).count == sessions.count,
+                  sessions.allSatisfy({ record in
+                      record.id.count == 32 && record.id.allSatisfy { "0123456789abcdef".contains($0) } &&
+                      record.requestedDate != nil && (0...100000).contains(record.matches) &&
+                      (0...record.matches).contains(record.unmeasuredMatches) &&
+                      (0...(record.matches * 240)).contains(record.confirmedMinutes)
+                  }) else { throw RuntimeFailure.invalidReply }
         }
         return reply
     }

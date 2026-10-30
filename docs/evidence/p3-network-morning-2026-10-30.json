@@ -1,0 +1,167 @@
+{
+  "started_at": "2026-10-29T23:26:24.688224+00:00",
+  "completed_at": "2026-10-29T23:27:17.585642+00:00",
+  "candidate": "sikarugir10-dxmt",
+  "association": "Surge PID matched a live process independently attributed to the NSGS prefix",
+  "process_kinds_observed": [
+    "game",
+    "helper",
+    "steam"
+  ],
+  "samples": 20,
+  "read_errors": 0,
+  "matched_records": 12,
+  "by_process": {
+    "steam": 2,
+    "helper": 2,
+    "game": 8
+  },
+  "records": [
+    {
+      "process": "steam",
+      "started_at": "2026-10-29T23:26:29.061105+00:00",
+      "domain_category": "other",
+      "rule_category": "FINAL",
+      "outbound": "configured_policy",
+      "transport": "unknown",
+      "failed": false,
+      "rejected": false,
+      "completed": false,
+      "setup_observed": true
+    },
+    {
+      "process": "steam",
+      "started_at": "2026-10-29T23:26:30.301440+00:00",
+      "domain_category": "other",
+      "rule_category": "unknown",
+      "outbound": "configured_policy",
+      "transport": "unknown",
+      "failed": false,
+      "rejected": false,
+      "completed": true,
+      "setup_observed": true
+    },
+    {
+      "process": "helper",
+      "started_at": "2026-10-29T23:26:36.441998+00:00",
+      "domain_category": "other",
+      "rule_category": "unknown",
+      "outbound": "configured_policy",
+      "transport": "unknown",
+      "failed": false,
+      "rejected": false,
+      "completed": false,
+      "setup_observed": true
+    },
+    {
+      "process": "helper",
+      "started_at": "2026-10-29T23:26:56.204622+00:00",
+      "domain_category": "other",
+      "rule_category": "unknown",
+      "outbound": "direct",
+      "transport": "tcp",
+      "failed": true,
+      "rejected": false,
+      "completed": true,
+      "setup_observed": false
+    },
+    {
+      "process": "game",
+      "started_at": "2026-10-29T23:27:09.609786+00:00",
+      "domain_category": "other",
+      "rule_category": "unknown",
+      "outbound": "direct",
+      "transport": "unknown",
+      "failed": false,
+      "rejected": false,
+      "completed": false,
+      "setup_observed": true
+    },
+    {
+      "process": "game",
+      "started_at": "2026-10-29T23:27:13.967373+00:00",
+      "domain_category": "other",
+      "rule_category": "unknown",
+      "outbound": "direct",
+      "transport": "unknown",
+      "failed": false,
+      "rejected": false,
+      "completed": false,
+      "setup_observed": true
+    },
+    {
+      "process": "game",
+      "started_at": "2026-10-29T23:27:13.969160+00:00",
+      "domain_category": "other",
+      "rule_category": "unknown",
+      "outbound": "direct",
+      "transport": "unknown",
+      "failed": false,
+      "rejected": false,
+      "completed": false,
+      "setup_observed": true
+    },
+    {
+      "process": "game",
+      "started_at": "2026-10-29T23:27:13.971458+00:00",
+      "domain_category": "other",
+      "rule_category": "unknown",
+      "outbound": "direct",
+      "transport": "unknown",
+      "failed": false,
+      "rejected": false,
+      "completed": false,
+      "setup_observed": true
+    },
+    {
+      "process": "game",
+      "started_at": "2026-10-29T23:27:15.755914+00:00",
+      "domain_category": "other",
+      "rule_category": "unknown",
+      "outbound": "direct",
+      "transport": "unknown",
+      "failed": false,
+      "rejected": false,
+      "completed": false,
+      "setup_observed": true
+    },
+    {
+      "process": "game",
+      "started_at": "2026-10-29T23:27:15.757676+00:00",
+      "domain_category": "other",
+      "rule_category": "unknown",
+      "outbound": "direct",
+      "transport": "unknown",
+      "failed": false,
+      "rejected": false,
+      "completed": false,
+      "setup_observed": true
+    },
+    {
+      "process": "game",
+      "started_at": "2026-10-29T23:27:15.768743+00:00",
+      "domain_category": "other",
+      "rule_category": "unknown",
+      "outbound": "direct",
+      "transport": "unknown",
+      "failed": false,
+      "rejected": false,
+      "completed": false,
+      "setup_observed": true
+    },
+    {
+      "process": "game",
+      "started_at": "2026-10-29T23:27:16.147747+00:00",
+      "domain_category": "other",
+      "rule_category": "unknown",
+      "outbound": "direct",
+      "transport": "unknown",
+      "failed": false,
+      "rejected": false,
+      "completed": false,
+      "setup_observed": true
+    }
+  ],
+  "surge_modified": false,
+  "limits": "A bounded live sample, not full traffic coverage or proof of authentication/gameplay; no endpoints, policies, paths, headers or bodies retained."
+}

@@ -1,0 +1,45 @@
+{
+  "started_at": "2026-10-29T13:17:36.527351+00:00",
+  "completed_at": "2026-10-29T13:18:19.975521+00:00",
+  "candidate": "sikarugir10-dxmt",
+  "association": "Surge PID matched a live process independently attributed to the NSGS prefix",
+  "process_kinds_observed": [
+    "helper",
+    "steam"
+  ],
+  "samples": 20,
+  "read_errors": 0,
+  "matched_records": 2,
+  "by_process": {
+    "helper": 1,
+    "steam": 1
+  },
+  "records": [
+    {
+      "process": "helper",
+      "started_at": "2026-10-29T13:18:06.838070+00:00",
+      "domain_category": "other",
+      "rule_category": "unknown",
+      "outbound": "direct",
+      "transport": "tcp",
+      "failed": true,
+      "rejected": false,
+      "completed": true,
+      "setup_observed": false
+    },
+    {
+      "process": "steam",
+      "started_at": "2026-10-29T13:18:15.030855+00:00",
+      "domain_category": "other",
+      "rule_category": "FINAL",
+      "outbound": "configured_policy",
+      "transport": "unknown",
+      "failed": false,
+      "rejected": false,
+      "completed": false,
+      "setup_observed": true
+    }
+  ],
+  "surge_modified": false,
+  "limits": "A bounded live sample, not full traffic coverage or proof of authentication/gameplay; no endpoints, policies, paths, headers or bodies retained."
+}
