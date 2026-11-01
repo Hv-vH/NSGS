@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "checked_at": "2026-11-01T20:15:22.897444+08:00",
+  "plan_id": "bb61f8a990184723f9461c43326de8981f88c25025426c11c8a9ed3b0d2e0f3c",
+  "copy": {
+    "entries": 35058,
+    "files": 31724,
+    "bytes": 7817777680,
+    "links": 242,
+    "completed_at": "2026-11-01T20:14:20.112003+08:00",
+    "source_unchanged": true,
+    "destination_verified": true,
+    "rewritten_links": 0,
+    "manifest_sha256": "9549079379f4c619c69d08b24ad2004b13fad0d2015c2d7dab841f4a1230189d"
+  },
+  "private_plan_mode": "0o600",
+  "destination_mode": "0o700",
+  "profiles": [
+    {
+      "id": "sikarugir10-dxmt",
+      "checks": {
+        "ownership": true,
+        "engine": true,
+        "steam": true,
+        "game": true,
+        "integrity": true
+      },
+      "smoke": [
+        {
+          "architecture": "x86_64",
+          "passed": true,
+          "returncode": 0
+        },
+        {
+          "architecture": "x86",
+          "passed": true,
+          "returncode": 0
+        }
+      ],
+      "idle_after_smoke": true
+    },
+    {
+      "id": "sikarugir10",
+      "checks": {
+        "ownership": true,
+        "engine": true,
+        "steam": true,
+        "game": true,
+        "integrity": true
+      },
+      "smoke": [
+        {
+          "architecture": "x86_64",
+          "passed": true,
+          "returncode": 0
+        },
+        {
+          "architecture": "x86",
+          "passed": true,
+          "returncode": 0
+        }
+      ],
+      "idle_after_smoke": true
+    }
+  ],
+  "game_tested": false,
+  "source_idle": true,
+  "destination_idle": true
+}

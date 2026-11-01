@@ -1,6 +1,6 @@
 # NSGS：在 Mac 上稳定玩 Steam 三国杀
 
-方案日期：2026-10-27；执行进展更新于 2026-11-01。**本机功能验收通过，交付 0.4.0 个人版。** 用户确认此前 12 次成功冷启动、10 局累计约 181 分钟，声音和中文输入正常，并完成其他账号登录、账号切换、Surge 节点切换与网络中断的功能验收。本轮安装候选版另通过大厅操作、正常退出和旧版启动器恢复。记录口径见 [P3 台账](docs/P3_STABILITY.md)，产物与恢复见 [P4 个人版](docs/P4_PERSONAL_RELEASE.md)。具体认证连接、恢复耗时和自动/手动恢复方式未采集，其他 Mac 尚未实测。
+方案日期：2026-10-27；执行进展更新于 2026-11-01。**本机功能验收通过，P5 标准运行目录验证完成，正在收尾 0.5.0 个人版。** 用户确认此前 12 次成功冷启动、10 局累计约 181 分钟，声音和中文输入正常，并完成其他账号登录、账号切换、Surge 节点切换与网络中断的功能验收。本轮安装候选版另通过大厅操作、正常退出和旧版启动器恢复。记录口径见 [P3 台账](docs/P3_STABILITY.md)，原 0.4.0 交付见 [P4 个人版](docs/P4_PERSONAL_RELEASE.md)，新目录与恢复见 [P5](docs/P5_MANAGED_RUNTIME.md)。具体认证连接、恢复耗时和自动/手动恢复方式未采集，其他 Mac 尚未实测。
 
 目标：在用户当前的 Apple Silicon Mac 上，通过 Windows 兼容层运行 Steam 版《三国杀》，解决 Steam 登录不稳定的问题，逐步摆脱对付费 CrossOver 运行环境的依赖。
 
@@ -16,9 +16,9 @@ P0 已完成。私有仓库：[Hv-vH/NSGS](https://github.com/Hv-vH/NSGS)；方�
 open "/Users/pengqiangxu/Applications/NSGS.app"
 ```
 
-这是 **0.4.0 本机个人版**，使用已准备的本地运行目录，不是新 Mac 的一键安装包。请保留项目中的 `runtime/`、`prefixes/`、`config/` 和 `local-private/`；移动整个项目后，在应用设置中重新选择目录。`.app` 不包含引擎、游戏或登录态。当前依赖 Xcode 提供的 `/usr/bin/python3`，签名为本机 ad-hoc，未做 Developer ID 公证。其他机型与系统没有游戏实测。安装包及校验文件在 `dist/releases/0.4.0-arm64/`，操作说明见 [安装与恢复](packaging/INSTALL.md)。
+**0.5.0 本机个人版**使用已验证的 `/Users/pengqiangxu/Library/Application Support/NSGS/`，日常运行数据已独立于源码目录。保留这个目录中的 `runtime/`、`prefixes/`、`config/` 和 `local-private/`。原项目内的两套环境仍作为恢复副本；未经单独确认不要删除。`.app` 不包含引擎、游戏或登录态。当前依赖 Xcode 提供的 `/usr/bin/python3`，签名为本机 ad-hoc，未做 Developer ID 公证。其他机型与系统没有游戏实测。0.5.0 安装包将输出到 `dist/releases/0.5.0-arm64/`，操作说明见 [安装与恢复](packaging/INSTALL.md)。
 
-在“诊断与恢复 → 使用记录”可确认大厅、记录一局的实际时长、声音和中文输入，或记录启动异常/掉线。未知时长请留空，程序不会把后台存活时间算作对局。P3 当前进度与剩余门槛见 [稳定性台账](docs/P3_STABILITY.md)。
+在“诊断与恢复 → 使用记录”可确认大厅、记录一局的实际时长、声音和中文输入，或记录启动异常/掉线。未知时长请留空，程序不会把后台存活时间算作对局。P3 的验收口径与历史记录见 [稳定性台账](docs/P3_STABILITY.md)。
 
 ## 开发与构建
 
@@ -80,14 +80,14 @@ python3 scripts/p1.py --candidate sikarugir10-dxmt steam
 
 登录由用户在 Steam 窗口自行完成。运行数据、账号登录态与原始日志留在被 Git 忽略的 `prefixes/`、`runtime/`、`evidence/raw/` 中；不要将整个实验目录作为普通文件分享。
 
-本机已准备环境可双击根目录的 **NSGS Steam.command** 或 **NSGS 三国杀.command**。两者已切换至通过本轮复验的 Wine10 + DXMT 瓶子；后者从同一 Steam 启动 AppID 1180320。这不是从空仓库直接运行的安装流程，新机器仍需准备引擎、瓶子并自行登录。
+以下是保留的 P1 项目内入口，仍操作旧项目 prefix，**不会跟随应用的标准运行目录设置**。日常请打开已安装的 NSGS.app；需要恢复旧副本时，先确认新目录会话已经退出，再使用 **NSGS Steam.command** 或 **NSGS 三国杀.command**。两者已切换至通过本轮复验的 Wine10 + DXMT 瓶子；后者从同一 Steam 启动 AppID 1180320。这不是从空仓库直接运行的安装流程，新机器仍需准备引擎、瓶子并自行登录。
 
-10 月 29 日独立 **DXMT 0.74 副本**的双架构执行通过，真实游戏进程已加载新的 x86 D3D11/DXGI/Metal 桥接库。用户确认切页和特效明显更流畅、完成一局，正常退出后重启也能回到大厅且仍然流畅。此结果是主观体验与实际对局证据，没有 FPS/帧时间测量，不代表长期稳定性通过。
+10 月 29 日独立 **DXMT 0.74 副本**的双架构执行通过，真实游戏进程已加载新的 x86 D3D11/DXGI/Metal 桥接库。用户确认切页和特效明显更流畅、完成一局，正常退出后重启也能回到大厅且仍然流畅。这是 P1 阶段的主观体验与实际对局证据，没有 FPS/帧时间测量；后续 P3 本机稳定性已另行验收。
 
 | 用途 | 本机双击入口 |
 | --- | --- |
-| 日常启动：Wine10 + DXMT | `NSGS 三国杀.command` |
-| 日常退出及清理该瓶子残留 | `NSGS 退出.command` |
+| 项目内恢复启动：Wine10 + DXMT | `NSGS 三国杀.command` |
+| 退出项目内副本及清理其残留 | `NSGS 退出.command` |
 | 回退到较慢的原图形组合 | `NSGS 原版三国杀.command` |
 | 退出原图形组合 | `NSGS 原版退出.command` |
 

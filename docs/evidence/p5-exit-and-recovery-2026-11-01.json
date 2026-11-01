@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "checked_at": "2026-11-01T20:25:14.058111+08:00",
+  "source_idle": true,
+  "destination_idle": true,
+  "checks": {
+    "original": [
+      {
+        "id": "sikarugir10-dxmt",
+        "issues": [],
+        "checks": {
+          "ownership": true,
+          "engine": true,
+          "steam": true,
+          "game": true,
+          "integrity": true
+        }
+      },
+      {
+        "id": "sikarugir10",
+        "issues": [],
+        "checks": {
+          "ownership": true,
+          "engine": true,
+          "steam": true,
+          "game": true,
+          "integrity": true
+        }
+      }
+    ],
+    "managed": [
+      {
+        "id": "sikarugir10-dxmt",
+        "issues": [],
+        "checks": {
+          "ownership": true,
+          "engine": true,
+          "steam": true,
+          "game": true,
+          "integrity": true
+        }
+      },
+      {
+        "id": "sikarugir10",
+        "issues": [],
+        "checks": {
+          "ownership": true,
+          "engine": true,
+          "steam": true,
+          "game": true,
+          "integrity": true
+        }
+      }
+    ]
+  },
+  "session": {
+    "requested_at": "2026-11-01T12:19:43.144212+00:00",
+    "ended_at": "2026-11-01T12:24:48.365610+00:00",
+    "exit_method": "forced_prefix_stop",
+    "cold_start": true,
+    "user_hall": true,
+    "matches": 0,
+    "confirmed_minutes": 0,
+    "audio": "ok",
+    "input": "ok",
+    "startup_problem": false,
+    "disconnect": false,
+    "action_error": null
+  },
+  "surge_modes": {
+    "system_proxy": "On",
+    "enhanced_mode": "On",
+    "mode": "rule"
+  },
+  "assistant_changed_surge": false,
+  "assistant_operated_tencent": false,
+  "original_still_matches_pre_copy_manifest": true,
+  "old_0_4_app_hashes_verified": true,
+  "old_0_4_archive_sha256": "a9d574294ab041c3b72221f23a05c748875f1e3fab54a4d64459d8f2ca666f74",
+  "old_app_original_directory_ready_in_ui": true,
+  "recovery_used_temporary_launch_argument": true,
+  "game_relaunched_in_original": false,
+  "tested_app_source_fingerprints_match": true
+}

@@ -32,7 +32,7 @@ public struct DiagnosticReport: Encodable, Sendable {
     public init(snapshot: RuntimeSnapshot, selected: ProfileID, appVersion: String, systemVersion: String) {
         exportedAt = Date(); applicationVersion = appVersion; self.systemVersion = systemVersion; selectedProfile = selected
         let allowedChecks: Set<String> = ["ownership", "engine", "steam", "game", "integrity"]
-        let allowedIssues: Set<String> = ["configuration_changed", "configuration_missing", "ownership_invalid", "engine_missing", "integrity_failed", "steam_missing_or_architecture", "game_missing_or_architecture"]
+        let allowedIssues: Set<String> = ["configuration_changed", "configuration_missing", "migration_incomplete", "ownership_invalid", "engine_missing", "integrity_failed", "steam_missing_or_architecture", "game_missing_or_architecture"]
         profiles = (snapshot.profiles ?? []).map {
             Profile(id: $0.id, phase: $0.phase, processCount: $0.processCount,
                     checks: $0.checks.filter { allowedChecks.contains($0.key) },
