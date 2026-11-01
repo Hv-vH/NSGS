@@ -1,0 +1,136 @@
+{
+  "schema": 1,
+  "date": "2026-11-01",
+  "version": "0.5.0",
+  "source_commit": "7116897200136a89cf9f4754a591e4cf617aad7f",
+  "local_validation": {
+    "python_tests": 66,
+    "swift_tests": 12,
+    "debug_game_ui_verified": true,
+    "release_ui_ready": true,
+    "installed_service_verified": true,
+    "installed_bundle_hashes_verified": true,
+    "signature_verified": true,
+    "signature": "ad-hoc",
+    "notarized": false,
+    "runtime_embedded": false,
+    "account_data_embedded": false,
+    "clean_optimized_portable_build": true,
+    "release_source_same_as_game_test": true,
+    "game_relaunched_from_final_package": false
+  },
+  "installation": {
+    "app": "~/Applications/NSGS.app",
+    "runtime": "~/Library/Application Support/NSGS",
+    "previous_app_preserved": "artifacts/p5-recovery/NSGS.app",
+    "previous_runtime_preserved": true
+  },
+  "ci": {
+    "id": 41306712183,
+    "url": "https://github.com/Hv-vH/NSGS/actions/runs/41306712183",
+    "sha": "7116897200136a89cf9f4754a591e4cf617aad7f",
+    "conclusion": "success",
+    "jobs": [
+      {
+        "name": "source-checks",
+        "conclusion": "success",
+        "steps": [
+          {
+            "name": "Set up job",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+            "conclusion": "success"
+          },
+          {
+            "name": "Toolchain",
+            "conclusion": "success"
+          },
+          {
+            "name": "Python protection tests",
+            "conclusion": "success"
+          },
+          {
+            "name": "Swift core tests",
+            "conclusion": "success"
+          },
+          {
+            "name": "Build and validate app bundle",
+            "conclusion": "success"
+          },
+          {
+            "name": "Validate source configuration JSON",
+            "conclusion": "success"
+          },
+          {
+            "name": "Build and verify portable release archive",
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+            "conclusion": "success"
+          },
+          {
+            "name": "Complete job",
+            "conclusion": "success"
+          }
+        ]
+      }
+    ]
+  },
+  "release": {
+    "release_url": "https://github.com/Hv-vH/NSGS/releases/tag/v0.5.0",
+    "tag": "v0.5.0",
+    "draft": false,
+    "prerelease": false,
+    "assets": [
+      {
+        "name": "COMPONENTS.md",
+        "size": 1210,
+        "digest": "sha256:9bb00b47b052b13ae522dae25e2772f53d5a20b3244e76c42ce9442ba64c0a76"
+      },
+      {
+        "name": "INSTALL.md",
+        "size": 3282,
+        "digest": "sha256:902eb8c3686002c605b488b408493240f58847ab78d08190cff70c9ccdae0c72"
+      },
+      {
+        "name": "manifest.json",
+        "size": 2702,
+        "digest": "sha256:5a8b6533a3c333bf427172ddaec8a41cff2231017e1cbc68a63b80fc030c56c5"
+      },
+      {
+        "name": "NSGS-0.5.0-arm64.zip",
+        "size": 371986,
+        "digest": "sha256:0c7166ffec4296a1eed1beb679f453e6cf9f6572b00130da5b02cf246050ed30"
+      },
+      {
+        "name": "RELEASE_NOTES.md",
+        "size": 1906,
+        "digest": "sha256:db05a4663aa2d1db58146c1eff3c79350856b31c77b47f291ecfc35a05cb6b85"
+      },
+      {
+        "name": "SHA256SUMS",
+        "size": 407,
+        "digest": "sha256:14244b668f00014a39b366a1e26e5ba5d721d04731d9429adab96f47ee96928e"
+      }
+    ],
+    "assets_verified": true,
+    "annotated_tag_commit_verified": true
+  },
+  "limits": [
+    "Game and UI validation used the same runtime sources in a local 0.5.0 build; the final optimized package was separately installed, hash/signature checked and observed ready.",
+    "The folder panel did not provide usable automation state. The backed-up runtimeDirectory preference was changed through defaults and verified in the app.",
+    "Exit used the existing prefix-scoped fallback after a normal shutdown request. Both roots were idle afterwards.",
+    "No new Mac first installation, Developer ID notarization or deletion of old runtime data was performed."
+  ],
+  "handoff_reverification": {
+    "date": "2026-11-02",
+    "installed_bundle_matches": true,
+    "runtime_source_fingerprints_match": true,
+    "saved_runtime_is_managed": true,
+    "remote_asset_size_and_hash_matches": 6,
+    "game_started_or_stopped": false
+  }
+}
