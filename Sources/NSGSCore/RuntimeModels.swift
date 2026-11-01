@@ -84,6 +84,7 @@ public enum RuntimeFailure: Error, LocalizedError, Sendable {
         switch code {
         case "configuration_changed", "configuration_missing": "目录中的配置与此版本不一致。请选择已准备的 NSGS 目录；更新配置后需要重新构建应用。"
         case "ownership_invalid": "未找到有效的 NSGS 环境标记。不会操作这个运行环境。"
+        case "migration_incomplete": "运行目录的复制尚未完成。请先选择原来的可用目录，完成校验后再切换。"
         case "engine_missing": "运行引擎尚未准备完成。请按项目中的准备流程完成安装。"
         case "integrity_failed": "运行组件校验未通过。请检查或恢复已验证的组件，再重新启动。"
         case "steam_missing_or_architecture": "未找到所需的 64 位 Windows Steam。请先完成环境准备。"

@@ -40,6 +40,16 @@ def bind(root, candidate):
     if candidate not in PROFILES:
         raise ServiceError("invalid_profile")
     p1.BASE = Path(root).resolve(strict=True)
+    migration = p1.BASE / ".nsgs-runtime.json"
+    if os.path.lexists(migration):
+        if migration.is_symlink() or not migration.is_file() or migration.stat().st_size > 16384:
+            raise ServiceError("migration_incomplete")
+        try:
+            receipt = json.loads(migration.read_text())
+            if receipt.get("schema") != 1 or receipt.get("status") != "complete":
+                raise ServiceError("migration_incomplete")
+        except (ValueError, AttributeError):
+            raise ServiceError("migration_incomplete")
     filename = "p1-engine-" + candidate + ".json"
     actual = p1.local_path("config/" + filename)
     if not actual.is_file():
@@ -54,7 +64,9 @@ def inspect_profile(root, candidate, full=False):
     checks = {}
     try:
         bind(root, candidate)
-    except (OSError, ValueError, ServiceError):
+    except ServiceError as error:
+        return {"id": candidate, "issues": [error.code], "checks": {}}
+    except (OSError, ValueError):
         return {"id": candidate, "issues": ["configuration_changed"], "checks": {}}
     try:
         p1.require_owned_prefix()

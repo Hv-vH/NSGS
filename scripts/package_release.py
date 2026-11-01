@@ -150,7 +150,7 @@ def package(output=None):
         "source_commit": head, "architecture": architecture, "archive": archive.name,
         "archive_sha256": digest(archive), "app_files_sha256": files,
         "signature": "ad-hoc", "notarized": False, "runtime_embedded": False, "account_data_embedded": False,
-        "runtime_location": "Existing directory selected by the user; no migration performed.",
+        "runtime_location": "Prepared local directory selected by the user, or a verified copy in ~/Library/Application Support/NSGS. The app never migrates data automatically.",
         "toolchain": {
             "xcode": subprocess.check_output(["/usr/bin/xcodebuild", "-version"], text=True).strip(),
             "swift": subprocess.check_output(["/usr/bin/swift", "--version"], text=True).strip(),

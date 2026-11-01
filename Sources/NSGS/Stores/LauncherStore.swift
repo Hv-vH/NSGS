@@ -26,8 +26,10 @@ final class LauncherStore {
         client = RuntimeClient(service: resources.appendingPathComponent("scripts/launcher_service.py"))
         let installation = resources.appendingPathComponent("installation.json")
         let configuration = (try? Data(contentsOf: installation)).flatMap { try? JSONSerialization.jsonObject(with: $0) as? [String: String] }
-        let location = preferences.string(forKey: "runtimeDirectory") ?? configuration?["root"] ?? ""
-        root = URL(fileURLWithPath: location.isEmpty ? NSHomeDirectory() : location, isDirectory: true)
+        let home = URL(fileURLWithPath: NSHomeDirectory(), isDirectory: true)
+        let managed = home.appendingPathComponent("Library/Application Support/NSGS", isDirectory: true)
+        root = RuntimeLocation.resolve(saved: preferences.string(forKey: "runtimeDirectory"),
+                                       bundled: configuration?["root"], managed: managed, home: home)
         selected = ProfileID(rawValue: preferences.string(forKey: "profile") ?? "") ?? .smooth
     }
 

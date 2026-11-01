@@ -1,0 +1,162 @@
+{
+  "date_local": "2026-11-01",
+  "timezone": "Asia/Shanghai",
+  "release_id": "0.4.0",
+  "source_commit": "6a819ef4497fbdb8aa300e3bae150193b99686e7",
+  "source_tag": "v0.4.0",
+  "app": {
+    "installed_path": "~/Applications/NSGS.app",
+    "version": "0.4.0",
+    "build": "3",
+    "architecture": "arm64",
+    "signature": "ad-hoc",
+    "notarized": false,
+    "installed_files_match_archive": true,
+    "source_fingerprints_verified": true,
+    "no_local_home_or_project_path_in_bundle": true,
+    "ui_personal_version_observed": true,
+    "ui_ready_observed": true
+  },
+  "archive": {
+    "path": "dist/releases/0.4.0-arm64/NSGS-0.4.0-arm64.zip",
+    "sha256": "a9d574294ab041c3b72221f23a05c748875f1e3fab54a4d64459d8f2ca666f74",
+    "six_release_files": true,
+    "runtime_embedded": false,
+    "account_data_embedded": false
+  },
+  "ci": {
+    "id": 41284012867,
+    "url": "https://github.com/Hv-vH/NSGS/actions/runs/41284012867",
+    "status": "completed",
+    "conclusion": "success",
+    "head_sha": "6a819ef4497fbdb8aa300e3bae150193b99686e7",
+    "jobs": [
+      {
+        "name": "source-checks",
+        "conclusion": "success",
+        "steps": [
+          {
+            "name": "Set up job",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+            "conclusion": "success"
+          },
+          {
+            "name": "Toolchain",
+            "conclusion": "success"
+          },
+          {
+            "name": "Python protection tests",
+            "conclusion": "success"
+          },
+          {
+            "name": "Swift core tests",
+            "conclusion": "success"
+          },
+          {
+            "name": "Build and validate app bundle",
+            "conclusion": "success"
+          },
+          {
+            "name": "Validate source configuration JSON",
+            "conclusion": "success"
+          },
+          {
+            "name": "Build and verify portable release archive",
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+            "conclusion": "success"
+          },
+          {
+            "name": "Complete job",
+            "conclusion": "success"
+          }
+        ]
+      }
+    ]
+  },
+  "validation": {
+    "python_tests": 53,
+    "swift_core_tests": 9,
+    "local_packaging_tests_after_release_metadata_change": 10,
+    "exact_final_commit_ci_passed": true,
+    "real_game_evidence": "p4-rc2-install-and-recovery-2026-11-01.json",
+    "network_functional_acceptance": "p3-network-user-acceptance-2026-11-01.json",
+    "full_match_repeated_after_version_promotion": false,
+    "final_runtime_scripts_and_configs_identical_to_accepted_rc2": true,
+    "changed_inputs_since_rc2": [
+      "Sources/NSGS/Views/DiagnosticsView.swift",
+      "packaging/release.json",
+      "scripts/build_bundle.py",
+      "scripts/package_release.py"
+    ]
+  },
+  "recovery": {
+    "old_app_backup": "artifacts/backups/NSGS-0.3.0-before-p4-2026-11-01.zip",
+    "old_app_backup_sha256": "100d467f698b80bdbdc772b2e849a276cf762df5d442e26de38f635972aebeae",
+    "old_app_restored_and_launched": true,
+    "old_app_ui_recognized_running_game": true,
+    "accepted_rc2_preserved_at": "artifacts/p4-rc2-accepted/NSGS.app",
+    "runtime_migration_performed": false
+  },
+  "release": {
+    "id": 430421383,
+    "tag": "v0.4.0",
+    "name": "NSGS 0.4.0 - Personal macOS release",
+    "draft": false,
+    "prerelease": false,
+    "url": "https://github.com/Hv-vH/NSGS/releases/tag/v0.4.0",
+    "assets": [
+      {
+        "name": "COMPONENTS.md",
+        "size": 1210,
+        "digest": "sha256:9bb00b47b052b13ae522dae25e2772f53d5a20b3244e76c42ce9442ba64c0a76",
+        "state": "uploaded"
+      },
+      {
+        "name": "INSTALL.md",
+        "size": 2451,
+        "digest": "sha256:e80a1d871027f7fccf4f7a4411be5d8130e0342d821d63307a926d91ec8ae1a0",
+        "state": "uploaded"
+      },
+      {
+        "name": "manifest.json",
+        "size": 2619,
+        "digest": "sha256:b6d7c7d34529126012ce9d6eb1e6db88362b635aa86e64585c9778cf30a4766e",
+        "state": "uploaded"
+      },
+      {
+        "name": "NSGS-0.4.0-arm64.zip",
+        "size": 368703,
+        "digest": "sha256:a9d574294ab041c3b72221f23a05c748875f1e3fab54a4d64459d8f2ca666f74",
+        "state": "uploaded"
+      },
+      {
+        "name": "RELEASE_NOTES.md",
+        "size": 1996,
+        "digest": "sha256:787806f4b1c4f9dbfd1fdb78537dea4d0ea8714ade942487d69b06ca10a2ad07",
+        "state": "uploaded"
+      },
+      {
+        "name": "SHA256SUMS",
+        "size": 407,
+        "digest": "sha256:cb6f7dd8efc3aabc72f5dbffe0f7d85742384e51e534199f4198974f0a1e5ca6",
+        "state": "uploaded"
+      }
+    ],
+    "repository_private": true,
+    "all_remote_asset_sizes_and_sha256_match_local": true
+  },
+  "final_environment": "p4-final-preservation-2026-11-01.json",
+  "acceptance": "P3 personal functional acceptance and P4 personal delivery completed. Original detailed authentication tracing deferred explicitly; no claim of measured recovery time or automatic recovery.",
+  "limits": [
+    "Only the current validated Mac is supported by evidence.",
+    "The installer contains the launcher only and requires the existing runtime directory and local Xcode Python.",
+    "No Developer ID notarization or clean-machine installation workflow is included.",
+    "Pinned source and configuration cannot prevent external Steam, game or macOS changes."
+  ]
+}

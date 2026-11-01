@@ -32,7 +32,7 @@ class LauncherGuards(unittest.TestCase):
             with patch.object(service, "scan_sessions", return_value=sessions):
                 result = service.snapshot(root)
             self.assertEqual(result["sessions"], [])
-            self.assertTrue(all("configuration_changed" in item["issues"] for item in result["profiles"]))
+            self.assertTrue(all("configuration_missing" in item["issues"] for item in result["profiles"]))
             self.assertEqual(list(root.iterdir()), [])
 
     def test_other_profile_and_pending_launch_prevent_double_start(self):
