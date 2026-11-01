@@ -24,6 +24,17 @@ def state():
 
 
 class LauncherGuards(unittest.TestCase):
+    def test_unprepared_directory_inspection_does_not_create_tracking_files(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            sessions = {name: {key: [] for key in ("game_pids", "steam_pids", "server_pids", "helper_pids")}
+                        for name in service.PROFILES}
+            with patch.object(service, "scan_sessions", return_value=sessions):
+                result = service.snapshot(root)
+            self.assertEqual(result["sessions"], [])
+            self.assertTrue(all("configuration_changed" in item["issues"] for item in result["profiles"]))
+            self.assertEqual(list(root.iterdir()), [])
+
     def test_other_profile_and_pending_launch_prevent_double_start(self):
         snapshot = state()
         snapshot["profiles"][1]["server_pids"] = [123]

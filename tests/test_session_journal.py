@@ -89,7 +89,7 @@ class JournalTests(unittest.TestCase):
             records = json.loads(journal.path.read_text()); records[0]["matches"] = None
             journal.path.write_text(json.dumps(records))
             inventories = {name: {"steam_pids": [], "game_pids": [], "server_pids": [], "helper_pids": []} for name in service.PROFILES}
-            def inspect(root, candidate, full): return {"id": candidate, "issues": [], "checks": {}}
+            def inspect(root, candidate, full): return {"id": candidate, "issues": [], "checks": {"ownership": True}}
             with patch.object(service, "scan_sessions", return_value=inventories), \
                  patch.object(service, "read_pending", return_value=None), patch.object(service, "inspect_profile", side_effect=inspect):
                 response = service.snapshot(root)
