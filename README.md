@@ -1,6 +1,6 @@
 # NSGS：在 Mac 上稳定玩 Steam 三国杀
 
-方案日期：2026-10-27；执行进展更新于 2026-11-01。**本机功能验收通过，P5 标准运行目录验证完成，正在收尾 0.5.0 个人版。** 用户确认此前 12 次成功冷启动、10 局累计约 181 分钟，声音和中文输入正常，并完成其他账号登录、账号切换、Surge 节点切换与网络中断的功能验收。本轮安装候选版另通过大厅操作、正常退出和旧版启动器恢复。记录口径见 [P3 台账](docs/P3_STABILITY.md)，原 0.4.0 交付见 [P4 个人版](docs/P4_PERSONAL_RELEASE.md)，新目录与恢复见 [P5](docs/P5_MANAGED_RUNTIME.md)。具体认证连接、恢复耗时和自动/手动恢复方式未采集，其他 Mac 尚未实测。
+方案日期：2026-10-27；执行进展更新于 2026-11-02。**本机功能验收通过，P5 标准运行目录验证完成，0.5.0 个人版已交付。** 用户确认此前 12 次成功冷启动、10 局累计约 181 分钟，声音和中文输入正常，并完成其他账号登录、账号切换、Surge 节点切换与网络中断的功能验收。此前 P4 安装候选版另通过大厅、正常退出和旧应用恢复；本轮 P5 验证新目录大厅、音效/输入、按 prefix 退出及保留原目录恢复。记录口径见 [P3 台账](docs/P3_STABILITY.md)，原 0.4.0 交付见 [P4 个人版](docs/P4_PERSONAL_RELEASE.md)，新目录与恢复见 [P5](docs/P5_MANAGED_RUNTIME.md)。具体认证连接、恢复耗时和自动/手动恢复方式未采集，其他 Mac 尚未实测。
 
 目标：在用户当前的 Apple Silicon Mac 上，通过 Windows 兼容层运行 Steam 版《三国杀》，解决 Steam 登录不稳定的问题，逐步摆脱对付费 CrossOver 运行环境的依赖。
 
@@ -16,7 +16,7 @@ P0 已完成。私有仓库：[Hv-vH/NSGS](https://github.com/Hv-vH/NSGS)；方�
 open "/Users/pengqiangxu/Applications/NSGS.app"
 ```
 
-**0.5.0 本机个人版**使用已验证的 `/Users/pengqiangxu/Library/Application Support/NSGS/`，日常运行数据已独立于源码目录。保留这个目录中的 `runtime/`、`prefixes/`、`config/` 和 `local-private/`。原项目内的两套环境仍作为恢复副本；未经单独确认不要删除。`.app` 不包含引擎、游戏或登录态。当前依赖 Xcode 提供的 `/usr/bin/python3`，签名为本机 ad-hoc，未做 Developer ID 公证。其他机型与系统没有游戏实测。0.5.0 安装包将输出到 `dist/releases/0.5.0-arm64/`，操作说明见 [安装与恢复](packaging/INSTALL.md)。
+**0.5.0 本机个人版**使用已验证的 `/Users/pengqiangxu/Library/Application Support/NSGS/`，日常运行数据已独立于源码目录。保留这个目录中的 `runtime/`、`prefixes/`、`config/` 和 `local-private/`。原项目内的两套环境仍作为恢复副本；未经单独确认不要删除。`.app` 不包含引擎、游戏或登录态。当前依赖 Xcode 提供的 `/usr/bin/python3`，签名为本机 ad-hoc，未做 Developer ID 公证。其他机型与系统没有游戏实测。0.5.0 安装包及校验文件在 `dist/releases/0.5.0-arm64/`，也可从[私有 Release](https://github.com/Hv-vH/NSGS/releases/tag/v0.5.0) 获取，操作说明见 [安装与恢复](packaging/INSTALL.md)。
 
 在“诊断与恢复 → 使用记录”可确认大厅、记录一局的实际时长、声音和中文输入，或记录启动异常/掉线。未知时长请留空，程序不会把后台存活时间算作对局。P3 的验收口径与历史记录见 [稳定性台账](docs/P3_STABILITY.md)。
 

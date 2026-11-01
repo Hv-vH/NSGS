@@ -80,5 +80,23 @@
   "old_app_original_directory_ready_in_ui": true,
   "recovery_used_temporary_launch_argument": true,
   "game_relaunched_in_original": false,
-  "tested_app_source_fingerprints_match": true
+  "tested_app_source_fingerprints_match": true,
+  "journal_copy_check": {
+    "original_records": 15,
+    "managed_records": 16,
+    "copied_records_unchanged": true,
+    "new_records": [
+      {
+        "requested_at": "2026-11-01T12:19:43.144212+00:00",
+        "user_hall": true,
+        "matches": 0,
+        "confirmed_minutes": 0,
+        "audio": "ok",
+        "input": "ok",
+        "exit_method": "forced_prefix_stop"
+      }
+    ],
+    "total_matches": 10,
+    "confirmed_minutes": 181
+  }
 }
