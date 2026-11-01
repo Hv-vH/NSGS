@@ -1,0 +1,82 @@
+{
+  "source_commit": "20ac50574f089d7956291805c14a7a6caaae7498",
+  "ci": {
+    "run_id": 41264422414,
+    "url": "https://github.com/Hv-vH/NSGS/actions/runs/41264422414",
+    "status": "completed",
+    "conclusion": "success",
+    "jobs": [
+      {
+        "name": "source-checks",
+        "conclusion": "success",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Toolchain",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Python protection tests",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Swift core tests",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Build and validate app bundle",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Validate source configuration JSON",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Build and verify portable release archive",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      }
+    ]
+  },
+  "local": {
+    "python_tests_passed": 53,
+    "swift_tests_passed": 9,
+    "optimized_build_passed": true,
+    "signature": "ad-hoc",
+    "notarized": false,
+    "archive_verified": true,
+    "archive_sha256": "e7f2ba24614342adee5f8f998868a70cde08e4c3e369445f4da5896e6b5b7a11",
+    "source_fingerprints_verified": true,
+    "build_warning": "Mapped debug-module paths produced PCM warnings; compilation, strip, code signing and installed bundle checks passed."
+  },
+  "limits": [
+    "CI does not log into Steam or play the game.",
+    "Local game and installed UI checks are recorded separately."
+  ]
+}

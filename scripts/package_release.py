@@ -145,7 +145,8 @@ def package(output=None):
     for name in ("INSTALL.md", "RELEASE_NOTES.md", "COMPONENTS.md"):
         shutil.copyfile(root / "packaging" / name, folder / name)
     manifest = {
-        "release_id": release["release_id"], "version": release["version"], "channel": "candidate",
+        "release_id": release["release_id"], "version": release["version"],
+        "channel": "candidate" if "-rc." in release["release_id"] else "personal",
         "source_commit": head, "architecture": architecture, "archive": archive.name,
         "archive_sha256": digest(archive), "app_files_sha256": files,
         "signature": "ad-hoc", "notarized": False, "runtime_embedded": False, "account_data_embedded": False,
@@ -154,7 +155,7 @@ def package(output=None):
             "xcode": subprocess.check_output(["/usr/bin/xcodebuild", "-version"], text=True).strip(),
             "swift": subprocess.check_output(["/usr/bin/swift", "--version"], text=True).strip(),
         },
-        "limits": "Personal candidate for the validated Mac. Fresh-login regression and network-failure recovery are still unverified. Rebuild steps are repeatable; byte-for-byte archive reproducibility is not claimed.",
+        "limits": "Validated only on the user's current Mac. Account login/switching and Surge node switching/interruption were accepted from user reports; exact recovery timings and a complete authentication trace were not captured. Rebuild steps are repeatable; byte-for-byte archive reproducibility is not claimed.",
     }
     (folder / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
     sums = [f"{digest(p)}  {p.name}" for p in sorted(folder.iterdir()) if p.is_file()]

@@ -1,0 +1,54 @@
+{
+  "source_commit": "20ac50574f089d7956291805c14a7a6caaae7498",
+  "release_id": "0.4.0-rc.2",
+  "installed_path": "~/Applications/NSGS.app",
+  "archive_sha256": "e7f2ba24614342adee5f8f998868a70cde08e4c3e369445f4da5896e6b5b7a11",
+  "installed_file_hashes_match_archive": true,
+  "signature_verified": true,
+  "runtime_selection": {
+    "native_folder_panel_confirmed": true,
+    "saved_directory_verified": true,
+    "ready_after_reopen": true,
+    "automation_read_timeout_after_panel": true,
+    "main_thread_event_loop_observed": true,
+    "only_launcher_restarted_for_tool_recovery": true
+  },
+  "native_ui": {
+    "start_button_used": true,
+    "user_confirmed_hall_and_responsive_pages": true,
+    "hall_feedback_saved": true,
+    "exit_button_and_confirmation_used": true,
+    "returned_to_ready": true
+  },
+  "session": {
+    "requested_at": "2026-11-01T02:18:40.540078+00:00",
+    "ended_at": "2026-11-01T02:22:37.617640+00:00",
+    "cold_start": true,
+    "user_hall": true,
+    "matches": 0,
+    "confirmed_minutes": 0,
+    "steam_after_ms": 6512,
+    "game_after_ms": 46755,
+    "exit_method": "normal_shutdown",
+    "startup_problem": false,
+    "disconnect": false,
+    "action_error": null
+  },
+  "rollback": {
+    "backup": "artifacts/backups/NSGS-0.3.0-before-p4-2026-11-01.zip",
+    "backup_sha256": "100d467f698b80bdbdc772b2e849a276cf762df5d442e26de38f635972aebeae",
+    "restored_app": "artifacts/p4-recovery-check/NSGS.app",
+    "restored_executable_sha256": "dae822396bf1453100d50536c7b64026e930c605d4b8db6221c47fb9fdb35686",
+    "signature_verified": true,
+    "old_version_ui_observed": true,
+    "running_game_recognized": true,
+    "steam_and_game_pids_preserved": true,
+    "candidate_reopened": true,
+    "prefix_restored_or_migrated": false
+  },
+  "limits": [
+    "The installation check confirmed a responsive hall, not an additional full match.",
+    "Recovery covered the launcher application; Steam updates and account state were not rolled back.",
+    "Startup timing fields are process observations, not hall load times."
+  ]
+}
