@@ -14,7 +14,7 @@ struct SettingsView: View {
                 if !store.canChangeDirectory { Text("结束运行后才能更改目录。").font(.caption).foregroundStyle(.secondary) }
             }
             Section {
-                Text("本机预览版使用现有引擎和游戏文件，不迁移环境。移动或删除项目目录会影响启动。")
+                Text("首次使用安装包时，请选择已有 NSGS 目录。应用使用其中的引擎和游戏文件；移动或删除该目录会影响启动。")
                     .font(.callout).foregroundStyle(.secondary)
             }
         }.formStyle(.grouped).padding(12)

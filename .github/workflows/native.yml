@@ -62,3 +62,7 @@ jobs:
           assert not any((resources / name).exists() for name in ('prefixes', 'runtime', 'local-private'))
           print('Source configuration and account-free bundle layout validated.')
           PY
+      - name: Build and verify portable release archive
+        run: |
+          ./script/build_and_run.sh --release-build-only
+          python3 -B scripts/package_release.py

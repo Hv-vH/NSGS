@@ -36,7 +36,7 @@ struct DiagnosticsView: View {
             Surface {
                 VStack(alignment: .leading, spacing: 10) {
                     Text("当前验证范围").font(.headline)
-                    Text("本机已验证 Steam 登录、完整一局、流畅度改善与重启。更多模式、音频专项和长时间运行还需继续观察。")
+                    Text("当前 Mac 已完成多次启动与对局验证，声音和中文输入正常。新登录复验、网络故障恢复及其他 Mac 尚未专项验收。")
                         .font(.callout).foregroundStyle(.secondary)
                     Text("此应用不会修改 Surge 设置，也不会操作应用宝环境。")
                         .font(.caption).foregroundStyle(.secondary)

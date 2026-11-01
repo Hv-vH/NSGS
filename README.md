@@ -1,6 +1,6 @@
 # NSGS：在 Mac 上稳定玩 Steam 三国杀
 
-方案日期：2026-10-27；执行进展更新于 2026-10-30。**P2 已通过，P3 稳定性验证进行中。** 原生启动器现可记录启动、用户体验与退出方式；10 月 29 日晚、30 日早和午间三个时段的 3 次冷启动均确认进入大厅，累计 2 局约 32 分钟，声音和中文输入正常。第三次对局已关联游戏进程的活动连接及字节增长，随后正常退出，两套 NSGS 环境均无残留。默认保持 Wine10 + DXMT，十次启动及长期稳定性门槛尚未验收。
+方案日期：2026-10-27；执行进展更新于 2026-11-01。**本机启动与对局数量门槛已通过，正在准备 P4 个人候选包。** 用户补充并确认 12 次成功冷启动、10 局累计约 181 分钟，声音和中文输入正常；记录口径见 [P3 台账](docs/P3_STABILITY.md)。新登录与真实网络故障恢复仍待专项验收，不能把当前结论扩大为全部 P3 通过。打包和恢复工作见 [P4 个人候选版](docs/P4_PERSONAL_RELEASE.md)。
 
 目标：在用户当前的 Apple Silicon Mac 上，通过 Windows 兼容层运行 Steam 版《三国杀》，解决 Steam 登录不稳定的问题，逐步摆脱对付费 CrossOver 运行环境的依赖。
 
@@ -28,6 +28,8 @@ open "/Users/pengqiangxu/AWork/Codex/NSGS/dist/NSGS.app"
 ./script/build_and_run.sh              # 构建并打开真正的 .app
 ./script/build_and_run.sh --build-only # 只构建
 ./script/build_and_run.sh --verify     # 构建、打开并检查启动器进程
+./script/build_and_run.sh --release-build-only # 优化构建，可放在其他位置的启动器
+/usr/bin/python3 -B scripts/package_release.py # 干净源码提交后生成候选包与校验值
 swift test --jobs 2
 python3 -m unittest discover -s tests -p 'test_*.py' -v
 ```
@@ -46,6 +48,7 @@ python3 -m unittest discover -s tests -p 'test_*.py' -v
 8. [P1 最小实验](docs/P1_MINIMAL_EXPERIMENT.md)：基于本机证据更新的执行顺序、具体改动和恢复办法。
 9. [P2 本机启动器](docs/P2_NATIVE_LAUNCHER.md)：原生应用、会话保护、构建与验收边界。
 10. [P3 稳定性验证](docs/P3_STABILITY.md)：会话记录、实测台账、网络采样与恢复。
+11. [P4 个人候选版](docs/P4_PERSONAL_RELEASE.md)：发布包、安装目录、版本校验与恢复。
 
 ## 推荐路线
 
