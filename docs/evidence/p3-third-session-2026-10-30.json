@@ -1,0 +1,109 @@
+{
+  "checked_at": "2026-10-30T12:31:24.885383+08:00",
+  "stage": "P3 in progress",
+  "session": {
+    "action_error": null,
+    "audio": "ok",
+    "cold_start": true,
+    "command_ms": 44,
+    "config_sha256": "31211fa3a7f7842335594a97597342c8228170f6d5baf5afd4cc35fb52199725",
+    "confirmed_minutes": 2,
+    "disconnect": false,
+    "ended_at": "2026-10-30T04:27:18.633546+00:00",
+    "exit_method": "normal_shutdown",
+    "game_after_ms": 43313,
+    "game_seen_at": "2026-10-30T04:21:49.979864+00:00",
+    "id": "b606ddcc525d49b096d82e2ca5327c04",
+    "input": "ok",
+    "matches": 1,
+    "profile": "sikarugir10-dxmt",
+    "requested_at": "2026-10-30T04:21:06.666854+00:00",
+    "startup_problem": false,
+    "steam_after_ms": 8055,
+    "steam_seen_at": "2026-10-30T04:21:14.721902+00:00",
+    "unmeasured_matches": 0,
+    "user_hall": true,
+    "user_steam": false
+  },
+  "user_feedback": {
+    "completed_match": true,
+    "duration_minutes_approximate": 2,
+    "audio_ok": true,
+    "chinese_input_ok": true,
+    "fluency_and_connection_ok": true,
+    "in_match_during_entire_capture": true,
+    "returned_to_hall": true,
+    "confirmation_source": "User replied: about two minutes; all normal; yes in match; now returned."
+  },
+  "native_ui": {
+    "launch_clicked": true,
+    "hall_confirmation_saved": true,
+    "match_form_saved": true,
+    "exit_confirmed": true,
+    "exit_method_displayed": "normal_shutdown"
+  },
+  "after_exit": {
+    "both_profiles_idle": true,
+    "full_integrity_checks_passed": true
+  },
+  "gates_cumulative": {
+    "recorded_cold_starts": 3,
+    "user_confirmed_hall_after_cold_start": 3,
+    "distinct_start_periods": 3,
+    "start_periods_local": [
+      "2026-10-29 evening",
+      "2026-10-30 morning",
+      "2026-10-30 midday"
+    ],
+    "confirmed_matches": 2,
+    "confirmed_minutes_approximate": 32,
+    "P3_complete": false
+  },
+  "network_sample": "p3-network-in-match-2026-10-30.json",
+  "network_summary": {
+    "game_connections": 8,
+    "game_connections_with_byte_growth": 5,
+    "game_outbounds": {
+      "direct": 7,
+      "configured_policy": 1
+    },
+    "game_failed": 0,
+    "received_bytes_delta": 1639,
+    "sent_bytes_delta": 528,
+    "read_errors": 0,
+    "phase_confirmed_after_sampling": true
+  },
+  "preservation": {
+    "metadata_entries": 12873,
+    "metadata_matches_baseline": true,
+    "selected_content_matches": {
+      "system.reg": true,
+      "drive_c/Program Files (x86)/Steam/steam.exe": true,
+      "drive_c/Program Files (x86)/Steam/steamapps/appmanifest_1180320.acf": true,
+      "drive_c/Program Files (x86)/Steam/steamapps/common/Sgsc10th/Sgsc10th.exe": true
+    },
+    "surge_read_only_mode_check": {
+      "system_proxy": "On",
+      "enhanced_mode": "On",
+      "mode": "rule",
+      "mitm": "On"
+    },
+    "surge_modified": false,
+    "system_gstreamer_installed": false
+  },
+  "validation": {
+    "python_tests_passed": 42,
+    "network_tests_passed": 9,
+    "bundled_app_sources_unchanged": true,
+    "existing_app_signature_verified": true,
+    "app_source_commit": "58ea5a55f4400629c31886b597b42a249970110c",
+    "network_probe_sha256": "8d616633279a520539f65123d1594cc0ef6d99fe505d16296ec7a3046ee80790",
+    "swift_tests_rerun_this_round": false
+  },
+  "limits": [
+    "Three cold starts are not the ten-start threshold.",
+    "Play time is user estimated; the startup-to-reply interval is not added.",
+    "Network evidence covers this short match and sampled connections; it is not login authentication proof or whole-session coverage.",
+    "No fresh login or network-failure injection was performed."
+  ]
+}

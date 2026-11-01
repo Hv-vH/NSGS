@@ -47,7 +47,7 @@ struct PlayView: View {
             if let notice = store.notice {
                 Label(notice, systemImage: "info.circle").font(.callout).foregroundStyle(.secondary)
             }
-            if store.snapshot == nil {
+            if store.snapshot == nil || store.current?.checks["ownership"] != true {
                 SettingsLink { Label("选择运行目录", systemImage: "folder") }
             }
             VStack(alignment: .leading, spacing: 8) {

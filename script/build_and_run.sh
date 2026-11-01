@@ -4,16 +4,23 @@ NSGS_MODE="${1:-run}"
 NSGS_ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$NSGS_ROOT_DIR"
 case "$NSGS_MODE" in
-  run|--build-only|--verify|--debug|--logs|--telemetry) ;;
-  *) echo "Usage: $0 [--build-only|--verify|--debug|--logs|--telemetry]" >&2; exit 2 ;;
+  run|--build-only|--release-build-only|--verify|--debug|--logs|--telemetry) ;;
+  *) echo "Usage: $0 [--build-only|--release-build-only|--verify|--debug|--logs|--telemetry]" >&2; exit 2 ;;
 esac
 # Only this generated launcher is stopped. Wine/game sessions are independent.
 /usr/bin/python3 scripts/build_bundle.py stop-launcher
-/usr/bin/swift build --jobs 2
-/usr/bin/python3 scripts/build_bundle.py bundle
+if [[ "$NSGS_MODE" == "--release-build-only" ]]; then
+  /usr/bin/swift build -c release --jobs 2 -Xswiftc -gnone \
+    -Xswiftc -file-prefix-map -Xswiftc "$NSGS_ROOT_DIR=." \
+    -Xswiftc -debug-prefix-map -Xswiftc "$NSGS_ROOT_DIR=."
+  /usr/bin/python3 scripts/build_bundle.py bundle --configuration release --portable
+else
+  /usr/bin/swift build --jobs 2
+  /usr/bin/python3 scripts/build_bundle.py bundle
+fi
 NSGS_APP="$NSGS_ROOT_DIR/dist/NSGS.app"
 case "$NSGS_MODE" in
-  --build-only) ;;
+  --build-only|--release-build-only) ;;
   --debug) /usr/bin/lldb -- "$NSGS_APP/Contents/MacOS/NSGS" ;;
   *)
     /usr/bin/open -n "$NSGS_APP"

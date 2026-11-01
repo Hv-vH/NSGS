@@ -180,10 +180,15 @@ def snapshot(root, full=False):
         profiles.append(item)
     result = {"schema": 1, "ok": True, "checked_at": datetime.datetime.now().astimezone().isoformat(),
               "profiles": profiles}
-    try:
-        result["sessions"] = Journal(root).observe(profiles)
-    except (OSError, ValueError, TypeError, KeyError):
-        result["tracking_error"] = True
+    # A portable first launch has no selected runtime yet. Do not create tracking
+    # files in the home folder or any unrelated directory chosen by mistake.
+    if any(item["checks"].get("ownership") is True for item in profiles):
+        try:
+            result["sessions"] = Journal(root).observe(profiles)
+        except (OSError, ValueError, TypeError, KeyError):
+            result["tracking_error"] = True
+    else:
+        result["sessions"] = []
     return result
 
 

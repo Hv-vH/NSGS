@@ -1,0 +1,39 @@
+{
+  "checked_at": "2026-11-01T10:06:08.550071+08:00",
+  "source_baseline": "eb7a2a526c4fcfcccf256b85f07954480602646a",
+  "profile": "sikarugir10-dxmt",
+  "recorded_cold_starts": 12,
+  "in_app_hall_or_steam_confirmations": 3,
+  "recorded_matches": 10,
+  "user_estimated_total_minutes": 181,
+  "matches_without_duration": 0,
+  "observed_exit_methods": {
+    "forced_prefix_stop": 1,
+    "normal_shutdown": 11
+  },
+  "reported_startup_problems": 0,
+  "reported_disconnects": 0,
+  "same_config_fingerprint": true,
+  "distinct_six_hour_periods": 9,
+  "source_journal_sha256": "01fd9798afed7be4f128cfbed760455222ca80ca3081501134e5f90c7356de29",
+  "source_journal_modified": false,
+  "user_retrospective_confirmation": {
+    "all_12_starts_succeeded": true,
+    "matches_and_minutes_are_actual_cumulative_without_duplicates": true,
+    "backfilled_entries_allowed": true,
+    "audio_and_input_normal": true,
+    "source": "User explicitly confirmed the cumulative records and successful gameplay, with normal sound and input."
+  },
+  "interpretation": {
+    "A01": "passed using local launch history plus explicit retrospective user confirmation",
+    "A03": "passed using 10 user-recorded matches and approximately 181 user-confirmed minutes",
+    "A02_A04_login_A05": "not specifically revalidated",
+    "P3_all_gates_complete": false,
+    "P4_scope": "prepare and validate a local personal release candidate; no runtime migration or network changes"
+  },
+  "limits": [
+    "User estimates and backfilled entries are cumulative; individual session wall-clock durations cannot be used as exact match durations.",
+    "Existing local confirmation flags were preserved; the additional confirmation is recorded here rather than silently rewriting history.",
+    "No claim is made about fresh-login regression, network fault recovery or other Macs."
+  ]
+}

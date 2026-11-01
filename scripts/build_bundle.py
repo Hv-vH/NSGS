@@ -6,6 +6,7 @@ import json
 import os
 from pathlib import Path
 import plistlib
+import re
 import shutil
 import signal
 import subprocess
@@ -14,6 +15,29 @@ import time
 BASE = Path(__file__).resolve().parent.parent
 APP = BASE / "dist/NSGS.app"
 IDENTIFIER = "io.github.Hv-vH.NSGS"
+BUNDLED_SOURCES = ["scripts/p1.py", "scripts/launcher_service.py", "scripts/session_journal.py",
+                   "config/p1-engine.json", "config/p1-engine-sikarugir10.json",
+                   "config/p1-engine-sikarugir10-dxmt.json", "config/p2-runtime-integrity.json"]
+
+
+def release_configuration():
+    value = json.loads((BASE / "packaging/release.json").read_text())
+    if set(value) != {"version", "build", "release_id", "channel_title"}:
+        raise ValueError("Invalid release configuration")
+    if not re.fullmatch(r"\d+\.\d+\.\d+", value["version"]) or not re.fullmatch(r"[1-9]\d*", value["build"]):
+        raise ValueError("Invalid bundle version")
+    if not re.fullmatch(re.escape(value["version"]) + r"(?:-rc\.[1-9]\d*)?", value["release_id"]):
+        raise ValueError("Invalid release identifier")
+    if value["channel_title"] not in ("个人候选版", "个人版"):
+        raise ValueError("Invalid release channel")
+    return value
+
+
+def source_inputs():
+    files = [*BASE.glob("Sources/**/*.swift"), *(BASE / name for name in BUNDLED_SOURCES)]
+    files += [BASE / name for name in ("Package.swift", "packaging/release.json", "packaging/MakeIcon.swift",
+                                      "scripts/build_bundle.py", "scripts/package_release.py", "script/build_and_run.sh")]
+    return sorted(files)
 
 
 def launcher_pids():
@@ -37,8 +61,9 @@ def stop_launcher():
     raise RuntimeError("The project launcher has not stopped; not replacing it")
 
 
-def bundle():
-    bindir = subprocess.run(["/usr/bin/swift", "build", "--show-bin-path"], cwd=BASE,
+def bundle(configuration="debug", portable=False):
+    release = release_configuration()
+    bindir = subprocess.run(["/usr/bin/swift", "build", "-c", configuration, "--show-bin-path"], cwd=BASE,
                             capture_output=True, text=True, check=True).stdout.strip()
     binary = Path(bindir) / "NSGS"
     if not binary.is_file():
@@ -56,28 +81,34 @@ def bundle():
     (resources / "scripts").mkdir(parents=True)
     (resources / "config").mkdir()
     shutil.copy2(binary, contents / "MacOS/NSGS")
-    sources = ["scripts/p1.py", "scripts/launcher_service.py", "scripts/session_journal.py", "config/p1-engine.json",
-               "config/p1-engine-sikarugir10.json", "config/p1-engine-sikarugir10-dxmt.json",
-               "config/p2-runtime-integrity.json"]
-    for name in sources:
+    for name in BUNDLED_SOURCES:
         shutil.copy2(BASE / name, resources / name)
-    (resources / "installation.json").write_text(json.dumps({"root": str(BASE)}, indent=2) + "\n")
-    source_files = sorted([*BASE.glob("Sources/**/*.swift"), *(BASE / name for name in sources)])
+    (resources / "installation.json").write_text(json.dumps({} if portable else {"root": str(BASE)}, indent=2) + "\n")
+    source_files = source_inputs()
     manifest = {str(p.relative_to(BASE)): hashlib.sha256(p.read_bytes()).hexdigest() for p in source_files}
     (resources / "source-fingerprints.json").write_text(json.dumps(manifest, indent=2) + "\n")
     iconset = BASE / ".build/NSGS.iconset"
     subprocess.run(["/usr/bin/swift", str(BASE / "packaging/MakeIcon.swift"), str(iconset)], check=True)
     subprocess.run(["/usr/bin/iconutil", "-c", "icns", str(iconset), "-o", str(resources / "NSGS.icns")], check=True)
+    commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=BASE, text=True).strip()
+    dirty = bool(subprocess.check_output(["git", "status", "--porcelain"], cwd=BASE, text=True).strip())
+    build_info = {"source_commit": commit, "source_dirty": dirty, "configuration": configuration,
+                  "portable": portable, "release_id": release["release_id"]}
+    (resources / "build-info.json").write_text(json.dumps(build_info, indent=2) + "\n")
+    if configuration == "release":
+        subprocess.run(["/usr/bin/strip", "-S", str(contents / "MacOS/NSGS")], check=True)
     info = {"CFBundleExecutable": "NSGS", "CFBundleIdentifier": IDENTIFIER, "CFBundleName": "NSGS",
-            "CFBundleDisplayName": "NSGS", "CFBundlePackageType": "APPL", "CFBundleVersion": "1",
-            "CFBundleShortVersionString": "0.3.0", "LSMinimumSystemVersion": "15.0",
+            "CFBundleDisplayName": "NSGS", "CFBundlePackageType": "APPL", "CFBundleVersion": release["build"],
+            "CFBundleShortVersionString": release["version"], "NSGSReleaseIdentifier": release["release_id"],
+            "NSGSChannelTitle": release["channel_title"], "LSMinimumSystemVersion": "15.0",
             "NSPrincipalClass": "NSApplication", "NSHighResolutionCapable": True,
             "CFBundleIconFile": "NSGS", "CFBundleDevelopmentRegion": "zh_CN",
             "CFBundleLocalizations": ["zh_CN"], "NSHumanReadableCopyright": "NSGS · Personal preview"}
     (contents / "Info.plist").write_bytes(plistlib.dumps(info))
     subprocess.run(["/usr/bin/codesign", "--force", "--sign", "-", "--timestamp=none", str(APP)], check=True)
     subprocess.run(["/usr/bin/codesign", "--verify", "--deep", "--strict", str(APP)], check=True)
-    print(json.dumps({"app": str(APP), "version": "0.3.0", "signature": "ad-hoc", "embedded_runtime": False}))
+    print(json.dumps({"app": str(APP), "release": release["release_id"], "signature": "ad-hoc",
+                      "embedded_runtime": False, "portable": portable, "configuration": configuration}))
 
 
 def verify_launcher():
@@ -93,5 +124,10 @@ def verify_launcher():
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("action", choices=("stop-launcher", "bundle", "verify-launcher"))
+    parser.add_argument("--configuration", choices=("debug", "release"), default="debug")
+    parser.add_argument("--portable", action="store_true")
     options = parser.parse_args()
-    {"stop-launcher": stop_launcher, "bundle": bundle, "verify-launcher": verify_launcher}[options.action]()
+    if options.action == "bundle":
+        bundle(options.configuration, options.portable)
+    else:
+        {"stop-launcher": stop_launcher, "verify-launcher": verify_launcher}[options.action]()
