@@ -103,7 +103,7 @@ def bundle(configuration="debug", portable=False):
             "NSGSChannelTitle": release["channel_title"], "LSMinimumSystemVersion": "15.0",
             "NSPrincipalClass": "NSApplication", "NSHighResolutionCapable": True,
             "CFBundleIconFile": "NSGS", "CFBundleDevelopmentRegion": "zh_CN",
-            "CFBundleLocalizations": ["zh_CN"], "NSHumanReadableCopyright": "NSGS · Personal preview"}
+            "CFBundleLocalizations": ["zh_CN"], "NSHumanReadableCopyright": "NSGS · Personal use"}
     (contents / "Info.plist").write_bytes(plistlib.dumps(info))
     subprocess.run(["/usr/bin/codesign", "--force", "--sign", "-", "--timestamp=none", str(APP)], check=True)
     subprocess.run(["/usr/bin/codesign", "--verify", "--deep", "--strict", str(APP)], check=True)

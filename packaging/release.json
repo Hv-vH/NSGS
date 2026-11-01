@@ -1,6 +1,6 @@
 {
   "version": "0.4.0",
-  "build": "2",
-  "release_id": "0.4.0-rc.2",
-  "channel_title": "个人候选版"
+  "build": "3",
+  "release_id": "0.4.0",
+  "channel_title": "个人版"
 }

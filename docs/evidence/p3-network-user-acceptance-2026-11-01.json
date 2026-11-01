@@ -1,0 +1,29 @@
+{
+  "reported_date_local": "2026-11-01",
+  "timezone": "Asia/Shanghai",
+  "source": "User report in this chat; not an automated network capture",
+  "user_statement": "继续，同时我在等待时间中完成多次账号其他账号登录和账之间切换、surge网络节点切换和中断等操作，因此网络方面通过检查验收。",
+  "accepted_functional_checks": {
+    "other_account_login": true,
+    "switch_between_accounts": true,
+    "surge_node_switching": true,
+    "network_interruption": true,
+    "user_accepts_network_behavior": true
+  },
+  "unknown": [
+    "Exact number and timestamps of account/network operations",
+    "Automatic versus manual recovery steps",
+    "Recovery durations",
+    "Complete Steam authentication connection correlation"
+  ],
+  "credentials_or_node_details_recorded": false,
+  "agent_changed_surge_configuration": false,
+  "acceptance_decision": {
+    "A02": "accepted from user functional testing plus earlier login-state recovery",
+    "A05": "accepted from user functional testing; no automatic-recovery claim",
+    "A04": "existing process-correlated startup and match samples retained; detailed authentication trace deferred from this personal release gate",
+    "P3_personal_functional_acceptance": true,
+    "original_A04_complete_authentication_trace_obtained": false,
+    "rationale": "The user explicitly accepted current network behavior after real account and network changes. No unresolved functional failure justifies further configuration changes or repeated tests before this personal release."
+  }
+}
