@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "date": "2026-11-02",
+  "source": "user_report",
+  "user_statement": "已经在本机和其他Mac上通过验证了",
+  "current_mac_validation_passed": true,
+  "other_mac_validation_passed": true,
+  "other_mac_count": null,
+  "other_mac_models": null,
+  "other_mac_macos_versions": null,
+  "per_device_test_steps": null,
+  "additional_match_count_or_duration": null,
+  "scope_note": "Accept the reported validation result for the tested machines; do not generalize to all Apple Silicon Macs or invent per-device results."
+}

@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "date": "2026-11-02",
+  "authorization": "User requested cleanup of development-generated data after reporting success on this Mac and other Macs",
+  "entries": [
+    {
+      "path": "local-private",
+      "allocated_bytes_before": 13220741120,
+      "deleted": true
+    },
+    {
+      "path": "artifacts",
+      "allocated_bytes_before": 1032192,
+      "deleted": true
+    },
+    {
+      "path": "dist",
+      "allocated_bytes_before": 600621056,
+      "deleted": true
+    },
+    {
+      "path": "evidence/raw",
+      "allocated_bytes_before": 52703232,
+      "deleted": true
+    },
+    {
+      "path": ".DS_Store",
+      "allocated_bytes_before": 16384,
+      "deleted": true
+    },
+    {
+      "path": "evidence/.DS_Store",
+      "allocated_bytes_before": 8192,
+      "deleted": true
+    }
+  ],
+  "total_deleted_allocated_bytes": 13875122176,
+  "project_allocated_bytes_before": 13877702656,
+  "project_allocated_bytes_after": 2580480,
+  "disk_available_bytes_before": 42727866368,
+  "disk_available_bytes_after": 56619880448,
+  "retained_releases": [
+    {
+      "tag": "v0.6.0-rc.1",
+      "url": "https://github.com/Hv-vH/NSGS/releases/tag/v0.6.0-rc.1",
+      "assets_verified": 6
+    },
+    {
+      "tag": "v0.5.0",
+      "url": "https://github.com/Hv-vH/NSGS/releases/tag/v0.5.0",
+      "assets_verified": 6
+    },
+    {
+      "tag": "v0.4.0",
+      "url": "https://github.com/Hv-vH/NSGS/releases/tag/v0.4.0",
+      "assets_verified": 6
+    }
+  ],
+  "private_backups_and_raw_logs_deleted": true,
+  "private_data_uploaded": false,
+  "installed_app_preserved": "/Applications/NSGS.app",
+  "installed_app_files_match_release_before_and_after": true,
+  "daily_runtime_preserved": "~/Library/Application Support/NSGS",
+  "daily_runtime_immutable_markers_unchanged": true,
+  "daily_runtime_integrity_passed_after": true,
+  "daily_sessions_terminated": false,
+  "surge_and_tencent_environment_modified": false,
+  "temporary_task_files": [
+    {
+      "path": "/private/tmp/nsgs-execute-clean-install-reset.py",
+      "allocated_bytes_before": 8192,
+      "deleted": true
+    },
+    {
+      "path": "/private/tmp/nsgs-final-cleanup-plan.json",
+      "allocated_bytes_before": 4096,
+      "deleted": true
+    },
+    {
+      "path": "/private/tmp/nsgs-final-development-cleanup.py",
+      "allocated_bytes_before": 8192,
+      "deleted": true
+    },
+    {
+      "path": "/private/tmp/nsgs-prepare-clean-install-reset.py",
+      "allocated_bytes_before": 8192,
+      "deleted": true
+    },
+    {
+      "path": "/private/tmp/nsgs-retained-releases.json",
+      "allocated_bytes_before": 4096,
+      "deleted": true
+    }
+  ],
+  "temporary_task_deleted_allocated_bytes": 32768,
+  "owned_preview_servers_remaining": 0
+}

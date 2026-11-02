@@ -1,5 +1,7 @@
 # P6：本机清空后测试个人 DMG
 
+**后续验收与清理：** 用户现已报告本机及其他 Mac 验证通过。下文记录当时的重置和准备流程；其中私有备份与本地 DMG 已在验收后的开发数据清理中删除，不能再按这些本地路径恢复。当前日常应用/游戏保留，后续使用 GitHub Release。见 [最终清理记录](P6_FINAL_CLEANUP.md) 和 [用户验收](evidence/p6-cross-mac-user-acceptance-2026-11-02.json)。
+
 日期：2026-11-02。用户要求将新旧 NSGS 应用及游戏数据全部清理，然后亲自验证刚发布的 DMG。此次授权覆盖原本保留的日常应用和 Application Support 运行目录；Surge、应用宝、系统 Rosetta、Xcode 和源码不在删除范围。
 
 ## 重置范围

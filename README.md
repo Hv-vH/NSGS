@@ -10,7 +10,7 @@ NSGS 是 Apple Silicon Mac 上的个人三国杀启动器，采用独立 Wine10 
 
 从[私有 Release](https://github.com/Hv-vH/NSGS/releases/tag/v0.6.0-rc.1) 下载 `NSGS-0.6.0-rc.1-AppleSilicon.dmg`，拖动 NSGS.app 到 Applications，弹出 DMG 后打开应用。
 
-- 面向 Apple Silicon，应用最低 macOS 15。目前实际游戏验证限于本机 M2 / macOS 27，其他实体 Mac 仍待测试。
+- 面向 Apple Silicon，应用最低 macOS 15。用户已报告本机重装及其他 Mac 验证通过；其他机器型号和系统版本尚未提供，不能扩大为全部机型保证。
 - DMG 自带 Python、Wine10、GStreamer 和 DXMT；运行不需要 Xcode、Homebrew 或 CrossOver。
 - 首次点击开始会创建独立环境并从官方获取 Steam；仍需联网更新 Steam、由用户登录并安装《三国杀》（AppID 1180320）。Rosetta 缺失时按 Apple 的流程安装。
 - 包中没有账号、Steam 登录态、游戏资源、Surge 配置或节点。既有运行目录继续沿用，新目录安装拒绝覆盖其他环境。
@@ -24,9 +24,9 @@ b72f944870d4194046283860cffd8b8e8a7df5596195787613fa1ece6688c143
 
 附件的 `SHA256SUMS` 可校验所有交付文件。本包仅用于所有者自己的 Mac 测试；第三方组件和公开再分发的剩余材料见[组件说明](packaging/COMPONENTS.md)。
 
-## 本机重装测试与日常使用
+## 日常使用
 
-**2026-11-02 最新状态：** 按用户要求，已清空三个新旧 NSGS 应用副本、标准运行目录中的全部游戏数据及偏好，尚未重新安装。请从上方 DMG 亲自安装并测试，步骤见 [本机清空后重装](docs/P6_CLEAN_REINSTALL_TEST.md)。私有恢复归档只留本地，不参与新安装。
+**2026-11-02 最新状态：** 用户确认 DMG 已在本机及其他 Mac 验证通过。开发生成的历史备份、原始日志、临时副本和本地安装包已清理；现用 `/Applications/NSGS.app` 与 Application Support 游戏环境保留，清理后完整性检查通过。详见 [验收后的清理记录](docs/P6_FINAL_CLEANUP.md)。
 
 安装到 Applications 后，日常入口为 `/Applications/NSGS.app`；若选择自己的 `~/Applications`，以实际安装位置为准。
 
@@ -65,9 +65,11 @@ python3 -B scripts/package_dmg.py
 
 ## 清理与恢复
 
-本轮先清理旧项目环境与独立测试目录；随后用户要求本机从 DMG 重装验证，进一步清空现用应用和 Application Support 日常环境。两轮均有本地核验备份，当前没有已安装 NSGS 或标准游戏数据。旧项目 `.command` 入口不再作为日常入口；需要旧实验时，先按[清理与恢复说明](docs/P6_CLEANUP_RECOVERY.md)恢复原路径。
+开发产物已清理约 12.92 GiB，源码工作区保留约 2.5 MiB。必要资料已保存在私有 GitHub：源码、设计稿、配置、脱敏证据以及 0.6.0-rc.1 / 0.5.0 / 0.4.0 的发行附件；删除本地安装包前，18 个远端附件均已核对大小和 SHA-256。
 
-源码、设计稿、脱敏记录及个人 DMG 均在私有 GitHub；含账号的归档只保存在本地 `local-private/p6-recovery`，不能上传。最新日常环境、两份旧应用及偏好另归档到 `local-private/p6-recovery/pre-dmg-reset-2026-11-02`。0.5.0 旧发行包也保留在 [v0.5.0](https://github.com/Hv-vH/NSGS/releases/tag/v0.5.0)。Git 标签不能替代账号数据备份，也不能阻止 Steam、游戏服务或 macOS 的外部变化。
+历史实验、迁移和重装前的私有备份已按用户要求删除，不再保留旧实验登录态回滚；这些数据没有上传。当前日常游戏与登录数据留在 `~/Library/Application Support/NSGS`，不在本轮删除范围。需要重装时从 Release 下载 DMG，自行登录及安装游戏；重新开发时按上方命令从同依赖版应用恢复公共构建输入。
+
+旧项目 `.command` 仅作为历史实验脚本保留，日常使用已安装的 NSGS.app。早期文档中的私有归档恢复路径已经失效，当前恢复方式见 [最终清理与维护](docs/P6_FINAL_CLEANUP.md)。Git 标签不能保存账号数据或阻止 Steam、游戏服务及 macOS 的外部变化。
 
 ## 项目记录
 
