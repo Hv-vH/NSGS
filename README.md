@@ -24,12 +24,14 @@ b72f944870d4194046283860cffd8b8e8a7df5596195787613fa1ece6688c143
 
 附件的 `SHA256SUMS` 可校验所有交付文件。本包仅用于所有者自己的 Mac 测试；第三方组件和公开再分发的剩余材料见[组件说明](packaging/COMPONENTS.md)。
 
-## 本机日常使用
+## 本机重装测试与日常使用
 
-当前入口：`/Users/pengqiangxu/Applications/NSGS.app`。
+**2026-11-02 最新状态：** 按用户要求，已清空三个新旧 NSGS 应用副本、标准运行目录中的全部游戏数据及偏好，尚未重新安装。请从上方 DMG 亲自安装并测试，步骤见 [本机清空后重装](docs/P6_CLEAN_REINSTALL_TEST.md)。私有恢复归档只留本地，不参与新安装。
+
+安装到 Applications 后，日常入口为 `/Applications/NSGS.app`；若选择自己的 `~/Applications`，以实际安装位置为准。
 
 ```sh
-open "$HOME/Applications/NSGS.app"
+open /Applications/NSGS.app
 ```
 
 点击「开始三国杀」，完成对局后点击「结束三国杀」并确认。只关闭启动器窗口会保留游戏；重新点击程序坞图标可以打开主窗口。账号验证始终在 Steam 窗口内自行完成。
@@ -51,7 +53,7 @@ python3 -B -m unittest discover -s tests -p 'test_*.py'
 完整 DMG 使用固定清单中的公共依赖。清理构建缓存后，可从相同依赖版本的已安装应用或 DMG 恢复输入，不需要复制已登录的瓶子：
 
 ```sh
-python3 -B scripts/restore_distribution_inputs.py --app "$HOME/Applications/NSGS.app"
+python3 -B scripts/restore_distribution_inputs.py --app /Applications/NSGS.app
 ./script/build_and_run.sh --dmg-build-only
 # 在提交源码且工作区干净后：
 python3 -B scripts/package_dmg.py
@@ -63,9 +65,9 @@ python3 -B scripts/package_dmg.py
 
 ## 清理与恢复
 
-本轮按用户确认清理旧项目环境和独立测试目录，保留现用应用、Application Support 日常环境及本地恢复备份。旧项目 `.command` 入口不再作为日常入口；需要旧实验时，先按[清理与恢复说明](docs/P6_CLEANUP_RECOVERY.md)恢复原路径。
+本轮先清理旧项目环境与独立测试目录；随后用户要求本机从 DMG 重装验证，进一步清空现用应用和 Application Support 日常环境。两轮均有本地核验备份，当前没有已安装 NSGS 或标准游戏数据。旧项目 `.command` 入口不再作为日常入口；需要旧实验时，先按[清理与恢复说明](docs/P6_CLEANUP_RECOVERY.md)恢复原路径。
 
-源码、设计稿、脱敏记录及个人 DMG 均在私有 GitHub；含账号的归档只保存在本地 `local-private/p6-recovery`，不能上传。0.5.0 应用恢复副本在 `artifacts/p6-recovery/NSGS-0.5.0.app`，其旧发行包也保留在 [v0.5.0](https://github.com/Hv-vH/NSGS/releases/tag/v0.5.0)。Git 标签不能替代账号数据备份，也不能阻止 Steam、游戏服务或 macOS 的外部变化。
+源码、设计稿、脱敏记录及个人 DMG 均在私有 GitHub；含账号的归档只保存在本地 `local-private/p6-recovery`，不能上传。最新日常环境、两份旧应用及偏好另归档到 `local-private/p6-recovery/pre-dmg-reset-2026-11-02`。0.5.0 旧发行包也保留在 [v0.5.0](https://github.com/Hv-vH/NSGS/releases/tag/v0.5.0)。Git 标签不能替代账号数据备份，也不能阻止 Steam、游戏服务或 macOS 的外部变化。
 
 ## 项目记录
 

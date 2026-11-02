@@ -1,5 +1,7 @@
 # P6 清理与恢复
 
+**后续状态更新：** 本文主体记录第一轮清理。当时保留的日常应用、Application Support 数据及两个旧应用副本，已在用户随后明确要求的本机重装重置中归档并删除；当前未安装。最新备份与操作步骤以 [本机清空后测试](P6_CLEAN_REINSTALL_TEST.md) 为准。
+
 现用应用为 `~/Applications/NSGS.app`，日常运行目录为 `~/Library/Application Support/NSGS`。两者不属于清理对象。源码、阶段记录、设计稿及构建脚本保留在 Git，完整个人测试 DMG 保存在私有 Release；账号数据不上传。
 
 ## 清理对象与条件

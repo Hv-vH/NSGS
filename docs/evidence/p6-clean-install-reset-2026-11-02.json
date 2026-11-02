@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "date": "2026-11-02",
+  "user_request": "Remove old and new NSGS apps and all active game data for fresh DMG testing",
+  "entries": [
+    {
+      "path": "~/Applications/NSGS.app",
+      "allocated_bytes_before": 629223424,
+      "removed": true
+    },
+    {
+      "path": "artifacts/p5-recovery/NSGS.app",
+      "allocated_bytes_before": 1232896,
+      "removed": true
+    },
+    {
+      "path": "artifacts/p6-recovery/NSGS-0.5.0.app",
+      "allocated_bytes_before": 1257472,
+      "removed": true
+    },
+    {
+      "path": "~/Library/Application Support/NSGS",
+      "allocated_bytes_before": 7889776640,
+      "removed": true
+    }
+  ],
+  "total_removed_allocated_bytes": 8521490432,
+  "preferences_cleared": true,
+  "preferences_file_absent": true,
+  "preferences_note": "defaults delete left an empty plist; it was verified empty and removed explicitly. Export has no saved keys.",
+  "remaining_nsgs_game_steam_launcher_processes": 0,
+  "backup_directory": "local-private/p6-recovery/pre-dmg-reset-2026-11-02",
+  "backup_archives": [
+    {
+      "archive": "daily-runtime.tar.gz",
+      "sha256": "5b85874dec5f9089ab5b53337cf86094e83bef61a70bbd422e44aaf0f440c4de",
+      "entries_verified": 35009,
+      "bytes": 4301625790,
+      "archive_matches_source": true,
+      "source_unchanged": true
+    },
+    {
+      "archive": "old-app-0.4.0.tar.gz",
+      "sha256": "41acf51aab6fb1891437c86f701366fccca5b11313a04df94c6dc9de6e3fa3a2",
+      "entries_verified": 20,
+      "bytes": 400175,
+      "archive_matches_source": true,
+      "source_unchanged": true
+    },
+    {
+      "archive": "old-app-0.5.0.tar.gz",
+      "sha256": "a1acccb5c254f38d09d8698cec81626e8bb1645f8514513cf33c676eaae06a1f",
+      "entries_verified": 20,
+      "bytes": 403483,
+      "archive_matches_source": true,
+      "source_unchanged": true
+    }
+  ],
+  "backups_local_only": true,
+  "dmg_sha256": "b72f944870d4194046283860cffd8b8e8a7df5596195787613fa1ece6688c143",
+  "dmg_retained": true,
+  "reinstalled_or_bootstrapped": false,
+  "surge_and_tencent_environment_modified": false,
+  "rosetta_and_xcode_uninstalled": false,
+  "fresh_standard_runtime_absent": true
+}
