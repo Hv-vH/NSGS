@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "release_id": "0.6.0-rc.1",
+  "source_commit": "8170956f55efd0a4fb964505f6e01bdedd3b8514",
+  "installed_from_dmg": true,
+  "installed_files_match_release": true,
+  "previous_app_backup_files_match": true,
+  "daily_runtime_preserved": true,
+  "account_data_copied": false
+}

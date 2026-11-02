@@ -32,8 +32,8 @@
 - 运行载荷 556,536,062 字节，展开 1,585,735,616 字节；6,292 个条目、238 个内部链接，来自固定运行库子树。载荷 SHA-256 `580910036668e1196ac3bac1696caa592f957efa36b226fc8c6ffa0a63c8cda2`。应用文件白名单核验 1,703 项，不包含账号路径。
 - 第一份独立空目录 `artifacts/p6-clean-install` 已完成双架构执行、官方下载并安装 Steam。实测重现 win32 初段更新完成后仍驻留的衔接问题；补入仅识别「Installing update + win32 + 最后 Shutdown」的一次专属 prefix 重启，实际完成 x64 更新。没有把更新阶段称为登录失败，也没有改 Surge。
 - 用户已在这份新环境完成 Steam 登录和游戏下载；从新原生界面启动后，用户确认大厅、切页、声音、中文输入正常。本轮没有增加完整对局数或时长。进程映射显示游戏及 DXMT 全部来自新目录，旧运行目录映射为 0，见 [新安装证据](evidence/p6-fresh-install-2026-11-02.json)。
-- 当前 84 项 Python、13 项 Swift 测试通过。新界面的应用内结束已通过，记录为 `normal_shutdown`，全部测试 prefix 进程归零，界面回到「已就绪」。第二份空目录也已自动完成 x64 更新，仅一次识别到更新完成后的专属重启，无人工重开；180 秒观察结束时仍在更新，随后架构核验通过，见 [第二次准备证据](evidence/p6-bootstrap-repeat-2026-11-02.json)。DMG 发布与清理尚未完成。
-- 已逐文件备份已安装的 0.5.0 到 `artifacts/p6-recovery/NSGS-0.5.0.app`（14 个文件一致）。现用应用与标准运行目录尚未替换。
+- 当前 84 项 Python、13 项 Swift 测试通过。新界面的应用内结束已通过，记录为 `normal_shutdown`，全部测试 prefix 进程归零，界面回到「已就绪」。第二份空目录也已自动完成 x64 更新，仅一次识别到更新完成后的专属重启，无人工重开；180 秒观察结束时仍在更新，随后架构核验通过，见 [第二次准备证据](evidence/p6-bootstrap-repeat-2026-11-02.json)。DMG 发布与授权清理均已完成，具体数据见下方交付记录。
+- 已逐文件备份已安装的 0.5.0 到 `artifacts/p6-recovery/NSGS-0.5.0.app`（14 个文件一致）。正式应用已从完整 DMG 安装到原日常入口；标准运行目录及其保存设置保持原样。
 
 ## 构建输入与再生成
 
@@ -52,6 +52,14 @@
 
 ## 清理准备
 
-四个旧项目 prefix 已在空闲状态归档到本地私有 `local-private/p6-recovery/old-prefixes-2026-11-02.tar.gz`，47,751 个条目逐项核验，源在归档期间未变化。归档 5,787,005,027 字节，SHA-256 `48b2a02d29b3268e7937d8684c5f458a96920d22f8a65cd46d5509a1851f0065`。这份归档含账号数据，不上传 GitHub；删除旧 prefix 尚待针对对象的确认。备份核验为归档逐文件读取比对，没有宣称执行过整套账号恢复。
+四个旧项目 prefix 已在空闲状态归档到本地私有 `local-private/p6-recovery/old-prefixes-2026-11-02.tar.gz`，47,751 个条目逐项核验，源在归档期间未变化。归档 5,787,005,027 字节，SHA-256 `48b2a02d29b3268e7937d8684c5f458a96920d22f8a65cd46d5509a1851f0065`。这份归档含账号数据，不上传 GitHub；用户随后已针对四个旧 prefix、旧 runtime 与两个测试目录明确同意删除；执行前再次核验源清单、备份 SHA 与空闲状态，已完成清理。备份核验为归档逐文件读取比对，没有宣称执行过整套账号恢复。
 
 构建输入恢复脚本已用实际完整应用复制并核验 Python、许可、运行载荷及清单；84 项 Python 测试包含输入被改动、目标链接跳转及已有目录保护。首份实现 commit `7da5b52` 的 [GitHub CI](https://github.com/Hv-vH/NSGS/actions/runs/41377784444) 全部通过。
+
+## 最终交付与清理结果
+
+- 标签 `v0.6.0-rc.1`，构建源码 `8170956f55efd0a4fb964505f6e01bdedd3b8514`，84 项 Python / 13 项 Swift 测试及 [源码 CI](https://github.com/Hv-vH/NSGS/actions/runs/41383854377) 通过。发布后收尾只更新文档、设计截图和证据，没有改变该应用的运行代码。
+- [私有 Release](https://github.com/Hv-vH/NSGS/releases/tag/v0.6.0-rc.1) 六个附件均与本地大小及 SHA 一致。DMG 598,773,733 字节，SHA-256 `b72f944870d4194046283860cffd8b8e8a7df5596195787613fa1ece6688c143`，本地位于 `dist/releases/0.6.0-rc.1-arm64-dmg/`。见 [发布证据](evidence/p6-release-2026-11-02.json)。
+- 应用已从该 DMG 安装到 `~/Applications/NSGS.app`，逐文件、签名和界面检查通过。旧 0.5.0 应用恢复副本保留，日常 Application Support 环境完整性通过。见 [安装](evidence/p6-installed-2026-11-02.json) 与 [清理后检查](evidence/p6-post-cleanup-2026-11-02.json)。
+- 删除前分配量合计约 23.8 GiB：构建缓存与重复应用约 2.9 GiB，明确授权的旧环境/独立测试约 20.9 GiB。日常应用与环境不在删除范围。归档约 8.3 GiB 只留本地，不能把它当作 GitHub 已保存的账号资料。精确字节数、逐项结果和恢复步骤见 [清理与恢复](P6_CLEANUP_RECOVERY.md)。
+- 其他实体 Mac 尚未进行真实对局验收；当前交付为用户选择的无公证个人测试 DMG。后续优先使用该包记录另一台自有 Apple Silicon Mac 的首次准备、对局、音效/输入及退出/重启。

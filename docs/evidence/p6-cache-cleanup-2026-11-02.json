@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "date": "2026-11-02",
+  "category": "regenerable_build_cache",
+  "entries": [
+    {
+      "path": ".build",
+      "allocated_bytes_before": 355020800,
+      "deleted": true
+    },
+    {
+      "path": "downloads",
+      "allocated_bytes_before": 858578944,
+      "deleted": true
+    },
+    {
+      "path": "artifacts/distribution",
+      "allocated_bytes_before": 626892800,
+      "deleted": true
+    },
+    {
+      "path": "artifacts/p6-input-restore-check",
+      "allocated_bytes_before": 626892800,
+      "deleted": true
+    },
+    {
+      "path": "artifacts/p3-p2-recovery-check",
+      "allocated_bytes_before": 1527808,
+      "deleted": true
+    },
+    {
+      "path": "artifacts/p4-final-install-check",
+      "allocated_bytes_before": 1232896,
+      "deleted": true
+    },
+    {
+      "path": "artifacts/p4-install-check",
+      "allocated_bytes_before": 1232896,
+      "deleted": true
+    },
+    {
+      "path": "artifacts/p4-rc1-superseded",
+      "allocated_bytes_before": 1232896,
+      "deleted": true
+    },
+    {
+      "path": "artifacts/p4-rc2-accepted",
+      "allocated_bytes_before": 1232896,
+      "deleted": true
+    },
+    {
+      "path": "artifacts/p4-rc2-install-check",
+      "allocated_bytes_before": 1232896,
+      "deleted": true
+    },
+    {
+      "path": "artifacts/p4-recovery-check",
+      "allocated_bytes_before": 1970176,
+      "deleted": true
+    },
+    {
+      "path": "dist/NSGS.app",
+      "allocated_bytes_before": 629223424,
+      "deleted": true
+    }
+  ],
+  "total_deleted_allocated_bytes": 3106271232,
+  "daily_application_and_runtime_preserved": true
+}

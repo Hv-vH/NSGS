@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "date": "2026-11-02",
+  "local_only": true,
+  "backups": [
+    {
+      "archive": "fresh-test-prefixes-2026-11-02.tar.gz",
+      "sha256": "7b941a258f5c154268fb744b3698218b1c29e013e0237668d19dee9542d48790",
+      "entries_verified": 12638,
+      "bytes": 1541755006,
+      "source_unchanged": true,
+      "archive_matches_source": true
+    },
+    {
+      "archive": "old-prefixes-2026-11-02.tar.gz",
+      "sha256": "48b2a02d29b3268e7937d8684c5f458a96920d22f8a65cd46d5509a1851f0065",
+      "entries_verified": 47751,
+      "bytes": 5787005027,
+      "source_unchanged": true,
+      "archive_matches_source": true
+    },
+    {
+      "archive": "old-runtime-2026-11-02.tar.gz",
+      "sha256": "d731d416c6ee48c4d85c091a7f0a20c985064ded0106537c19a85ab6836b7663",
+      "entries_verified": 18098,
+      "bytes": 1559299438,
+      "source_unchanged": true,
+      "archive_matches_source": true
+    }
+  ],
+  "full_account_restore_executed": false
+}

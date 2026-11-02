@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "date": "2026-11-02",
+  "release": "https://github.com/Hv-vH/NSGS/releases/tag/v0.6.0-rc.1",
+  "tag": "v0.6.0-rc.1",
+  "source_commit": "8170956f55efd0a4fb964505f6e01bdedd3b8514",
+  "repository_private": true,
+  "assets": [
+    {
+      "name": "COMPONENTS.md",
+      "bytes": 3325,
+      "sha256": "e20ee999ade901e729ed9d666119bf7efe17c47a54bad48e92e279eb6a0393af",
+      "matches_local": true
+    },
+    {
+      "name": "INSTALL.md",
+      "bytes": 3609,
+      "sha256": "a1b268d1d793c38c77b42e4f23e75afc4cc7debc55d2e388be975475e7cb22c5",
+      "matches_local": true
+    },
+    {
+      "name": "manifest.json",
+      "bytes": 244927,
+      "sha256": "dd9062130bcb570737fcaa8e7ee090bdcb2968eec80a2f2dac4f351255a0f45c",
+      "matches_local": true
+    },
+    {
+      "name": "NSGS-0.6.0-rc.1-AppleSilicon.dmg",
+      "bytes": 598773733,
+      "sha256": "b72f944870d4194046283860cffd8b8e8a7df5596195787613fa1ece6688c143",
+      "matches_local": true
+    },
+    {
+      "name": "RELEASE_NOTES.md",
+      "bytes": 908,
+      "sha256": "b8d0cbe4a83d161183cc8222ed3da67c91e1e438707fa2b03caec0216aa5ab84",
+      "matches_local": true
+    },
+    {
+      "name": "SHA256SUMS",
+      "bytes": 419,
+      "sha256": "9a236bfb854a82ebc0d7a0e59768d6abb5f864fe8fcb993e28f657972ecd2ffa",
+      "matches_local": true
+    }
+  ],
+  "ci": {
+    "url": "https://github.com/Hv-vH/NSGS/actions/runs/41383854377",
+    "conclusion": "success"
+  },
+  "dmg_mount_and_files_verified": true,
+  "installed_app_matches_release": true,
+  "python_tests_passed": 84,
+  "swift_tests_passed": 13,
+  "cross_mac_game_verified": false
+}

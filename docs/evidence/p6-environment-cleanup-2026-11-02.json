@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "date": "2026-11-02",
+  "explicit_user_approval": "Delete listed old environments and test directories; retain backups",
+  "backup_hashes_and_sources_rechecked": true,
+  "idle_check_passed": true,
+  "entries": [
+    {
+      "path": "prefixes",
+      "allocated_bytes_before": 10388942848,
+      "deleted": true
+    },
+    {
+      "path": "runtime",
+      "allocated_bytes_before": 3893129216,
+      "deleted": true
+    },
+    {
+      "path": "artifacts/p6-clean-install",
+      "allocated_bytes_before": 4365053952,
+      "deleted": true
+    },
+    {
+      "path": "artifacts/p6-bootstrap-repeat",
+      "allocated_bytes_before": 3803897856,
+      "deleted": true
+    }
+  ],
+  "total_deleted_allocated_bytes": 22451023872,
+  "local_private_backups_retained": true,
+  "daily_application_and_runtime_preserved": true
+}
