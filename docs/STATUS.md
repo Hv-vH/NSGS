@@ -4,6 +4,8 @@
 
 ## 当前阶段
 
+**P6 正在进行（2026-11-02）：** 用户长期日常使用后报告暂无错误，要求美化两按钮界面、Apple Silicon 个人测试 DMG 及最后清理。两轮设计确认后，原生书页版式已实现；没有 Developer ID 账号，按个人测试包推进。工作分支 `codex/p6-product-dmg-cleanup`，基线 `839164d`。独立 CPython 和无账号运行库已纳入候选应用；82 项 Python、13 项 Swift 测试通过。第一份空目录已通过双架构、Steam x64 更新，用户完成登录/安装并确认从新界面启动的大厅、切页、声音与中文输入正常。应用内结束、第二份空目录回归、DMG 发布和清理正在收尾。具体证据及恢复见 [P6](P6_PRODUCT_DMG.md)。以下 P5 内容为已交付基线，现用应用和环境仍保留。
+
 **P0/P1/P2 已通过；P3 本机功能验收通过，P4 的 0.4.0 个人版已交付；P5 标准运行目录与 0.5.0 个人版已交付。** 用户确认此前 12 次成功冷启动、10 局累计约 181 分钟，声音与中文输入正常，并接受多账号登录/切换、Surge 节点切换和网络中断的功能测试。A02/A05 按真实用户测试接受；详细认证连接追踪转为诊断待办，没有补造恢复方式或耗时。新目录沿用同一 Wine10 + DXMT，见 [P5 方案及执行](P5_MANAGED_RUNTIME.md)。
 
 **日常入口：** `/Users/pengqiangxu/Applications/NSGS.app`，界面已显示“个人版 · 0.5.0”“已就绪”。运行数据在 `/Users/pengqiangxu/Library/Application Support/NSGS/`，无需从源码项目启动。安装包：`dist/releases/0.5.0-arm64/NSGS-0.5.0-arm64.zip`，SHA-256 为 `0c7166ffec4296a1eed1beb679f453e6cf9f6572b00130da5b02cf246050ed30`。应用源码 commit `7116897200136a89cf9f4754a591e4cf617aad7f`，标签 `v0.5.0`；[私有 Release](https://github.com/Hv-vH/NSGS/releases/tag/v0.5.0) 的六个附件均已核对大小和哈希，[源码 CI](https://github.com/Hv-vH/NSGS/actions/runs/41306712183) 全部通过。见 [P5 交付记录](evidence/p5-release-2026-11-01.json)。

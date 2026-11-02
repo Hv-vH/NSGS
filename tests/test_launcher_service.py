@@ -55,6 +55,17 @@ class LauncherGuards(unittest.TestCase):
         with self.assertRaises(service.ServiceError):
             service.check_launch_allowed(snapshot, service.PROFILES[0], "game")
 
+    def test_x86_updater_resume_requires_a_new_installer_receipt_and_no_other_fault(self):
+        snapshot = state(); selected = snapshot["profiles"][0]
+        selected["issues"] = ["steam_missing_or_architecture", "game_missing_or_architecture"]
+        with self.assertRaises(service.ServiceError): service.check_launch_allowed(snapshot, service.PROFILES[0], "bootstrap-steam")
+        selected["checks"]["bootstrap_steam"] = True
+        self.assertTrue(service.check_launch_allowed(snapshot, service.PROFILES[0], "bootstrap-steam"))
+        with self.assertRaises(service.ServiceError): service.check_launch_allowed(snapshot, service.PROFILES[0], "game")
+        with self.assertRaises(service.ServiceError): service.check_launch_allowed(snapshot, service.PROFILES[0], "steam")
+        selected["issues"].append("integrity_failed")
+        with self.assertRaises(service.ServiceError): service.check_launch_allowed(snapshot, service.PROFILES[0], "bootstrap-steam")
+
     def test_changed_configuration_and_escaping_symlink_are_rejected(self):
         with tempfile.TemporaryDirectory() as directory:
             base = Path(directory).resolve(); root = base / "workspace"; reference = base / "reference"

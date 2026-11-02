@@ -85,6 +85,16 @@ def inspect_profile(root, candidate, full=False):
             checks[name] = False
         if not checks[name]:
             issues.append(name + "_missing_or_architecture")
+    # The official installer initially supplies an x86 updater, which installs
+    # the required x64 client. Only a newly bootstrapped NSGS root may resume it.
+    checks["bootstrap_steam"] = False
+    receipt_path = p1.BASE / ".nsgs-runtime.json"
+    try:
+        receipt = json.loads(receipt_path.read_text()) if receipt_path.is_file() and not receipt_path.is_symlink() and receipt_path.stat().st_size < 16384 else {}
+        checks["bootstrap_steam"] = (receipt.get("created_by") == "nsgs-bootstrap-v1" and receipt.get("status") == "complete"
+                                     and checks["ownership"] and not checks["steam"] and p1.pe_arch(p1.STEAM) == "x86")
+    except (OSError, ValueError, AttributeError, struct.error):
+        pass
     if full:
         try:
             verify_engine()
@@ -213,10 +223,14 @@ def check_launch_allowed(state, candidate, action):
     if any(is_active(item) for item in state["profiles"] if item["id"] != candidate):
         raise ServiceError("other_profile_active")
     blocking = [issue for issue in selected["issues"]
-                if not (action == "steam" and issue == "game_missing_or_architecture")]
+                if not (action in ("steam", "bootstrap-steam") and issue == "game_missing_or_architecture")
+                and not (action == "bootstrap-steam" and selected["checks"].get("bootstrap_steam") is True
+                         and issue == "steam_missing_or_architecture")]
+    if action == "bootstrap-steam" and selected["checks"].get("bootstrap_steam") is not True:
+        raise ServiceError("steam_missing_or_architecture")
     if blocking:
         raise ServiceError(blocking[0])
-    if selected["launch_pending"] or selected["game_pids"] or (action == "steam" and selected["steam_pids"]):
+    if selected["launch_pending"] or selected["game_pids"] or (action in ("steam", "bootstrap-steam") and selected["steam_pids"]):
         return False
     return True
 
@@ -256,7 +270,7 @@ def action(root, candidate, name):
         output = io.StringIO()
         old_argv = sys.argv
         try:
-            sys.argv = ["p1.py", "--candidate", candidate, name]
+            sys.argv = ["p1.py", "--candidate", candidate, "steam" if name == "bootstrap-steam" else name]
             with contextlib.redirect_stdout(output):
                 p1.main()
         except (OSError, ValueError, RuntimeError, subprocess.SubprocessError):
@@ -325,7 +339,7 @@ def main():
     parser.add_argument("--minutes", type=int)
     parser.add_argument("--audio", choices=("unknown", "ok", "problem"))
     parser.add_argument("--input-state", choices=("unknown", "ok", "problem"))
-    parser.add_argument("action", choices=("status", "inspect", "game", "steam", "quit", "report"))
+    parser.add_argument("action", choices=("status", "inspect", "game", "steam", "bootstrap-steam", "quit", "report"))
     args = parser.parse_args()
     if args.action in ("status", "inspect"):
         result = snapshot(args.root, full=args.action == "inspect")

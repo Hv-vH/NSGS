@@ -10,6 +10,10 @@ final class LauncherStore {
     var snapshot: RuntimeSnapshot?
     var inspection: RuntimeSnapshot?
     var isBusy = false
+    var activeAction: RuntimeAction?
+    var isSettingUp = false
+    var setupProgress: String?
+    var setupProblem: String?
     var refreshing = false
     var problem: String?
     var notice: String?
@@ -19,26 +23,58 @@ final class LauncherStore {
     private var started = false
     private var monitor: Task<Void, Never>?
     private let client: RuntimeClient
+    private let setup: SetupClient
+    private let managedRoot: URL
     private let logger = Logger(subsystem: "io.github.Hv-vH.NSGS", category: "Runtime")
 
     init(bundle: Bundle = .main, preferences: UserDefaults = .standard) {
         let resources = bundle.resourceURL ?? bundle.bundleURL
-        client = RuntimeClient(service: resources.appendingPathComponent("scripts/launcher_service.py"))
+        let installer = SetupClient(resources: resources)
+        setup = installer
+        let python = resources.appendingPathComponent("python/bin/python3.13")
+        client = RuntimeClient(service: resources.appendingPathComponent("scripts/launcher_service.py"),
+                               interpreter: FileManager.default.fileExists(atPath: resources.appendingPathComponent("python").path) || installer.isAvailable ? python : URL(fileURLWithPath: "/usr/bin/python3"))
         let installation = resources.appendingPathComponent("installation.json")
         let configuration = (try? Data(contentsOf: installation)).flatMap { try? JSONSerialization.jsonObject(with: $0) as? [String: String] }
         let home = URL(fileURLWithPath: NSHomeDirectory(), isDirectory: true)
         let managed = home.appendingPathComponent("Library/Application Support/NSGS", isDirectory: true)
-        root = RuntimeLocation.resolve(saved: preferences.string(forKey: "runtimeDirectory"),
+        managedRoot = managed
+        let resolved = RuntimeLocation.resolve(saved: preferences.string(forKey: "runtimeDirectory"),
                                        bundled: configuration?["root"], managed: managed, home: home)
+        root = installer.isAvailable && resolved == home ? managed : resolved
         selected = ProfileID(rawValue: preferences.string(forKey: "profile") ?? "") ?? .smooth
     }
 
     var current: ProfileSnapshot? { snapshot?.profile(selected) }
+    var needsSetup: Bool { setup.isAvailable && root.standardizedFileURL == managedRoot.standardizedFileURL && !RuntimeLocation.isPrepared(root) && current?.checks["ownership"] != true }
+    var canContinueSetup: Bool { ActionPolicy.canContinueSetup(snapshot, profile: selected, busy: isBusy) && inspection?.profile(selected)?.checks["integrity"] != false }
+    var canPressStart: Bool { !isBusy && (needsSetup || canStart || canOpenSteam || canContinueSetup) }
     var canStart: Bool { ActionPolicy.canStart(snapshot, profile: selected, busy: isBusy) && inspection?.profile(selected)?.checks["integrity"] != false }
     var canExit: Bool { !isBusy && current?.isActive == true }
     var canOpenSteam: Bool { ActionPolicy.canOpenSteam(snapshot, profile: selected, busy: isBusy) && inspection?.profile(selected)?.checks["integrity"] != false }
     var recentSession: SessionRecord? { snapshot?.sessions?.first { $0.profile == selected } }
     var canChangeDirectory: Bool { !isBusy && snapshot?.anyActive != true }
+    var homeStatus: String {
+        if isSettingUp { return setupProgress ?? "首次准备运行环境，请稍候…" }
+        if needsSetup { return setupProblem ?? "首次使用，点击开始准备运行环境。" }
+        if isBusy { return activeAction == .quit ? "正在结束，请稍候…" : activeAction == .game || activeAction == .steam ? "正在启动，请稍候…" : "正在处理，请稍候…" }
+        if problem != nil { return "操作未完成，请从“工具 → 诊断与使用记录”查看。" }
+        guard let current else { return refreshing ? "正在检查，请稍候…" : "请从 NSGS 设置中选择已准备的运行目录。" }
+        if current.checks["bootstrap_steam"] == true {
+            return current.isActive ? "Steam 正在首次更新，请留意 Steam 窗口。" : "首次更新尚未完成，点击开始继续。"
+        }
+        if current.issues == ["game_missing_or_architecture"] { return "请在 Steam 登录并安装三国杀，完成后即可开始。" }
+        if !current.isActive && (!current.issues.isEmpty || inspection?.profile(selected)?.checks["integrity"] == false) {
+            return "环境需要处理，请从“工具 → 运行环境”查看。"
+        }
+        switch current.phase {
+        case .idle: return "已就绪，随时开局。"
+        case .starting: return "正在启动，请留意 Steam 窗口。"
+        case .game: return "游戏正在运行。"
+        case .steam: return "Steam 已打开，可以开始游戏。"
+        case .background: return "还有后台进程，可结束后重新开始。"
+        }
+    }
     var phaseTitle: String {
         if isBusy { return "正在处理" }
         guard let current else { return refreshing ? "正在检查" : "需要检查环境" }
@@ -99,8 +135,9 @@ final class LauncherStore {
         guard !isBusy else { return }
         if action == .game && !canStart { return }
         if action == .steam && !canOpenSteam { return }
+        if action == .bootstrapSteam && !canContinueSetup { return }
         if action == .quit && !canExit { return }
-        generation += 1; isBusy = true; problem = nil; notice = nil
+        generation += 1; isBusy = true; activeAction = action; problem = nil; notice = nil
         logger.info("action_started action=\(action.rawValue, privacy: .public) profile=\(self.selected.rawValue, privacy: .public)")
         do {
             let result = try await client.perform(action, root: root, profile: selected)
@@ -111,7 +148,35 @@ final class LauncherStore {
             problem = error.localizedDescription
             logger.error("action_failed action=\(action.rawValue, privacy: .public)")
         }
-        isBusy = false
+        isBusy = false; activeAction = nil
+    }
+
+    func startGame() async {
+        guard canPressStart else { return }
+        if needsSetup {
+            generation += 1; isBusy = true; isSettingUp = true; problem = nil; setupProblem = nil
+            let progressTask = Task { [weak self] in
+                while !Task.isCancelled {
+                    guard let self else { return }
+                    self.setupProgress = SetupClient.progress(root: self.root)
+                    try? await Task.sleep(for: .seconds(1))
+                }
+            }
+            do {
+                try await setup.prepare(root: root)
+                UserDefaults.standard.set(root.path, forKey: "runtimeDirectory")
+                setProfile(.smooth)
+            } catch { problem = error.localizedDescription; setupProblem = error.localizedDescription }
+            progressTask.cancel()
+            isBusy = false; isSettingUp = false; setupProgress = nil
+            if problem == nil { await refresh(full: true) }
+        } else if canStart {
+            await perform(.game)
+        } else if canOpenSteam {
+            await perform(.steam)
+        } else if canContinueSetup {
+            await perform(.bootstrapSteam)
+        }
     }
 
     func record(_ observation: UserObservation, session: SessionRecord, eventID: UUID = UUID(),
@@ -135,6 +200,7 @@ final class LauncherStore {
 
     func canSelect(_ id: ProfileID) -> Bool {
         guard !isBusy, let snapshot else { return false }
+        guard id == selected || snapshot.profile(id)?.checks["ownership"] == true else { return false }
         return id == selected || ActionPolicy.canSwitch(snapshot, busy: false) || snapshot.profile(id)?.isActive == true
     }
 
@@ -152,7 +218,7 @@ final class LauncherStore {
     func chooseDirectory(_ url: URL) async {
         guard canChangeDirectory else { return }
         generation += 1; root = url.standardizedFileURL.resolvingSymlinksInPath()
-        snapshot = nil; inspection = nil; problem = nil; notice = nil
+        snapshot = nil; inspection = nil; problem = nil; notice = nil; setupProblem = nil
         UserDefaults.standard.set(root.path, forKey: "runtimeDirectory")
         // An in-flight old-directory read is discarded by its generation check.
         while refreshing { try? await Task.sleep(for: .milliseconds(100)) }

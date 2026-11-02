@@ -36,6 +36,18 @@ final class RuntimeTests: XCTestCase {
         XCTAssertFalse(ActionPolicy.canStart(missing, profile: .smooth, busy: false))
     }
 
+    func testInitialX86UpdaterCannotBypassNormalGameOrIntegrityGuards() throws {
+        let issues = ["steam_missing_or_architecture", "game_missing_or_architecture"]
+        let verified = try fixture(issues: issues, extra: ["checks": ["bootstrap_steam": true, "integrity": true]])
+        XCTAssertTrue(ActionPolicy.canContinueSetup(verified, profile: .smooth, busy: false))
+        XCTAssertFalse(ActionPolicy.canStart(verified, profile: .smooth, busy: false))
+        XCTAssertFalse(ActionPolicy.canOpenSteam(verified, profile: .smooth, busy: false))
+        XCTAssertFalse(ActionPolicy.canContinueSetup(try fixture(issues: issues), profile: .smooth, busy: false))
+        XCTAssertFalse(ActionPolicy.canContinueSetup(try fixture(issues: issues + ["integrity_failed"], extra: ["checks": ["bootstrap_steam": true]]), profile: .smooth, busy: false))
+        XCTAssertFalse(ActionPolicy.canContinueSetup(verified, profile: .smooth, busy: true))
+        XCTAssertFalse(ActionPolicy.canContinueSetup(try fixture(otherGame: [20], issues: issues, extra: ["checks": ["bootstrap_steam": true]]), profile: .smooth, busy: false))
+    }
+
     func testUnknownProtocolOrMissingProfileIsRejected() {
         for text in ["{}", "{\"schema\":2,\"ok\":true}", "{\"schema\":1,\"ok\":true,\"profiles\":[]}"] {
             XCTAssertThrowsError(try RuntimeClient.decode(Data(text.utf8)))

@@ -1,5 +1,9 @@
 # NSGS：在 Mac 上稳定玩 Steam 三国杀
 
+**P6 个人测试版正在交付：** 已将主界面改为暖纸/墨色的「开始三国杀」「结束三国杀」两按钮。Apple Silicon DMG 内置独立 Python 和 Wine10 + DXMT 运行库，新 Mac 首次点击开始会准备自己的运行目录，再由用户在 Steam 完成登录及游戏下载。独立新目录已通过用户确认的大厅、切页、声音和中文输入；其他实体 Mac 尚待测试。安装流程、签名边界与恢复见 [安装说明](packaging/INSTALL.md)，实现及当前验收见 [P6](docs/P6_PRODUCT_DMG.md) 和 [STATUS](docs/STATUS.md)。以下 0.5.0 内容保留为上一版基线。
+
+跨机测试应使用 Release 中的 `AppleSilicon.dmg`。本仓库的精简 ZIP 构建入口保留用于 CI 和旧版恢复，不等同于带运行库的 DMG。完整候选构建入口是 `./script/build_and_run.sh --dmg-build-only`；准备依赖与重建步骤见 P6。
+
 方案日期：2026-10-27；执行进展更新于 2026-11-02。**本机功能验收通过，P5 标准运行目录验证完成，0.5.0 个人版已交付。** 用户确认此前 12 次成功冷启动、10 局累计约 181 分钟，声音和中文输入正常，并完成其他账号登录、账号切换、Surge 节点切换与网络中断的功能验收。此前 P4 安装候选版另通过大厅、正常退出和旧应用恢复；本轮 P5 验证新目录大厅、音效/输入、按 prefix 退出及保留原目录恢复。记录口径见 [P3 台账](docs/P3_STABILITY.md)，原 0.4.0 交付见 [P4 个人版](docs/P4_PERSONAL_RELEASE.md)，新目录与恢复见 [P5](docs/P5_MANAGED_RUNTIME.md)。具体认证连接、恢复耗时和自动/手动恢复方式未采集，其他 Mac 尚未实测。
 
 目标：在用户当前的 Apple Silicon Mac 上，通过 Windows 兼容层运行 Steam 版《三国杀》，解决 Steam 登录不稳定的问题，逐步摆脱对付费 CrossOver 运行环境的依赖。

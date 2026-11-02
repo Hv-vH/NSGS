@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build project-owned app resources; never embed runtime or account files."""
+"""Build the launcher and optional verified account-free distribution payload."""
 import argparse
 import hashlib
 import json
@@ -11,13 +11,18 @@ import shutil
 import signal
 import subprocess
 import time
+import distribution_payload as payload
 
 BASE = Path(__file__).resolve().parent.parent
 APP = BASE / "dist/NSGS.app"
 IDENTIFIER = "io.github.Hv-vH.NSGS"
 BUNDLED_SOURCES = ["scripts/p1.py", "scripts/launcher_service.py", "scripts/session_journal.py",
+                   "scripts/bootstrap_runtime.py", "scripts/distribution_payload.py",
                    "config/p1-engine.json", "config/p1-engine-sikarugir10.json",
-                   "config/p1-engine-sikarugir10-dxmt.json", "config/p2-runtime-integrity.json"]
+                   "config/p1-engine-sikarugir10-dxmt.json", "config/p2-runtime-integrity.json",
+                   "config/distribution-python.json"]
+NOTICES = ["packaging/COMPONENTS.md", "packaging/licenses/DXMT-0.74.txt", "packaging/licenses/GStreamer-1.28.5.txt",
+           "packaging/licenses/Wine-LGPL-2.1.txt", "packaging/licenses/Wine-upstream-NOTICES.md"]
 
 
 def release_configuration():
@@ -37,6 +42,8 @@ def source_inputs():
     files = [*BASE.glob("Sources/**/*.swift"), *(BASE / name for name in BUNDLED_SOURCES)]
     files += [BASE / name for name in ("Package.swift", "packaging/release.json", "packaging/MakeIcon.swift",
                                       "scripts/build_bundle.py", "scripts/package_release.py", "script/build_and_run.sh")]
+    files += [p for p in (BASE / "config/distribution-assets.json", BASE / "scripts/prepare_distribution.py", BASE / "scripts/package_dmg.py") if p.is_file()]
+    files += [BASE / name for name in NOTICES]
     return sorted(files)
 
 
@@ -61,7 +68,7 @@ def stop_launcher():
     raise RuntimeError("The project launcher has not stopped; not replacing it")
 
 
-def bundle(configuration="debug", portable=False):
+def bundle(configuration="debug", portable=False, standalone=False):
     release = release_configuration()
     bindir = subprocess.run(["/usr/bin/swift", "build", "-c", configuration, "--show-bin-path"], cwd=BASE,
                             capture_output=True, text=True, check=True).stdout.strip()
@@ -83,6 +90,23 @@ def bundle(configuration="debug", portable=False):
     shutil.copy2(binary, contents / "MacOS/NSGS")
     for name in BUNDLED_SOURCES:
         shutil.copy2(BASE / name, resources / name)
+    if standalone:
+        stage = BASE / "artifacts/distribution"
+        manifest = json.loads((BASE / "config/distribution-assets.json").read_text())
+        if (payload.tree_manifest(stage / "python-stage", ("python",)) != manifest["python"] or
+                payload.tree_manifest(stage, ("python-licenses",)) != manifest["python_licenses"] or
+                payload.digest(stage / "runtime.tar.gz") != manifest["runtime_sha256"] or
+                payload.digest(stage / "runtime-manifest.json") != manifest["runtime_manifest_sha256"]):
+            raise ValueError("Distribution inputs changed; refusing to bundle")
+        shutil.copytree(stage / "python-stage/python", resources / "python", symlinks=True)
+        shutil.copytree(stage / "python-licenses", resources / "python-licenses")
+        (resources / "payload").mkdir()
+        for name in ("runtime.tar.gz", "runtime-manifest.json"):
+            shutil.copy2(stage / name, resources / "payload" / name)
+        shutil.copy2(BASE / "config/distribution-assets.json", resources / "config/distribution-assets.json")
+        (resources / "third-party").mkdir()
+        for name in NOTICES:
+            shutil.copy2(BASE / name, resources / "third-party" / Path(name).name)
     (resources / "installation.json").write_text(json.dumps({} if portable else {"root": str(BASE)}, indent=2) + "\n")
     source_files = source_inputs()
     manifest = {str(p.relative_to(BASE)): hashlib.sha256(p.read_bytes()).hexdigest() for p in source_files}
@@ -108,7 +132,7 @@ def bundle(configuration="debug", portable=False):
     subprocess.run(["/usr/bin/codesign", "--force", "--sign", "-", "--timestamp=none", str(APP)], check=True)
     subprocess.run(["/usr/bin/codesign", "--verify", "--deep", "--strict", str(APP)], check=True)
     print(json.dumps({"app": str(APP), "release": release["release_id"], "signature": "ad-hoc",
-                      "embedded_runtime": False, "portable": portable, "configuration": configuration}))
+                      "embedded_runtime": standalone, "portable": portable, "configuration": configuration}))
 
 
 def verify_launcher():
@@ -126,8 +150,9 @@ if __name__ == "__main__":
     parser.add_argument("action", choices=("stop-launcher", "bundle", "verify-launcher"))
     parser.add_argument("--configuration", choices=("debug", "release"), default="debug")
     parser.add_argument("--portable", action="store_true")
+    parser.add_argument("--standalone", action="store_true")
     options = parser.parse_args()
     if options.action == "bundle":
-        bundle(options.configuration, options.portable)
+        bundle(options.configuration, options.portable, options.standalone)
     else:
         {"stop-launcher": stop_launcher, "verify-launcher": verify_launcher}[options.action]()

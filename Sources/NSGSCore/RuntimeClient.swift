@@ -51,11 +51,14 @@ public enum ProcessExecutor {
 
 public actor RuntimeClient {
     private let service: URL
-    public init(service: URL) { self.service = service }
+    private let interpreter: URL
+    public init(service: URL, interpreter: URL = URL(fileURLWithPath: "/usr/bin/python3")) {
+        self.service = service; self.interpreter = interpreter
+    }
 
     public func perform(_ action: RuntimeAction, root: URL, profile: ProfileID) async throws -> RuntimeSnapshot {
-        let command = ProcessCommand(executable: URL(fileURLWithPath: "/usr/bin/python3"),
-                                     arguments: ["-B", service.path, "--root", root.path, "--candidate", profile.rawValue, action.rawValue],
+        let command = ProcessCommand(executable: interpreter,
+                                     arguments: ["-E", "-s", "-B", service.path, "--root", root.path, "--candidate", profile.rawValue, action.rawValue],
                                      timeout: action == .quit ? 55 : 30)
         let data = try await Task.detached(priority: .utility) { try ProcessExecutor.run(command) }.value
         return try Self.decode(data)
@@ -63,13 +66,13 @@ public actor RuntimeClient {
 
     public func record(_ observation: UserObservation, sessionID: String, eventID: UUID, root: URL,
                        profile: ProfileID, minutes: Int?, audio: UserCheck, input: UserCheck) async throws -> RuntimeSnapshot {
-        var arguments = ["-B", service.path, "--root", root.path, "--candidate", profile.rawValue,
+        var arguments = ["-E", "-s", "-B", service.path, "--root", root.path, "--candidate", profile.rawValue,
                          "--session-id", sessionID, "--event-id", eventID.uuidString.lowercased().replacingOccurrences(of: "-", with: ""),
                          "--observation", observation.rawValue]
         if let minutes { arguments += ["--minutes", String(minutes)] }
         if observation == .match { arguments += ["--audio", audio.rawValue, "--input-state", input.rawValue] }
         arguments.append("report")
-        let command = ProcessCommand(executable: URL(fileURLWithPath: "/usr/bin/python3"), arguments: arguments, timeout: 30)
+        let command = ProcessCommand(executable: interpreter, arguments: arguments, timeout: 30)
         let data = try await Task.detached(priority: .utility) { try ProcessExecutor.run(command) }.value
         return try Self.decode(data)
     }

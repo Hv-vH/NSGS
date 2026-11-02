@@ -5,6 +5,7 @@ struct DiagnosticsView: View {
     @Bindable var store: LauncherStore
     @State private var exporting = false
     @State private var exported = false
+    @Environment(\.openWindow) private var openWindow
     var body: some View {
         VStack(alignment: .leading, spacing: 22) {
             PageHeading(title: "诊断与恢复", subtitle: "先确认发生在哪一步，再决定如何处理。")
@@ -14,7 +15,7 @@ struct DiagnosticsView: View {
                     Label("没有窗口，或点击没有响应", systemImage: "window.badge.ellipsis").font(.headline)
                     Text("先结束对局，使用“结束运行”退出当前环境，再启动一次。原版回退在“运行环境”中选择。")
                         .font(.callout).foregroundStyle(.secondary)
-                    Button("结束当前运行…") { store.confirmExit = true }.disabled(!store.canExit)
+                    Button("结束三国杀…") { openWindow(id: "main"); store.confirmExit = true }.disabled(!store.canExit)
                 }
             }
             Surface {

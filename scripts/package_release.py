@@ -29,31 +29,42 @@ def digest(path):
     return value.hexdigest()
 
 
-def inventory(app):
+def inventory(app, extras=None):
     app = Path(app)
     if app.is_symlink() or not app.is_dir():
         raise ValueError("App must be a real directory")
     files = {}
-    allowed_directories = {str(parent) for name in APP_FILES for parent in PurePosixPath(name).parents}
+    extras = extras or {}
+    allowed_files = APP_FILES | {name for name, entry in extras.items() if entry["type"] != "directory"}
+    allowed_directories = {str(parent) for name in allowed_files for parent in PurePosixPath(name).parents}
+    allowed_directories |= {name for name, entry in extras.items() if entry["type"] == "directory"}
     for path in app.rglob("*"):
         relative = str(path.relative_to(app))
         if path.is_symlink():
-            raise ValueError("Symlinks are not allowed in this launcher bundle")
+            expected = extras.get(relative)
+            if not expected or expected.get("type") != "link" or str(path.readlink()) != expected["target"]:
+                raise ValueError("Unexpected bundle symlink")
+            if not path.resolve().is_relative_to(app.resolve()):
+                raise ValueError("Bundle link escapes app")
+            files[relative] = "symlink:" + expected["target"]
+            continue
         if path.is_dir():
             if relative not in allowed_directories:
                 raise ValueError("Unexpected app directory")
-        elif path.is_file() and relative in APP_FILES:
+        elif path.is_file() and relative in allowed_files:
+            if relative in extras and (extras[relative].get("type") != "file" or digest(path) != extras[relative]["sha256"]):
+                raise ValueError("Distribution file changed")
             files[relative] = digest(path)
         else:
             raise ValueError("Unexpected app file")
-    if set(files) != APP_FILES:
+    if set(files) != allowed_files:
         raise ValueError("Incomplete app bundle")
     return dict(sorted(files.items()))
 
 
-def validate_bundle(app, source_root, *, check_signature=True):
+def validate_bundle(app, source_root, *, check_signature=True, extras=None):
     app = Path(app); source_root = Path(source_root)
-    files = inventory(app)
+    files = inventory(app, extras)
     resources = app / "Contents/Resources"
     info = plistlib.loads((app / "Contents/Info.plist").read_bytes())
     release = build.release_configuration()
@@ -80,7 +91,7 @@ def validate_bundle(app, source_root, *, check_signature=True):
             raise ValueError("Bundled service or configuration was modified")
     # Release compilation maps source paths and removes debug info; inspect the actual bytes too.
     private_paths = (str(source_root).encode(), str(Path.home()).encode())
-    for name in files:
+    for name in APP_FILES:
         data = (app / name).read_bytes()
         if any(value in data for value in private_paths):
             raise ValueError("Local filesystem path found in release content")
