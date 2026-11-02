@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "date": "2026-11-02",
+  "test_root": "artifacts/p6-bootstrap-repeat",
+  "started_from_empty_directory": true,
+  "bundled_python_used": true,
+  "mixed_architecture_execution_verified": true,
+  "bootstrap_returned_ok": true,
+  "bootstrap_returned_steam_x64": false,
+  "steam_updated_to_x64_automatically_after_return": true,
+  "automatic_win32_update_handoffs": 1,
+  "manual_restarts": 0,
+  "login_or_game_test_requested": false,
+  "exit_verified_idle": true,
+  "remaining_game_steam_server_helper_processes": 0,
+  "note": "The initial 180-second observation ended before Steam completed its update. Subsequent architecture verification succeeded without manual restart; this is not another login or match acceptance."
+}

@@ -13,7 +13,7 @@ struct DiagnosticsView: View {
             Surface {
                 VStack(alignment: .leading, spacing: 12) {
                     Label("没有窗口，或点击没有响应", systemImage: "window.badge.ellipsis").font(.headline)
-                    Text("先结束对局，使用“结束运行”退出当前环境，再启动一次。原版回退在“运行环境”中选择。")
+                    Text("先结束对局，使用“结束三国杀”退出当前环境，再启动一次。原版回退在“运行环境”中选择。")
                         .font(.callout).foregroundStyle(.secondary)
                     Button("结束三国杀…") { openWindow(id: "main"); store.confirmExit = true }.disabled(!store.canExit)
                 }

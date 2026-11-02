@@ -88,7 +88,7 @@ final class LauncherStore {
         switch current.phase {
         case .idle: return "从这套独立的 Steam 环境启动三国杀。账号验证在 Steam 窗口中完成。"
         case .starting: return "Steam 可能正在更新或恢复登录。请查看 Steam 窗口，启动期间不重复提交。"
-        case .game: return "已检测到三国杀进程。若没有游戏窗口，可在结束对局后点击“结束运行”清理。"
+        case .game: return "已检测到三国杀进程。若没有游戏窗口，可在结束对局后点击“结束三国杀”清理。"
         case .steam: return "Steam 进程正在运行，可以继续启动三国杀。"
         case .background: return "仍有本环境的后台进程。可以继续启动，或结束运行后重试。"
         }

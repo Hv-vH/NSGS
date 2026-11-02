@@ -42,7 +42,7 @@ def source_inputs():
     files = [*BASE.glob("Sources/**/*.swift"), *(BASE / name for name in BUNDLED_SOURCES)]
     files += [BASE / name for name in ("Package.swift", "packaging/release.json", "packaging/MakeIcon.swift",
                                       "scripts/build_bundle.py", "scripts/package_release.py", "script/build_and_run.sh")]
-    files += [p for p in (BASE / "config/distribution-assets.json", BASE / "scripts/prepare_distribution.py", BASE / "scripts/package_dmg.py") if p.is_file()]
+    files += [p for p in (BASE / "config/distribution-assets.json", BASE / "scripts/prepare_distribution.py", BASE / "scripts/package_dmg.py", BASE / "scripts/restore_distribution_inputs.py") if p.is_file()]
     files += [BASE / name for name in NOTICES]
     return sorted(files)
 
