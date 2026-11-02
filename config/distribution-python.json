@@ -1,0 +1,11 @@
+{
+  "version": "3.13.18",
+  "release": "20261026",
+  "architecture": "arm64",
+  "archive_url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261026/cpython-3.13.18%2B20261026-aarch64-apple-darwin-install_only_stripped.tar.gz",
+  "archive_sha256": "8392b6ea51d94391befb2c31ebe75463f045d0b69dfcf5e1bb3234e1f5fa3405",
+  "archive_file": "cpython-3.13.18-arm64.tar.gz",
+  "full_archive_url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261026/cpython-3.13.18%2B20261026-aarch64-apple-darwin-pgo%2Blto-full.tar.zst",
+  "full_archive_sha256": "5706f1fdf82f7ea10b56a9b9cbadfa5f372010568a9794f19e0af4c48d975f34",
+  "source_commit": "fa506e0858ac9f2cc5b289c137b888a2aa24d1ee"
+}

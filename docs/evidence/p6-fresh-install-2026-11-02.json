@@ -1,0 +1,31 @@
+{
+  "checked_at": "2026-11-02T10:17:54.577954+08:00",
+  "root": "artifacts/p6-clean-install",
+  "checks": {
+    "ownership": true,
+    "engine": true,
+    "steam": true,
+    "game": true,
+    "bootstrap_steam": false,
+    "integrity": true
+  },
+  "game_process_count": 1,
+  "mapped_game_and_renderer": [
+    "prefixes/p1-steam-sikarugir10-dxmt/drive_c/Program Files (x86)/Steam/steamapps/common/Sgsc10th/Sgsc10th.exe",
+    "runtime/renderers/dxmt-v0.74/wine/i386-windows/d3d11.dll",
+    "runtime/renderers/dxmt-v0.74/wine/i386-windows/dxgi.dll",
+    "runtime/renderers/dxmt-v0.74/wine/i386-windows/winemetal.dll",
+    "runtime/renderers/dxmt-v0.74/wine/x86_64-unix/winemetal.so"
+  ],
+  "old_runtime_file_mappings": 0,
+  "user_hall_verified": true,
+  "user_steam_login_and_game_install_verified": true,
+  "user_page_switch_verified": true,
+  "user_audio_verified": true,
+  "user_chinese_input_verified": true,
+  "full_matches_added": 0,
+  "new_install_used_bundled_python": true,
+  "initial_update_handoff_tested_in_followup": true,
+  "exit_verified_idle": true,
+  "exit_method": "normal_shutdown"
+}

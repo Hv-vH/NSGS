@@ -12,7 +12,7 @@ struct RuntimeView: View {
                         HStack {
                             VStack(alignment: .leading, spacing: 4) {
                                 Text(id.title).font(.headline)
-                                Text(id.detail).font(.caption).foregroundStyle(.secondary)
+                                Text(store.snapshot?.profile(id)?.checks["ownership"] == false ? "这台 Mac 尚未准备这套配置" : id.detail).font(.caption).foregroundStyle(.secondary)
                             }
                             Spacer()
                             Button(store.selected == id ? "当前版本" : "使用此版本") { store.selectProfile(id) }

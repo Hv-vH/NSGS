@@ -8,7 +8,7 @@ public enum ProfileID: String, Codable, CaseIterable, Sendable, Identifiable {
     public var detail: String { self == .smooth ? "已验证的日常配置" : "保留的原图形配置" }
 }
 
-public enum RuntimeAction: String, Sendable { case game, steam, quit, status, inspect }
+public enum RuntimeAction: String, Sendable { case game, steam, quit, status, inspect; case bootstrapSteam = "bootstrap-steam" }
 public enum SessionPhase: String, Codable, Sendable {
     case idle, starting, steam, game, background
     public var title: String {
@@ -99,6 +99,11 @@ public enum RuntimeFailure: Error, LocalizedError, Sendable {
 }
 
 public enum ActionPolicy {
+    public static func canContinueSetup(_ snapshot: RuntimeSnapshot?, profile: ProfileID, busy: Bool) -> Bool {
+        guard !busy, let snapshot, snapshot.ok, let current = snapshot.profile(profile),
+              !current.isActive, !snapshot.hasOtherActive(profile), current.checks["bootstrap_steam"] == true else { return false }
+        return current.issues.allSatisfy { ["game_missing_or_architecture", "steam_missing_or_architecture"].contains($0) }
+    }
     public static func canOpenSteam(_ snapshot: RuntimeSnapshot?, profile: ProfileID, busy: Bool) -> Bool {
         guard !busy, let snapshot, snapshot.ok, let current = snapshot.profile(profile),
               !current.isActive, !snapshot.hasOtherActive(profile) else { return false }

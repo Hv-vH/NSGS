@@ -1,94 +1,80 @@
-# NSGS：在 Mac 上稳定玩 Steam 三国杀
+# NSGS：在 Mac 上玩 Steam 三国杀
 
-方案日期：2026-10-27；执行进展更新于 2026-11-02。**本机功能验收通过，P5 标准运行目录验证完成，0.5.0 个人版已交付。** 用户确认此前 12 次成功冷启动、10 局累计约 181 分钟，声音和中文输入正常，并完成其他账号登录、账号切换、Surge 节点切换与网络中断的功能验收。此前 P4 安装候选版另通过大厅、正常退出和旧应用恢复；本轮 P5 验证新目录大厅、音效/输入、按 prefix 退出及保留原目录恢复。记录口径见 [P3 台账](docs/P3_STABILITY.md)，原 0.4.0 交付见 [P4 个人版](docs/P4_PERSONAL_RELEASE.md)，新目录与恢复见 [P5](docs/P5_MANAGED_RUNTIME.md)。具体认证连接、恢复耗时和自动/手动恢复方式未采集，其他 Mac 尚未实测。
+NSGS 是 Apple Silicon Mac 上的个人三国杀启动器，采用独立 Wine10 + DXMT，不使用虚拟机。用户已经在本机日常游玩，启动、对局、声音、中文输入和 Surge 网络切换均通过实际使用检查。
 
-目标：在用户当前的 Apple Silicon Mac 上，通过 Windows 兼容层运行 Steam 版《三国杀》，解决 Steam 登录不稳定的问题，逐步摆脱对付费 CrossOver 运行环境的依赖。
+**0.6.0-rc.1 个人测试 DMG 已交付。** 主窗口只保留「开始三国杀」「结束三国杀」，使用暖纸、墨色与少量金色的书页版式；运行环境、诊断和使用记录放在菜单「工具」中。
 
-最新调查：**CrossOver 已卸载**，历史问题是 **Steam 启动时自更新卡住**。本机还保留腾讯应用宝的 Steam/三国杀环境；用户报告应用宝的 Steam 网络正常，但三国杀无法启动。两类故障分别验证。
+![NSGS 原生界面](docs/design/launcher-native.png)
 
-P0 已完成。私有仓库：[Hv-vH/NSGS](https://github.com/Hv-vH/NSGS)；方案基线标签：`baseline-2026-10-27`。
+## 下载与安装
 
-## 本机使用
+从[私有 Release](https://github.com/Hv-vH/NSGS/releases/tag/v0.6.0-rc.1) 下载 `NSGS-0.6.0-rc.1-AppleSilicon.dmg`，拖动 NSGS.app 到 Applications，弹出 DMG 后打开应用。
 
-直接打开 `/Users/pengqiangxu/Applications/NSGS.app`，点击“开始游戏”。需要登录时，在 Steam 窗口自行完成账号验证。结束对局后使用应用中的“结束运行”；只关闭启动器会保留游戏。运行环境页面可在退出当前会话后切换到原版回退，诊断页面可导出不含账号及原始日志的摘要。
+- 面向 Apple Silicon，应用最低 macOS 15。目前实际游戏验证限于本机 M2 / macOS 27，其他实体 Mac 仍待测试。
+- DMG 自带 Python、Wine10、GStreamer 和 DXMT；运行不需要 Xcode、Homebrew 或 CrossOver。
+- 首次点击开始会创建独立环境并从官方获取 Steam；仍需联网更新 Steam、由用户登录并安装《三国杀》（AppID 1180320）。Rosetta 缺失时按 Apple 的流程安装。
+- 包中没有账号、Steam 登录态、游戏资源、Surge 配置或节点。既有运行目录继续沿用，新目录安装拒绝覆盖其他环境。
+- 当前使用 ad-hoc 签名，没有 Developer ID 公证，首次打开可能出现 macOS 安全提示。请核对来源及哈希，并按[安装说明](packaging/INSTALL.md)操作，不关闭全局安全设置。
 
-```sh
-open "/Users/pengqiangxu/Applications/NSGS.app"
+DMG 大小 598,773,733 字节，SHA-256：
+
+```text
+b72f944870d4194046283860cffd8b8e8a7df5596195787613fa1ece6688c143
 ```
 
-**0.5.0 本机个人版**使用已验证的 `/Users/pengqiangxu/Library/Application Support/NSGS/`，日常运行数据已独立于源码目录。保留这个目录中的 `runtime/`、`prefixes/`、`config/` 和 `local-private/`。原项目内的两套环境仍作为恢复副本；未经单独确认不要删除。`.app` 不包含引擎、游戏或登录态。当前依赖 Xcode 提供的 `/usr/bin/python3`，签名为本机 ad-hoc，未做 Developer ID 公证。其他机型与系统没有游戏实测。0.5.0 安装包及校验文件在 `dist/releases/0.5.0-arm64/`，也可从[私有 Release](https://github.com/Hv-vH/NSGS/releases/tag/v0.5.0) 获取，操作说明见 [安装与恢复](packaging/INSTALL.md)。
+附件的 `SHA256SUMS` 可校验所有交付文件。本包仅用于所有者自己的 Mac 测试；第三方组件和公开再分发的剩余材料见[组件说明](packaging/COMPONENTS.md)。
 
-在“诊断与恢复 → 使用记录”可确认大厅、记录一局的实际时长、声音和中文输入，或记录启动异常/掉线。未知时长请留空，程序不会把后台存活时间算作对局。P3 的验收口径与历史记录见 [稳定性台账](docs/P3_STABILITY.md)。
+## 本机日常使用
+
+当前入口：`/Users/pengqiangxu/Applications/NSGS.app`。
+
+```sh
+open "$HOME/Applications/NSGS.app"
+```
+
+点击「开始三国杀」，完成对局后点击「结束三国杀」并确认。只关闭启动器窗口会保留游戏；重新点击程序坞图标可以打开主窗口。账号验证始终在 Steam 窗口内自行完成。
+
+日常运行目录为 `~/Library/Application Support/NSGS`，其中的游戏、登录态和本地记录不随 Git 或 DMG 分发。当前运行引擎和网络配置沿用此前通过验收的组合，NSGS 不修改 Surge 或腾讯应用宝环境。
+
+已验证：84 项 Python、13 项 Swift 测试；[发布源码 CI](https://github.com/Hv-vH/NSGS/actions/runs/41383854377)；两份独立空目录的首次准备与 Steam x64 更新；用户确认新环境大厅、切页、声音、中文输入正常；两按钮启动和正常退出；DMG 挂载与签名、逐文件核验。长期对局记录来自之前阶段，本轮未增加未发生的对局或时长。详见[当前状态](docs/STATUS.md)。
 
 ## 开发与构建
 
-可用 Xcode 打开 `Package.swift`。Codex 的 Run 按钮和终端共用同一入口：
+源码：SwiftUI 主界面、`NSGSCore` 类型与受控服务、Python 环境管理脚本。日常运行与源码目录分离。
 
 ```sh
-./script/build_and_run.sh              # 构建并打开真正的 .app
-./script/build_and_run.sh --build-only # 只构建
-./script/build_and_run.sh --verify     # 构建、打开并检查启动器进程
-./script/build_and_run.sh --release-build-only # 优化构建，可放在其他位置的启动器
-/usr/bin/python3 -B scripts/package_release.py # 干净源码提交后生成版本包与校验值
 swift test --jobs 2
-python3 -m unittest discover -s tests -p 'test_*.py' -v
+python3 -B -m unittest discover -s tests -p 'test_*.py'
+./script/build_and_run.sh --build-only
 ```
 
-构建输出为 `dist/NSGS.app`，构建只重启本项目启动器，保留正在运行的游戏。`--verify` 的进程检查不能代替可见界面或真实对局；本轮两者均已另行实测。SwiftUI 调用包内固定服务，复用 P1 唯一的 Wine 启动/退出实现，详情见 [P2 设计与验收](docs/P2_NATIVE_LAUNCHER.md)。
-
-## 阅读顺序
-
-1. [项目方案](docs/PROJECT_PLAN.md)：产品范围、技术路线、架构、里程碑、验收与成本边界。
-2. [网络实验计划](docs/NETWORK_EXPERIMENTS.md)：Surge 与 Windows Steam 的分层诊断、对照实验、判定标准。
-3. [Codex 推进指南](docs/CODEX_WORKFLOW.md)：Git/GitHub 工作方式、阶段提示词、交付格式。
-4. [当前状态](docs/STATUS.md)：实测事实、尚未验证的事项、下一步入口。
-5. [调研依据](docs/RESEARCH.md)：官方与项目维护者来源，及其适用边界。
-6. [项目协作约定](AGENTS.md)：供后续 Codex 会话读取的持续约束。
-7. [P0 调查报告](docs/P0_REPORT.md)：本机事实、安装路径、历史日志边界和未确认项。
-8. [P1 最小实验](docs/P1_MINIMAL_EXPERIMENT.md)：基于本机证据更新的执行顺序、具体改动和恢复办法。
-9. [P2 本机启动器](docs/P2_NATIVE_LAUNCHER.md)：原生应用、会话保护、构建与验收边界。
-10. [P3 稳定性验证](docs/P3_STABILITY.md)：会话记录、实测台账、网络采样与恢复。
-11. [P4 个人版](docs/P4_PERSONAL_RELEASE.md)：发布包、安装目录、版本校验与恢复。
-
-## 推荐路线
-
-```mermaid
-flowchart TD
-    A[记录更新与游戏启动故障] --> B[固定 Surge 验证独立引擎中的 Steam]
-    B --> C[验证 32 位三国杀启动]
-    B -->|出现网络失败| N[按真实请求做小范围对照]
-    N --> B
-    C --> D[实际进入三国杀并完成对局]
-    D --> E[封装为 SwiftUI 原生启动器]
-    E --> F[稳定性测试与可恢复发布]
-```
-
-阶段通过以真实运行结果为依据。网页能访问、脚本成功退出、应用能编译，都不能代替 Steam 登录与游戏对局验证。
-
-## 当前实现与 P1 入口
-
-`Sources/NSGS/` 是 SwiftUI 应用，`Sources/NSGSCore/` 负责类型、状态策略、受控服务调用和诊断白名单。`config/` 固定来源与 SHA-256；`scripts/prepare_p1.py` 准备项目内运行库；`scripts/p1.py` 管理专用瓶子；`scripts/launcher_service.py` 为应用提供固定 JSON 接口；`tests/` 验证保护边界。公开发行包和新机器安装流程仍是后续交付物。
-
-执行 [P1 最小实验](docs/P1_MINIMAL_EXPERIMENT.md) 后：首轮 Wine Staging 11.18 黑屏，WineCX 24.0.7 内部回环连接被拒绝；后续定向 Wine 10.0 已通过双架构测试及用户确认的 Steam 登录。10 月 29 日排除调试器附加干扰、按默认游戏参数重新启动后，用户确认完成一局，但切页和特效卡顿。随后独立 DXMT 副本通过单局及重启，用户确认明显更流畅，见 [P1 性能对照](docs/P1_PERFORMANCE_EXPERIMENT.md)。Surge 和应用宝环境保持不变。
-
-以下查询与启动命令用于本机已经准备好的环境。新克隆应先按 P1 最小实验准备 Wine10、初始化并登录，再按性能文档准备 renderer 和独立副本，不能直接假设运行目录已存在：
+完整 DMG 使用固定清单中的公共依赖。清理构建缓存后，可从相同依赖版本的已安装应用或 DMG 恢复输入，不需要复制已登录的瓶子：
 
 ```sh
-python3 scripts/p1.py --candidate sikarugir10-dxmt info
-python3 scripts/p1.py --candidate sikarugir10-dxmt steam
+python3 -B scripts/restore_distribution_inputs.py --app "$HOME/Applications/NSGS.app"
+./script/build_and_run.sh --dmg-build-only
+# 在提交源码且工作区干净后：
+python3 -B scripts/package_dmg.py
 ```
 
-登录由用户在 Steam 窗口自行完成。运行数据、账号登录态与原始日志留在被 Git 忽略的 `prefixes/`、`runtime/`、`evidence/raw/` 中；不要将整个实验目录作为普通文件分享。
+`dist/NSGS.app` 是构建输出。`--release-build-only` 和 `package_release.py` 生成的精简 ZIP 保留给 CI / 旧版恢复，不包含完整运行库；跨机测试请用 DMG。
 
-以下是保留的 P1 项目内入口，仍操作旧项目 prefix，**不会跟随应用的标准运行目录设置**。日常请打开已安装的 NSGS.app；需要恢复旧副本时，先确认新目录会话已经退出，再使用 **NSGS Steam.command** 或 **NSGS 三国杀.command**。两者已切换至通过本轮复验的 Wine10 + DXMT 瓶子；后者从同一 Steam 启动 AppID 1180320。这不是从空仓库直接运行的安装流程，新机器仍需准备引擎、瓶子并自行登录。
+发布源码 commit：`8170956f55efd0a4fb964505f6e01bdedd3b8514`，标签 `v0.6.0-rc.1`。本轮开发分支为 `codex/p6-product-dmg-cleanup`，后续交付记录在该分支持续更新。
 
-10 月 29 日独立 **DXMT 0.74 副本**的双架构执行通过，真实游戏进程已加载新的 x86 D3D11/DXGI/Metal 桥接库。用户确认切页和特效明显更流畅、完成一局，正常退出后重启也能回到大厅且仍然流畅。这是 P1 阶段的主观体验与实际对局证据，没有 FPS/帧时间测量；后续 P3 本机稳定性已另行验收。
+## 清理与恢复
 
-| 用途 | 本机双击入口 |
-| --- | --- |
-| 项目内恢复启动：Wine10 + DXMT | `NSGS 三国杀.command` |
-| 退出项目内副本及清理其残留 | `NSGS 退出.command` |
-| 回退到较慢的原图形组合 | `NSGS 原版三国杀.command` |
-| 退出原图形组合 | `NSGS 原版退出.command` |
+本轮按用户确认清理旧项目环境和独立测试目录，保留现用应用、Application Support 日常环境及本地恢复备份。旧项目 `.command` 入口不再作为日常入口；需要旧实验时，先按[清理与恢复说明](docs/P6_CLEANUP_RECOVERY.md)恢复原路径。
 
-先结束对局，再用对应退出入口。窗口关闭可能留下后台进程；`quit` 会先请求当前瓶子内的 Steam 正常关闭，超时后仅停止该瓶子；如果只剩后台助手则直接清理，不重新启动 Steam。一次只运行一个组合。恢复原版：先用 `NSGS 退出.command` 退出，再打开 `NSGS 原版三国杀.command`，无需改 Surge 或删除副本。`NSGS 性能实验.command` / `NSGS 性能实验退出.command` 保留为同一 DXMT 组合的实验别名。
+源码、设计稿、脱敏记录及个人 DMG 均在私有 GitHub；含账号的归档只保存在本地 `local-private/p6-recovery`，不能上传。0.5.0 应用恢复副本在 `artifacts/p6-recovery/NSGS-0.5.0.app`，其旧发行包也保留在 [v0.5.0](https://github.com/Hv-vH/NSGS/releases/tag/v0.5.0)。Git 标签不能替代账号数据备份，也不能阻止 Steam、游戏服务或 macOS 的外部变化。
+
+## 项目记录
+
+- [当前状态与下一步](docs/STATUS.md)
+- [P6 界面、个人 DMG 与清理](docs/P6_PRODUCT_DMG.md)
+- [项目方案](docs/PROJECT_PLAN.md)、[网络实验](docs/NETWORK_EXPERIMENTS.md)、[协作约定](AGENTS.md)、[Codex 工作方式](docs/CODEX_WORKFLOW.md)
+- [P0 调查](docs/P0_REPORT.md)：CrossOver 已卸载，历史表现为 Steam 自更新卡住；不能直接归类为账号认证失败。
+- [P1 最小实验](docs/P1_MINIMAL_EXPERIMENT.md)、[性能对照](docs/P1_PERFORMANCE_EXPERIMENT.md)：从失败候选收敛到 Wine10 + DXMT，并由用户完成真实对局。
+- [P2 原生启动器](docs/P2_NATIVE_LAUNCHER.md)、[P3 稳定性](docs/P3_STABILITY.md)
+- [P4 个人版](docs/P4_PERSONAL_RELEASE.md)、[P5 标准运行目录](docs/P5_MANAGED_RUNTIME.md)
+
+工程成功、进程存在或网页可访问，都不能代替真实 Steam 登录和游戏对局。其他 Mac 的结果只有经过实际启动、游玩和退出测试后，才列入已验证范围。

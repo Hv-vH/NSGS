@@ -62,6 +62,23 @@ class ReleaseProtectionTests(unittest.TestCase):
             icon.unlink(); icon.symlink_to(Path(folder) / "outside")
             with self.assertRaises(ValueError): self.validate(app)
 
+    def test_standalone_extras_require_exact_files_and_internal_known_links(self):
+        with tempfile.TemporaryDirectory() as folder:
+            app = self.fixture(folder); python = app / "Contents/Resources/python"
+            python.mkdir(); executable = python / "python3"; executable.write_bytes(b"pinned interpreter")
+            (python / "python").symlink_to("python3")
+            extras = {"Contents/Resources/python/python3": {"type": "file", "sha256": package.digest(executable)},
+                      "Contents/Resources/python/python": {"type": "link", "target": "python3"}}
+            self.assertEqual(package.inventory(app, extras)["Contents/Resources/python/python"], "symlink:python3")
+            executable.write_bytes(b"unexpected replacement")
+            with self.assertRaises(ValueError): package.inventory(app, extras)
+            executable.write_bytes(b"pinned interpreter")
+            (python / "account.vdf").write_text("private fixture")
+            with self.assertRaises(ValueError): package.inventory(app, extras)
+            (python / "account.vdf").unlink(); (python / "python").unlink(); (python / "python").symlink_to("/private")
+            extras["Contents/Resources/python/python"]["target"] = "/private"
+            with self.assertRaises(ValueError): package.inventory(app, extras)
+
     def test_private_installation_or_embedded_build_paths_are_rejected(self):
         with tempfile.TemporaryDirectory() as folder:
             app = self.fixture(folder)

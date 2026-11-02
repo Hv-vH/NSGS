@@ -10,12 +10,20 @@ struct NSGSApp: App {
     var body: some Scene {
         Window("NSGS", id: "main") {
             ContentView(store: store)
-                .frame(minWidth: 800, minHeight: 560)
+                .frame(width: 580, height: 420)
                 .onAppear { delegate.store = store }
                 .task { await store.startMonitoring() }
         }
-        .defaultSize(width: 900, height: 620)
+        .windowStyle(.hiddenTitleBar)
+        .windowResizability(.contentSize)
+        .defaultSize(width: 580, height: 420)
         .commands { LauncherCommands(store: store) }
+        Window("运行环境", id: "runtime") {
+            AuxiliaryView(store: store) { RuntimeView(store: store) }
+        }.defaultSize(width: 680, height: 620)
+        Window("诊断与恢复", id: "diagnostics") {
+            AuxiliaryView(store: store) { DiagnosticsView(store: store) }
+        }.defaultSize(width: 720, height: 680)
         Settings { SettingsView(store: store).frame(width: 540) }
     }
 }
@@ -49,12 +57,17 @@ struct LauncherCommands: Commands {
             Button("显示 NSGS") { openWindow(id: "main") }.keyboardShortcut("0")
         }
         CommandMenu("游戏") {
-            Button("开始游戏") { Task { await store.perform(.game) } }
-                .keyboardShortcut(.return).disabled(!store.canStart)
+            Button("开始三国杀") { Task { await store.startGame() } }
+                .keyboardShortcut(.return).disabled(!store.canPressStart)
             Button("打开 Steam") { Task { await store.perform(.steam) } }.disabled(!store.canOpenSteam)
             Divider()
-            Button("结束运行…") { store.confirmExit = true }
+            Button("结束三国杀…") { openWindow(id: "main"); store.confirmExit = true }
                 .keyboardShortcut("e", modifiers: [.command, .shift]).disabled(!store.canExit)
+        }
+        CommandMenu("工具") {
+            Button("运行环境…") { openWindow(id: "runtime") }
+            Button("诊断与使用记录…") { openWindow(id: "diagnostics") }
+            Divider()
             Button("重新检查环境") { Task { await store.refresh(full: true) } }.disabled(store.isBusy)
         }
     }
